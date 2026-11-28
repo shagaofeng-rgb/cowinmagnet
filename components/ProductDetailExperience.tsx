@@ -7,6 +7,7 @@ import { MetaProductView } from "@/components/MetaProductView";
 import { ProductImageViewer } from "@/components/ProductImageViewer";
 import { ProductDetailSectionTabs } from "@/components/ProductDetailPanels";
 import { products, type Product } from "@/data/products";
+import { getProductSearchLanding } from "@/data/productSearchLandings";
 import { site } from "@/data/site";
 import { getProductDetailProfile, getProductDisplayName, getProductFamily, productSeoDescription, productSeoTitle } from "@/data/productDetailProfiles";
 import { cleanProductSpecs, getProductInquiryModel } from "@/lib/productDisplay";
@@ -91,8 +92,29 @@ function SelectionChecklist({ items }: { items: string[] }) {
   );
 }
 
+type SearchLanding = NonNullable<ReturnType<typeof getProductSearchLanding>>;
+
+function ProductLandingUses({ landing }: { landing: SearchLanding }) {
+  return (
+    <div className="product-prose product-landing-uses">
+      <h3>{landing.labels.uses}</h3>
+      {landing.uses.map((use) => <p key={use}>{use}</p>)}
+    </div>
+  );
+}
+
+function ProductLandingSeries({ model, label }: { model: string; label: string }) {
+  return model ? (
+    <dl className="product-quick-facts">
+      <div><dt>{label}</dt><dd>{model}</dd></div>
+    </dl>
+  ) : null;
+}
+
 export function ProductDetailExperience({ product, locale, initialSection = "overview" }: ProductDetailExperienceProps) {
   const profile = getProductDetailProfile(product);
+  const defaultCopy = getDictionary(locale || "en");
+  const landing = getProductSearchLanding(product.slug, locale || "en");
   const productUi = getPublicUi(locale || "en");
   const displayName = getLocalizedProductTitle(product, locale || "en");
   const pagePath = routeFor(locale, `/products/${product.slug}`);
@@ -100,7 +122,14 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
   const models = modelDesignations(product);
   const inquiryModel = getProductInquiryModel(product);
   const specs = technicalRows(product, profile.technicalFields);
-  const hasSpecificationTable = hasModelSpecificationTable(product);
+  // The two legacy conveyor tables contain shifted values. Publish the
+  // verified series and collect operating data until model-level values are verified.
+  const hasSpecificationTable = !landing && hasModelSpecificationTable(product);
+  const quoteLabel = landing ? `${landing.labels.quote} ${displayName}` : defaultCopy.common.getQuote;
+  const inquiryContext = { name: displayName, slug: product.slug, model: inquiryModel, family: profile.family, applicationFields: landing?.applicationFields };
+  const mobileQuote = <Link className={landing ? "product-mobile-rfq" : undefined} aria-label={landing ? quoteLabel : undefined} href={quotePath}>
+    {landing ? <><span>{landing.labels.quoteShort}</span><small>{landing.shortName}</small></> : quoteLabel}
+  </Link>;
   // Legacy gallery imports may contain a third-party logo, QR code or unrelated visual.
   // Only the primary product image is published until each extra image is editorially verified.
   const gallery = [product.image];
@@ -112,7 +141,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
   const shareMessage = encodeURIComponent(`Hello COWIN MAGNET, I am reviewing ${displayName}. Product page: ${absoluteUrl(pagePath)}. Please help with configuration.`);
   const pageSchema = productPageSchema({
     name: displayName,
-    description: productSeoDescription(product),
+    description: landing?.summary || productSeoDescription(product),
     imageUrls: gallery.map((image) => absoluteUrl(image)),
     url: absoluteUrl(pagePath)
   });
@@ -131,7 +160,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
     const ui = getPublicUi(locale);
     const categoryIndex = productCategories.findIndex((category) => category.category === product.category);
     const localizedCategory = ui.productCategories[categoryIndex] || product.category;
-    const summary = getLocalizedProductSummary(product, locale);
+    const summary = landing?.summary || getLocalizedProductSummary(product, locale);
     const original = getOriginalContentLabels(locale);
     const localizedBreadcrumbs = [
       { name: ui.home, path: `/${locale}` },
@@ -157,7 +186,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
             <p>{summary}</p>
             <a className="text-link product-spec-link" href={`${pagePath}?section=technical#product-sections`}>{ui.productTabs[3]} <ArrowRight size={16} aria-hidden /></a>
             <div className="product-hero-actions">
-              <Link className="btn btn-primary" href={quotePath}>{t.common.getQuote} <ArrowRight size={17} aria-hidden /></Link>
+              <Link className="btn btn-primary" href={quotePath}>{quoteLabel} <ArrowRight size={17} aria-hidden /></Link>
               <a className="btn btn-secondary" href={`https://wa.me/${site.whatsapp}?text=${localizedShareMessage}`} target="_blank" rel="noopener noreferrer nofollow" data-whatsapp-placement="product-hero" data-whatsapp-component="product-detail" data-whatsapp-product-slug={product.slug} data-whatsapp-product-name={displayName}><MessageCircle size={17} aria-hidden /> WhatsApp</a>
             </div>
           </div>
@@ -166,15 +195,32 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
 
           <div className="product-detail-content">
             <ProductDetailSectionTabs initialSection={initialSection} />
-            <section data-product-panel="overview" hidden={initialSection !== "overview"} className="product-detail-section product-overview-section"><div className="product-detail-section-heading"><span className="eyebrow">{t.productDetail.overview}</span><h2>{displayName}</h2></div><div className="product-prose"><p>{summary}</p><p>{original.product} <Link href={`/en/products/${product.slug}`} hrefLang="en">{original.link}</Link></p></div></section>
-            <section data-product-panel="selection" hidden={initialSection !== "selection"} className="product-detail-section product-selection-section"><div className="product-selection-copy"><span className="eyebrow">{ui.productTabs[1]}</span><h2>{t.productDetail.ctaTitle}</h2><p>{ui.productInstruction}</p></div><div className="product-selection-cta"><p>{t.productDetail.ctaText}</p><Link className="btn btn-primary" href={quotePath}>{t.common.getQuote} <ArrowRight size={17} aria-hidden /></Link></div></section>
+            <section data-product-panel="overview" hidden={initialSection !== "overview"} className="product-detail-section product-overview-section">
+              <div className="product-detail-section-heading"><h2>{t.productDetail.overview}</h2></div>
+              {landing ? <ProductLandingUses landing={landing} /> : <div className="product-prose"><p>{summary}</p><p>{original.product} <Link href={`/en/products/${product.slug}`} hrefLang="en">{original.link}</Link></p></div>}
+            </section>
+            <section data-product-panel="selection" hidden={initialSection !== "selection"} className="product-detail-section product-selection-section">
+              <div className="product-selection-copy">
+                <span className="eyebrow">{ui.productTabs[1]}</span>
+                <h2>{landing?.labels.conditions || t.productDetail.ctaTitle}</h2>
+                {landing ? <SelectionChecklist items={landing.conditions} /> : <p>{ui.productInstruction}</p>}
+              </div>
+              <div className="product-selection-cta"><p>{t.productDetail.ctaText}</p><Link className="btn btn-primary" href={quotePath}>{quoteLabel} <ArrowRight size={17} aria-hidden /></Link></div>
+            </section>
             <section data-product-panel="applications" hidden={initialSection !== "applications"} className="product-detail-section product-materials-section"><div className="product-detail-section-heading"><span className="eyebrow">{ui.productTabs[2]}</span><h2>{t.productDetail.industries}</h2></div><div className="product-industry-links">{profile.industrySlugs.map((slug) => { const index = industrySlugs.indexOf(slug); return <Link href={routeFor(locale, industryRoute(slug))} key={slug}><span>{index >= 0 ? ui.industryMenu[index][0] : slug}</span><ArrowRight size={16} aria-hidden /></Link>; })}</div></section>
-            <section data-product-panel="technical" hidden={initialSection !== "technical"} className="product-detail-section product-specification-section"><div className="product-detail-section-heading"><span className="eyebrow">{ui.productTabs[3]}</span><h2>{t.productDetail.specifications}</h2><p>{ui.technicalNotice}</p></div>{models.length ? <div className="product-specification-table" role="table" aria-label={t.productDetail.specifications}><div role="row"><span>{ui.productModel}</span><strong>{models.join(" / ")}</strong></div></div> : null}</section>
-            <section data-product-panel="support" hidden={initialSection !== "support"} className="product-final-cta" aria-labelledby="product-final-cta-title"><div className="product-final-media"><Image src={product.image} alt={displayName} width={660} height={440} sizes="(max-width: 900px) 100vw, 46vw" /></div><div className="product-final-form"><span className="eyebrow">{t.productDetail.quoteTitle}</span><h2 id="product-final-cta-title">{t.productDetail.ctaTitle}</h2><p>{t.productDetail.ctaText}</p><QuoteForm compact productContext={{ name: displayName, model: inquiryModel, family: profile.family }} /></div></section>
+            <section data-product-panel="technical" hidden={initialSection !== "technical"} className="product-detail-section product-specification-section">
+              <div className="product-detail-section-heading">
+                <span className="eyebrow">{ui.productTabs[3]}</span>
+                <h2>{landing?.labels.specs || t.productDetail.specifications}</h2>
+                <p>{landing?.labels.specsNote || ui.technicalNotice}</p>
+              </div>
+              {landing ? <ProductLandingSeries model={inquiryModel} label={ui.productModel} /> : models.length ? <div className="product-specification-table" role="table" aria-label={t.productDetail.specifications}><div role="row"><span>{ui.productModel}</span><strong>{models.join(" / ")}</strong></div></div> : null}
+            </section>
+            <section data-product-panel="support" hidden={initialSection !== "support"} className="product-final-cta" aria-labelledby="product-final-cta-title"><div className="product-final-media"><Image src={product.image} alt={displayName} width={660} height={440} sizes="(max-width: 900px) 100vw, 46vw" /></div><div className="product-final-form"><span className="eyebrow">{t.productDetail.quoteTitle}</span><h2 id="product-final-cta-title">{t.productDetail.ctaTitle}</h2><p>{t.productDetail.ctaText}</p><QuoteForm compact productContext={inquiryContext} /></div></section>
           </div>
         </div>
       </div>
-      <div className="product-mobile-actions" aria-label={t.common.contactSales}><Link href={quotePath}>{t.common.getQuote}</Link><a href={`https://wa.me/${site.whatsapp}?text=${localizedShareMessage}`} target="_blank" rel="noopener noreferrer nofollow" data-whatsapp-placement="product-final-cta" data-whatsapp-component="product-detail" data-whatsapp-product-slug={product.slug} data-whatsapp-product-name={displayName}>WhatsApp</a></div>
+      <div className="product-mobile-actions" aria-label={t.common.contactSales}>{mobileQuote}<a href={`https://wa.me/${site.whatsapp}?text=${localizedShareMessage}`} target="_blank" rel="noopener noreferrer nofollow" data-whatsapp-placement="product-final-cta" data-whatsapp-component="product-detail" data-whatsapp-product-slug={product.slug} data-whatsapp-product-name={displayName}>WhatsApp</a></div>
     </>;
   }
 
@@ -203,13 +249,13 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
               {models.length ? <span>Model: {models.join(" / ")}</span> : null}
             </div>
             <h1>{displayName}</h1>
-            <p>{profile.overview[0].split(/(?<=\.)\s+/)[0]}</p>
+            <p>{landing?.summary || profile.overview[0].split(/(?<=\.)\s+/)[0]}</p>
             <a className="text-link product-spec-link" href={`${pagePath}?section=technical#product-sections`}>{productUi.productTabs[3]} <ArrowRight size={16} aria-hidden /></a>
             <dl className="product-quick-facts">
               {profile.quickFacts.slice(0, 3).map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
             </dl>
             <div className="product-hero-actions">
-              <Link className="btn btn-primary" href={quotePath}>Request a Quote <ArrowRight size={17} aria-hidden /></Link>
+              <Link className="btn btn-primary" href={quotePath}>{landing ? quoteLabel : "Request a Quote"} <ArrowRight size={17} aria-hidden /></Link>
               <a className="btn btn-secondary" href={`https://wa.me/${site.whatsapp}?text=${shareMessage}`} target="_blank" rel="noopener noreferrer nofollow" data-whatsapp-placement="product-hero" data-whatsapp-component="product-detail" data-whatsapp-product-slug={product.slug} data-whatsapp-product-name={displayName}><MessageCircle size={17} aria-hidden /> WhatsApp</a>
             </div>
 
@@ -228,7 +274,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
             <h2>Overview</h2>
           </div>
           <div className="inner-product-overview">
-            <div className="product-prose">{profile.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+            {landing ? <ProductLandingUses landing={landing} /> : <div className="product-prose">{profile.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>}
             <div className="inner-process-band"><h3><Workflow size={19} aria-hidden /> How it fits your process</h3><ProductProcess steps={profile.processSteps} /></div>
           </div>
           <div className="inner-guide-grid inner-product-guides"><article><div className="inner-icon"><Settings2 size={22} aria-hidden /></div><div><h3>Configuration review</h3><p>{profile.configurationOptions[0]}</p><a className="text-link" href={`${pagePath}?section=selection`}>Selection and installation</a></div></article><article><div className="inner-icon"><ClipboardList size={22} aria-hidden /></div><div><h3>Technical information</h3><p>{productUi.technicalNotice}</p><a className="text-link" href={`${pagePath}?section=technical`}>Review technical data</a></div></article></div>
@@ -299,10 +345,10 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
         <section id="technical-data" data-product-panel="technical" hidden={initialSection !== "technical"} className="product-detail-section product-specification-section">
           <div className="product-detail-section-heading">
             <span className="eyebrow">Technical information</span>
-            <h2>Technical specifications and confirmation basis</h2>
-            <p>Published model references are shown where available. Final technical details are confirmed from current product records, material and site conditions.</p>
+            <h2>{landing?.labels.specs || "Technical specifications and confirmation basis"}</h2>
+            <p>{landing?.labels.specsNote || "Published model references are shown where available. Final technical details are confirmed from current product records, material and site conditions."}</p>
           </div>
-          {hasSpecificationTable ? (
+          {landing ? <ProductLandingSeries model={inquiryModel} label={productUi.productModel} /> : hasSpecificationTable ? (
             <div className="product-model-table-scroll">
               <table className="product-model-specification-table">
                 <caption>{product.specificationTable?.sourceLabel}</caption>
@@ -331,8 +377,8 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
         <section data-product-panel="selection" hidden={initialSection !== "selection"} className="product-detail-section product-selection-section">
           <div className="product-selection-copy">
             <span className="eyebrow">Selection checklist</span>
-            <h2>What to send for an initial configuration review</h2>
-            <SelectionChecklist items={profile.selectionNotes} />
+            <h2>{landing?.labels.conditions || "What to send for an initial configuration review"}</h2>
+            <SelectionChecklist items={landing?.conditions || profile.selectionNotes} />
             <h3>Important boundary</h3>
             <ul className="product-limitations">
               {profile.limitations.map((item) => <li key={item}>{item}</li>)}
@@ -340,7 +386,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
           </div>
           <div className="product-selection-cta">
             <p>Send the process details with the product pre-selected in the inquiry form.</p>
-            <Link className="btn btn-primary" href={quotePath}>Start product inquiry <ArrowRight size={17} aria-hidden /></Link>
+            <Link className="btn btn-primary" href={quotePath}>{landing ? quoteLabel : "Start product inquiry"} <ArrowRight size={17} aria-hidden /></Link>
           </div>
         </section>
 
@@ -377,14 +423,14 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
             <span className="eyebrow">Request a quote</span>
             <h2 id="product-final-cta-title">Share the operating conditions for {displayName}</h2>
             <p>Share your material, throughput and installation details so we can review the right configuration.</p>
-            <QuoteForm compact productContext={{ name: product.name, model: inquiryModel, family: profile.family, selectionFields: profile.selectionFields }} />
+            <QuoteForm compact productContext={{ ...inquiryContext, name: landing ? displayName : product.name, selectionFields: profile.selectionFields }} />
           </div>
         </section>
           </div>
         </div>
       </div>
       <div className="product-mobile-actions" aria-label="Product contact actions">
-        <Link href={quotePath}>Request a Quote</Link>
+        {landing ? mobileQuote : <Link href={quotePath}>Request a Quote</Link>}
         <a href={`https://wa.me/${site.whatsapp}?text=${shareMessage}`} target="_blank" rel="noopener noreferrer nofollow" data-whatsapp-placement="product-final-cta" data-whatsapp-component="product-detail" data-whatsapp-product-slug={product.slug} data-whatsapp-product-name={displayName}>WhatsApp</a>
       </div>
     </>

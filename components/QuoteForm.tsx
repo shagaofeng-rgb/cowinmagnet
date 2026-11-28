@@ -12,9 +12,11 @@ import { catalogLabels } from "@/lib/interiorLocale";
 
 export type ProductInquiryContext = {
   name: string;
+  slug?: string;
   model?: string;
   family?: string;
   selectionFields?: { name: string; label: string; placeholder: string }[];
+  applicationFields?: { name: string; label: string; placeholder: string }[];
 };
 
 type QuoteFormProps = {
@@ -35,6 +37,16 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
   const isContact = variant === "contact";
   const isInterior = isProject || isContact;
   const labels = catalogLabels[locale];
+  const applicationFields = productContext?.applicationFields;
+  const applicationInputs = applicationFields?.map(({ name, label, placeholder }) => (
+    <label key={name}>{label}<input name={name} placeholder={placeholder} maxLength={160} /></label>
+  ));
+  const selectedProduct = productContext ? (
+    <>
+      <input value={productContext.name} readOnly aria-readonly="true" />
+      {applicationFields && productContext.model ? <small>{ui.productModel} {productContext.model}</small> : null}
+    </>
+  ) : null;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -107,6 +119,7 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
       {productContext ? (
         <>
           <input type="hidden" name="productName" value={productContext.name} />
+          {productContext.slug ? <input type="hidden" name="productSlug" value={productContext.slug} /> : null}
           <input type="hidden" name="productModel" value={productContext.model || ""} />
           <input type="hidden" name="productFamily" value={productContext.family || ""} />
           <input type="hidden" name="requiredProduct" value={productContext.name} />
@@ -162,15 +175,18 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
               {isProject ? <label>{ui.country} *<input name="country" required autoComplete="country-name" placeholder={ui.countryHint} /></label> : null}
             </div></fieldset>
             <fieldset><legend>{isProject ? <span className="inner-step-number" aria-hidden>2</span> : null}{isProject ? labels.application : labels.message}</legend><div className="inner-field-grid">
-              {isProject ? <><label>{ui.industry}<input name="industry" placeholder={ui.industry} /></label><label>{ui.material}<input name="material" placeholder={ui.material} /></label></> : null}
+              {isProject ? <label>{ui.industry}<input name="industry" placeholder={ui.industry} /></label> : null}
+              {isProject && !applicationFields ? <label>{ui.material}<input name="material" placeholder={ui.material} /></label> : null}
               <label className="field-wide">{productContext ? ui.selectedProduct : ui.productInterest}
-                {productContext ? <input value={productContext.name} readOnly aria-readonly="true" /> : <input name="requiredProduct" defaultValue={defaultProduct} placeholder={ui.productInterestHint} />}
+                {selectedProduct || <input name="requiredProduct" defaultValue={defaultProduct} placeholder={ui.productInterestHint} />}
               </label>
               {!isProject ? <label className="field-wide">{ui.requirements} *<textarea name="message" required maxLength={3000} rows={4} placeholder={ui.requirementsHint} /></label> : null}
             </div></fieldset>
             {isProject ? <fieldset><legend><span className="inner-step-number" aria-hidden>3</span>{labels.operation}</legend><div className="inner-field-grid">
-              <label>{ui.beltWidth}<input name="beltWidth" placeholder="800 mm" /></label>
-              <label>{ui.installation}<input name="installation" placeholder={ui.installation} /></label>
+              {applicationInputs || <>
+                <label>{ui.beltWidth}<input name="beltWidth" placeholder="800 mm" /></label>
+                <label>{ui.installation}<input name="installation" placeholder={ui.installation} /></label>
+              </>}
               <label className="field-wide">{ui.requirements} *<textarea name="message" required maxLength={3000} rows={4} placeholder={ui.requirementsHint} /></label>
               <label className="field-wide">{ui.attachment}<input name="attachmentNote" placeholder={ui.attachmentHint} /></label>
             </div></fieldset> : null}
@@ -217,7 +233,7 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
             {productContext ? (
               <label className="field-wide">
                 {ui.selectedProduct}
-                <input value={productContext.name} readOnly aria-readonly="true" />
+                {selectedProduct}
               </label>
             ) : (
               <label className="field-wide">
@@ -225,7 +241,7 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
                 <input name="requiredProduct" defaultValue={defaultProduct} placeholder={ui.productInterestHint} />
               </label>
             )}
-            {productContext?.selectionFields?.map((field) => (
+            {applicationInputs || productContext?.selectionFields?.map((field) => (
               <label key={field.name}>
                 {field.label}
                 <input name={field.name} placeholder={field.placeholder} />

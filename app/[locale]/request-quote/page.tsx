@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getProductBySlugWithCms, getProductsWithCms } from "@/lib/productCms";
 import { getProductDetailProfile } from "@/data/productDetailProfiles";
+import { getProductSearchLanding } from "@/data/productSearchLandings";
 import { getLocalizedProductTitle } from "@/lib/productLocalizedTitle";
 import { getProductInquiryModel } from "@/lib/productDisplay";
 import { LocalizedRequestQuotePage } from "@/components/InnerCompanyPages";
@@ -31,6 +32,8 @@ export default async function Page({ params, searchParams }: PageProps) {
     image: product.image,
     context: {
       name: title,
+      slug: product.slug,
+      applicationFields: getProductSearchLanding(product.slug, current)?.applicationFields,
       family: getProductDetailProfile(product).family,
       model: getProductInquiryModel(product)
     }

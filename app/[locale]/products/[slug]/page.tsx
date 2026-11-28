@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { ProductDetailExperience, productSeoDescription, productSeoTitle } from "@/components/ProductDetailExperience";
 import { ProductCategoryPage } from "@/components/ProductCategoryPage";
 import { products } from "@/data/products";
+import { getProductSearchLanding } from "@/data/productSearchLandings";
 import { getProductBySlugWithCms } from "@/lib/productCms";
-import { getDictionary, isLocale, locales, localizedPageAlternates, type Locale } from "@/lib/i18n";
+import { getDictionary, isLocale, locales, localizedPageAlternates, localizedPageRobots, type Locale } from "@/lib/i18n";
 import { getProductCategoryPage, productCategoryPages } from "@/lib/productCategories";
 import { getProductsWithCms } from "@/lib/productCms";
 import { absoluteUrl } from "@/lib/seo";
@@ -45,12 +46,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
   if (!product) return {};
-  const title = current === "en" ? productSeoTitle(product) : `${getLocalizedProductTitle(product, current)} | ${getDictionary(current).products.eyebrow}`;
-  const description = current === "en" ? productSeoDescription(product) : getLocalizedProductSummary(product, current);
+  const landing = getProductSearchLanding(product.slug, current);
+  const path = `/products/${product.slug}`;
+  const title = landing?.title || (current === "en" ? productSeoTitle(product) : `${getLocalizedProductTitle(product, current)} | ${getDictionary(current).products.eyebrow}`);
+  const description = landing?.summary || (current === "en" ? productSeoDescription(product) : getLocalizedProductSummary(product, current));
   return {
     title,
     description,
-    alternates: localizedPageAlternates(current, `/products/${product.slug}`),
+    alternates: localizedPageAlternates(current, path),
+    ...(landing ? { robots: localizedPageRobots(current, path) } : {}),
     openGraph: {
       title,
       description,

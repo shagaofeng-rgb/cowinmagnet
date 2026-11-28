@@ -1,3 +1,4 @@
+import { inquiryApplicationDetails } from "@/lib/inquiryApplicationDetails";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getInquirySubmissionDetail } from "@/lib/inquiryStore";
@@ -75,6 +76,7 @@ function detailsFromPayload(inquiry) {
     ["处理物料", payload.materialType || payload.material],
     ["皮带宽度", payload.beltWidth],
     ["安装位置", payload.installationPosition || payload.installation],
+    ...inquiryApplicationDetails(payload, "zh"),
     ["预计数量", payload.expectedQuantity],
     ["选型信息", payload.selectionDetails],
     ["附件说明", payload.attachmentNote],

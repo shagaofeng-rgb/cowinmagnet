@@ -1,6 +1,7 @@
 import type { Product } from "@/data/products";
 import { getProductDisplayName } from "@/data/productDetailProfiles";
 import type { Locale } from "@/lib/i18n";
+import { getProductSearchLanding } from "@/data/productSearchLandings";
 
 type LocalizedTerm = [es: string, ru: string, ar: string, fr: string, pt: string];
 const localeIndex: Record<Exclude<Locale, "en">, number> = { es: 0, ru: 1, ar: 2, fr: 3, pt: 4 };
@@ -148,6 +149,8 @@ const attributes: [key: string, pattern: RegExp][] = [
 ];
 
 export function getLocalizedProductTitle(product: Pick<Product, "slug" | "name">, locale: Locale) {
+  const landing = getProductSearchLanding(product.slug, locale);
+  if (landing) return landing.name;
   const displayName = getProductDisplayName(product);
   if (locale === "en") return displayName;
   const index = localeIndex[locale];

@@ -30,6 +30,7 @@ import { getHomeProductFamily } from "@/lib/homeProductTaxonomy";
 import { getLocalizedProductSummary } from "@/lib/productLocale";
 import { getLocalizedProductTitle } from "@/lib/productLocalizedTitle";
 import { getArticleLabels } from "@/lib/articleLocale";
+import { getProductSearchEntry } from "@/data/productSearchLandings";
 import { getOriginalContentLabels } from "@/lib/contentOriginalLocale";
 import { getStaticInternalLinkSuggestions } from "@/lib/linkStrategy";
 import { cleanProductList, cleanProductSpecs, cleanProductText } from "@/lib/productDisplay";
@@ -242,6 +243,26 @@ export function LocalizedIndustriesPage({ locale }: { locale: Locale }) {
   </InnerPage>;
 }
 
+function ProductSearchEntry({ locale, path }: { locale: Locale; path: string }) {
+  const entry = getProductSearchEntry(path, locale);
+  if (!entry) return null;
+  const { landing, slug } = entry;
+  return (
+    <section className="inner-process-band product-search-entry">
+      <h2>{landing.name}</h2>
+      <p>{landing.summary}</p>
+      <div>
+        <Link className="text-link" href={localizeHref(`/products/${slug}`, locale)}>
+          {locale === "es" ? "Ver equipo y opciones de instalación" : "See equipment and installation options"}
+        </Link>
+        <Link className="btn btn-primary" href={`${localizeHref("/request-quote", locale)}?product=${encodeURIComponent(slug)}`}>
+          {landing.labels.quote} {landing.shortName}
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export function LocalizedApplicationDetailPage({ locale, application }: { locale: Locale; application: Application }) {
   const t = getDictionary(locale);
   const ui = getPublicUi(locale);
@@ -267,6 +288,7 @@ export function LocalizedApplicationDetailPage({ locale, application }: { locale
           <IndustryEquipmentGrid items={application.equipment.slice(0, 4)} />
         </section>
       </> : null}
+      <ProductSearchEntry locale={locale} path={`/industries/${application.industrySlug}`} />
       <section><h2>{t.applications.recommended}</h2><div className="product-grid inner-category-grid">{related.map((product) => <LocalizedProductCard key={product.slug} product={product} locale={locale} />)}</div></section>
       {english ? <>
         <section><h2>Application scenarios</h2><IndustryScenarioGrid application={application} /></section>
@@ -379,6 +401,9 @@ export function LocalizedBlogDetailPage({ locale, post }: { locale: Locale; post
   const relatedInternalLinks = indexable ? getStaticInternalLinkSuggestions({ type: "blog", slug: post.slug, limit: 5 }) : [];
   const publicContent = stripLegacyEditorialSections(post.content);
   const headings = markdownHeadings(publicContent);
+  const entryPath = `/blog/${post.slug}`;
+  const hasSearchEntry = Boolean(getProductSearchEntry(entryPath, locale));
+  const article = <article className="blog-article" lang="en"><MarkdownContent content={publicContent} /></article>;
   return (
     <InnerPage locale={locale} title={post.title} parent={{ label: t.nav.blog, href: "/blog" }} variant="blog-detail">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: post.title, description: post.metaDescription, image: absoluteUrl(post.image), datePublished: post.publishedAt, dateModified: post.updatedAt, author: { "@type": "Organization", name: site.name }, publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: absoluteUrl("/images/cowin-logo.png") } } }} />
@@ -389,7 +414,10 @@ export function LocalizedBlogDetailPage({ locale, post }: { locale: Locale; post
           {headings.length ? <nav aria-label={articleLabels.contents}><strong>{articleLabels.contents}</strong><ol>{headings.map((heading) => <li key={heading.id} lang="en"><a href={`#${heading.id}`}>{heading.label}</a></li>)}</ol></nav> : null}
           <Link className="btn btn-primary" href={localizeHref("/request-quote", locale)}>{t.common.requestSelectionSupport}</Link>
         </aside>
-        <article className="blog-article" lang="en"><MarkdownContent content={publicContent} /></article>
+        {hasSearchEntry ? <div className="product-search-article">
+          <ProductSearchEntry locale={locale} path={entryPath} />
+          {article}
+        </div> : article}
       </div>
       <div className="inner-container"><InnerAction locale={locale} /></div>
       {relatedInternalLinks.length ? <RelatedInternalLinks locale={locale} eyebrow={articleLabels.recommended} title={articleLabels.related} links={relatedInternalLinks} /> : null}

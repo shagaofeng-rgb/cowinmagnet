@@ -3,6 +3,7 @@ import { after } from "next/server";
 import { appendConversionAttribution } from "@/lib/analyticsDatabase";
 import { recordInquiryNotificationResult, saveInquirySubmission } from "@/lib/inquiryStore";
 import { sendInquiryNotification } from "@/lib/inquiryNotification";
+import { inquiryApplicationDetails } from "@/lib/inquiryApplicationDetails";
 import { buildMetaUserData, sendMetaCapiEvent } from "@/lib/metaConversions";
 import { safeSiteUrl } from "@/lib/siteUrlSafety";
 import { isCronAuthorized } from "@/lib/cronAuth";
@@ -78,6 +79,7 @@ function inquiryText(payload) {
     `Material Type: ${payload.materialType || "-"}`,
     `Belt Width / Capacity: ${payload.beltWidth || "-"}`,
     `Installation Position: ${payload.installationPosition || "-"}`,
+    ...inquiryApplicationDetails(payload).map(([label, value]) => `${label}: ${value}`),
     `Product Selection Details: ${payload.selectionDetails || "-"}`,
     `Expected Quantity: ${payload.expectedQuantity || "-"}`,
     `Source Page: ${payload.sourcePath || "-"}`,
@@ -112,6 +114,7 @@ function inquiryHtml(payload) {
     ["Material Type", payload.materialType || "-"],
     ["Belt Width / Capacity", payload.beltWidth || "-"],
     ["Installation Position", payload.installationPosition || "-"],
+    ...inquiryApplicationDetails(payload),
     ["Product Selection Details", payload.selectionDetails || "-"],
     ["Expected Quantity", payload.expectedQuantity || "-"],
     ["Source Page", payload.sourcePath || "-"],
