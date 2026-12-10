@@ -6,8 +6,10 @@ import { getLocalizedProductTitle } from "@/lib/productLocalizedTitle";
 import { getProductInquiryModel } from "@/lib/productDisplay";
 import { LocalizedRequestQuotePage } from "@/components/InnerCompanyPages";
 import { getDictionary, isLocale, localizedPageAlternates, type Locale } from "@/lib/i18n";
+import { getIndustrialHomeCopy } from "@/lib/industrialHomeLocale";
+import { readEngineeringPrefill } from "@/lib/engineeringPrefill";
 
-type PageProps = { params: Promise<{ locale: string }>; searchParams?: Promise<{ product?: string }> };
+type PageProps = { params: Promise<{ locale: string }>; searchParams?: Promise<Record<string, string | string[] | undefined>> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
@@ -38,5 +40,6 @@ export default async function Page({ params, searchParams }: PageProps) {
       model: getProductInquiryModel(product)
     }
   } : undefined;
-  return <LocalizedRequestQuotePage locale={current} selected={selected} defaultProduct={name} />;
+  const prefill = readEngineeringPrefill(query, getIndustrialHomeCopy(current));
+  return <LocalizedRequestQuotePage locale={current} selected={selected} defaultProduct={name} prefill={prefill} />;
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { LocalizedHomePage } from "@/components/LocalizedPages";
+import { IndustrialHomePage } from "@/components/industrial-home/IndustrialHomePage";
 import { getDictionary, isLocale, localizedPageAlternates, localizedPageRobots, type Locale } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/seo";
-import "../home-option-two.css";
+import "../industrial-home.css";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -26,5 +26,5 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function Page({ params }: PageProps) {
   const { locale } = await params;
-  return <LocalizedHomePage locale={(isLocale(locale) ? locale : "en") as Locale} />;
+  return <IndustrialHomePage locale={(isLocale(locale) ? locale : "en") as Locale} />;
 }

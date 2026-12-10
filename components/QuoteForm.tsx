@@ -19,14 +19,24 @@ export type ProductInquiryContext = {
   applicationFields?: { name: string; label: string; placeholder: string }[];
 };
 
+export type EngineeringInquiryPrefill = {
+  material: string;
+  beltWidth: string;
+  installationHeight: string;
+  targetMetal: string;
+  heightLabel: string;
+  targetLabel: string;
+};
+
 type QuoteFormProps = {
   compact?: boolean;
   defaultProduct?: string;
   productContext?: ProductInquiryContext;
+  prefill?: EngineeringInquiryPrefill;
   variant?: "default" | "home" | "project" | "contact";
 };
 
-export function QuoteForm({ compact = false, defaultProduct = "", productContext, variant = "default" }: QuoteFormProps) {
+export function QuoteForm({ compact = false, defaultProduct = "", productContext, prefill, variant = "default" }: QuoteFormProps) {
   const locale = getLocaleFromPath(usePathname());
   const ui = getPublicUi(locale);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "recorded" | "error">("idle");
@@ -39,7 +49,7 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
   const labels = catalogLabels[locale];
   const applicationFields = productContext?.applicationFields;
   const applicationInputs = applicationFields?.map(({ name, label, placeholder }) => (
-    <label key={name}>{label}<input name={name} placeholder={placeholder} maxLength={160} /></label>
+    <label key={name}>{label}<input name={name} placeholder={placeholder} defaultValue={prefill?.[name as keyof EngineeringInquiryPrefill]} maxLength={160} /></label>
   ));
   const selectedProduct = productContext ? (
     <>
@@ -176,7 +186,7 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
             </div></fieldset>
             <fieldset><legend>{isProject ? <span className="inner-step-number" aria-hidden>2</span> : null}{isProject ? labels.application : labels.message}</legend><div className="inner-field-grid">
               {isProject ? <label>{ui.industry}<input name="industry" placeholder={ui.industry} /></label> : null}
-              {isProject && !applicationFields ? <label>{ui.material}<input name="material" placeholder={ui.material} /></label> : null}
+              {isProject && !applicationFields ? <label>{ui.material}<input name="material" placeholder={ui.material} defaultValue={prefill?.material} /></label> : null}
               <label className="field-wide">{productContext ? ui.selectedProduct : ui.productInterest}
                 {selectedProduct || <input name="requiredProduct" defaultValue={defaultProduct} placeholder={ui.productInterestHint} />}
               </label>
@@ -184,9 +194,11 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
             </div></fieldset>
             {isProject ? <fieldset><legend><span className="inner-step-number" aria-hidden>3</span>{labels.operation}</legend><div className="inner-field-grid">
               {applicationInputs || <>
-                <label>{ui.beltWidth}<input name="beltWidth" placeholder="800 mm" /></label>
+                <label>{ui.beltWidth}<input name="beltWidth" placeholder="800 mm" defaultValue={prefill?.beltWidth} /></label>
                 <label>{ui.installation}<input name="installation" placeholder={ui.installation} /></label>
+                {prefill ? <label>{prefill.heightLabel}<input name="installationHeight" defaultValue={prefill.installationHeight} maxLength={160} /></label> : null}
               </>}
+              {prefill ? <label>{prefill.targetLabel}<input name="selectionTargetMetal" defaultValue={prefill.targetMetal} maxLength={160} /></label> : null}
               <label className="field-wide">{ui.requirements} *<textarea name="message" required maxLength={3000} rows={4} placeholder={ui.requirementsHint} /></label>
               <label className="field-wide">{ui.attachment}<input name="attachmentNote" placeholder={ui.attachmentHint} /></label>
             </div></fieldset> : null}

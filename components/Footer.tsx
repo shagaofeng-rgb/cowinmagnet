@@ -7,8 +7,9 @@ import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
 import { site } from "@/data/site";
 import { homeProductFamilies } from "@/lib/homeProductTaxonomy";
-import { getDictionary, getDirection, getLocaleFromPath, localizeHref } from "@/lib/i18n";
+import { getDictionary, getDirection, getLocaleFromPath, localizeHref, stripLocale } from "@/lib/i18n";
 import { getPublicUi } from "@/lib/publicUi";
+import { industrialTechnologyLabels } from "@/lib/industrialHomeLocale";
 import { getMarketingCopy, marketingPreferenceEvent } from "@/lib/marketingConsent";
 
 const whatsappChatUrl = `https://wa.me/${site.whatsapp}`;
@@ -21,6 +22,7 @@ export function Footer() {
   const t = getDictionary(locale);
   const ui = getPublicUi(locale);
   const dir = getDirection(locale);
+  const isHome = stripLocale(pathname) === "/";
   const infoLinks = [
     { label: ui.home, href: "/" },
     { label: t.nav.products, href: "/products" },
@@ -118,8 +120,27 @@ export function Footer() {
   );
 
   return (
-    <footer className="footer" dir={dir}>
-      <div className="footer-cta">
+    <footer className={`footer${isHome ? " footer-industrial" : ""}`} dir={dir}>
+      {isHome ? <div className="cowin-home-footer-bar">
+        <Link href={localizeHref("/", locale)} className="footer-brand-mark" aria-label={`COWIN MAGNET — ${ui.home}`}>
+          <Image src="/images/cowin-logo.png" width={41} height={41} alt="" />
+          <span>COWIN MAGNET</span>
+        </Link>
+        <nav aria-label={ui.navigation}>
+          <Link href={localizeHref("/products", locale)}>{t.nav.products}</Link>
+          <Link href={localizeHref("/industries", locale)}>{ui.industries}</Link>
+          <a href="#home-technology">{industrialTechnologyLabels[locale]}</a>
+          <a href="#home-engineering">OEM/ODM</a>
+          <Link href={localizeHref("/about", locale)}>{t.nav.about}</Link>
+          <Link href={localizeHref("/contact", locale)}>{t.nav.contact}</Link>
+        </nav>
+        <div className="cowin-home-footer-social">
+          <a href={`mailto:${site.email}`} aria-label={site.email}><Mail size={22} aria-hidden="true" /></a>
+          <a href={whatsappChatUrl} target="_blank" rel="noopener noreferrer nofollow" aria-label="WhatsApp" data-whatsapp-placement="footer-social" data-whatsapp-component="site-footer"><BrandIcon name="whatsapp" /></a>
+          {site.social.facebook && <a href={site.social.facebook} target="_blank" rel="noopener noreferrer nofollow" aria-label="Facebook"><BrandIcon name="facebook" /></a>}
+          {site.social.tiktok && <a href={site.social.tiktok} target="_blank" rel="noopener noreferrer nofollow" aria-label="TikTok"><BrandIcon name="tiktok" /></a>}
+        </div>
+      </div> : <div className="footer-cta">
         <div>
           <span className="eyebrow">{t.footer.quoteSupport}</span>
           <h2>{ui.footerHelp}</h2>
@@ -128,9 +149,12 @@ export function Footer() {
         <Link href={localizeHref("/request-quote", locale)} className="btn btn-primary">
           {t.common.getQuote} <ArrowRight size={17} aria-hidden />
         </Link>
-      </div>
+      </div>}
 
-      {grid}
+      {isHome ? <details className="cowin-home-footer-directory">
+        <summary>{ui.navigationLinks} · {ui.contacts}</summary>
+        {grid}
+      </details> : grid}
       <div className="footer-bottom">
         <span>&copy; {new Date().getFullYear()} {site.legalName}</span>
         <a href={site.googleMapsUrl} target="_blank" rel="noopener noreferrer nofollow">{site.address}</a>

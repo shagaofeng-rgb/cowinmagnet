@@ -239,6 +239,7 @@ export default function AnalyticsTracker() {
 
     function handleSubmit(event) {
       const form = event.target;
+      if (form?.dataset?.homeEvent === "selector_submit") return;
       sendAnalyticsEvent({
         type: "form_submit",
         visitorId: getVisitorId(),

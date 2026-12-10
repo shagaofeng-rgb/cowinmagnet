@@ -1,6 +1,6 @@
-import { LocalizedHomePage } from "@/components/LocalizedPages";
-import "./home-option-two.css";
+import { IndustrialHomePage } from "@/components/industrial-home/IndustrialHomePage";
+import "./industrial-home.css";
 
 export default function Home() {
-  return <LocalizedHomePage locale="en" />;
+  return <IndustrialHomePage locale="en" />;
 }

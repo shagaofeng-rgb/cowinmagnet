@@ -6,7 +6,7 @@ import { InnerAction, InnerPage } from "@/components/InnerPage";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { PaginationNav } from "@/components/PaginationNav";
-import { QuoteForm, type ProductInquiryContext } from "@/components/QuoteForm";
+import { QuoteForm, type ProductInquiryContext, type EngineeringInquiryPrefill } from "@/components/QuoteForm";
 import { products } from "@/data/products";
 import { applications } from "@/data/applications";
 import { site } from "@/data/site";
@@ -117,13 +117,18 @@ export function LocalizedContactPage({ locale }: { locale: Locale }) {
   </InnerPage>;
 }
 
-export function LocalizedRequestQuotePage({ locale, selected, defaultProduct }: { locale: Locale; selected?: { context: ProductInquiryContext; image: string; title: string }; defaultProduct?: string }) {
+export function LocalizedRequestQuotePage({ locale, selected, defaultProduct, prefill }: {
+  locale: Locale;
+  selected?: { context: ProductInquiryContext; image: string; title: string };
+  defaultProduct?: string;
+  prefill?: EngineeringInquiryPrefill;
+}) {
   const t = getDictionary(locale);
   const labels = catalogLabels[locale];
   return <InnerPage locale={locale} title={t.requestQuote.eyebrow} variant="quote">
     <PageHero compact eyebrow={t.requestQuote.eyebrow} title={locale === "en" ? "Tell us about your application" : t.requestQuote.h1} description={locale === "en" ? "Share what you know. We will help clarify the configuration." : t.requestQuote.description} primaryHref="" />
     <div className="inner-container inner-quote-layout">
-      <div className="inner-form-panel"><QuoteForm variant="project" productContext={selected?.context} defaultProduct={defaultProduct} /></div>
+      <div className="inner-form-panel"><QuoteForm variant="project" productContext={selected?.context} defaultProduct={defaultProduct} prefill={prefill} /></div>
       <aside className="inner-quote-side">
         {selected ? <section><h2>{labels.selected}</h2><Image src={selected.image} alt={selected.title} width={430} height={280} sizes="(max-width: 760px) 65vw, 300px" /><strong>{selected.title}</strong>{selected.context.model ? <p>{getPublicUi(locale).productModel}: <bdi>{selected.context.model}</bdi></p> : null}</section> : null}
         <ContactLinks locale={locale} />
