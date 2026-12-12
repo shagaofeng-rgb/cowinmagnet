@@ -120,7 +120,10 @@ export const newsCategories = [
   }
 ];
 
+import { industryEditions } from "./industryEditions.js";
+
 export const newsPosts = [
+  ...industryEditions,
   {
     slug: "ai-metal-recovery-platforms-recycling",
     title: "AI Metal Recovery Platforms Put More Pressure on Upstream Ferrous Removal",
