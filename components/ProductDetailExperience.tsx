@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, MessageCircle, Settings2, Workflow, Clipboard
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
 import { MetaProductView } from "@/components/MetaProductView";
+import { equipmentCutout } from "@/lib/industrialEquipment";
 import { ProductImageViewer } from "@/components/ProductImageViewer";
 import { ProductDetailSectionTabs } from "@/components/ProductDetailPanels";
 import { products, type Product } from "@/data/products";
@@ -133,6 +134,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
   // Legacy gallery imports may contain a third-party logo, QR code or unrelated visual.
   // Only the primary product image is published until each extra image is editorially verified.
   const gallery = [product.image];
+  const cutout = equipmentCutout(product.image);
   const related = relatedProducts(product);
   const productCategories = productCategoryPages.map((category) => ({
     ...category,
@@ -179,7 +181,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
           {localizedBreadcrumbs.map((item, index) => <span key={item.path}>{index === localizedBreadcrumbs.length - 1 ? <span aria-current="page">{item.name}</span> : <Link href={item.path}>{item.name}</Link>}{index < localizedBreadcrumbs.length - 1 ? <i aria-hidden>/</i> : null}</span>)}
         </nav>
         <section className="product-detail-hero">
-          <ProductImageViewer src={product.image} title={displayName} openLabel={ui.openImage} closeLabel={ui.closeMenu} />
+          <ProductImageViewer src={product.image} cutout={cutout} title={displayName} openLabel={ui.openImage} closeLabel={ui.closeMenu} />
           <div className="product-hero-copy">
             <div className="product-hero-meta"><span>{localizedCategory}</span>{models.length ? <span>{ui.productModel}: {models.join(" / ")}</span> : null}</div>
             <h1>{displayName}</h1>
@@ -195,7 +197,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
 
           <div className="product-detail-content">
             <ProductDetailSectionTabs initialSection={initialSection} />
-            <section data-product-panel="overview" hidden={initialSection !== "overview"} className="product-detail-section product-overview-section">
+            <section data-product-panel="overview" hidden={initialSection !== "overview" && initialSection !== "support"} className="product-detail-section product-overview-section">
               <div className="product-detail-section-heading"><h2>{t.productDetail.overview}</h2></div>
               {landing ? <ProductLandingUses landing={landing} /> : <div className="product-prose"><p>{summary}</p><p>{original.product} <Link href={`/en/products/${product.slug}`} hrefLang="en">{original.link}</Link></p></div>}
             </section>
@@ -216,9 +218,21 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
               </div>
               {landing ? <ProductLandingSeries model={inquiryModel} label={ui.productModel} /> : models.length ? <div className="product-specification-table" role="table" aria-label={t.productDetail.specifications}><div role="row"><span>{ui.productModel}</span><strong>{models.join(" / ")}</strong></div></div> : null}
             </section>
-            <section data-product-panel="support" hidden={initialSection !== "support"} className="product-final-cta" aria-labelledby="product-final-cta-title"><div className="product-final-media"><Image src={product.image} alt={displayName} width={660} height={440} sizes="(max-width: 900px) 100vw, 46vw" /></div><div className="product-final-form"><span className="eyebrow">{t.productDetail.quoteTitle}</span><h2 id="product-final-cta-title">{t.productDetail.ctaTitle}</h2><p>{t.productDetail.ctaText}</p><QuoteForm compact productContext={inquiryContext} /></div></section>
           </div>
         </div>
+        <section id="product-inquiry" className="product-final-cta" aria-labelledby="product-final-cta-title">
+          <div className="product-final-intro">
+            <span className="eyebrow">{t.productDetail.quoteTitle}</span>
+            <h2 id="product-final-cta-title">{t.productDetail.ctaTitle}</h2>
+            <p>{t.productDetail.ctaText}</p>
+            <div className="product-final-media" data-cutout={cutout ? "" : undefined}>
+              <Image src={cutout || product.image} alt={displayName} width={660} height={440} sizes="(max-width: 760px) 40vw, 36vw" />
+            </div>
+          </div>
+          <div className="product-final-form">
+            <QuoteForm compact productContext={inquiryContext} />
+          </div>
+        </section>
       </div>
       <div className="product-mobile-actions" aria-label={t.common.contactSales}>{mobileQuote}<a href={`https://wa.me/${site.whatsapp}?text=${localizedShareMessage}`} target="_blank" rel="noopener noreferrer nofollow" data-whatsapp-placement="product-final-cta" data-whatsapp-component="product-detail" data-whatsapp-product-slug={product.slug} data-whatsapp-product-name={displayName}>WhatsApp</a></div>
     </>;
@@ -242,7 +256,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
         </nav>
 
         <section className="product-detail-hero">
-          <ProductImageViewer src={product.image} title={displayName} openLabel={productUi.openImage} closeLabel={productUi.closeMenu} />
+          <ProductImageViewer src={product.image} cutout={cutout} title={displayName} openLabel={productUi.openImage} closeLabel={productUi.closeMenu} />
           <div className="product-hero-copy">
             <div className="product-hero-meta">
               <Link href={routeFor(locale, `/products/${productCategories.find((category) => category.category === product.category)?.slug || ""}`)}>{product.category}</Link>
@@ -390,6 +404,32 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
           </div>
         </section>
 
+        <section data-product-panel="support" hidden={initialSection !== "support"} className="product-detail-section product-faq-section">
+          <div className="product-detail-section-heading">
+            <span className="eyebrow">Product FAQ</span>
+            <h2>Questions to resolve before ordering</h2>
+          </div>
+          <div className="product-faq-list">
+            {profile.faqs.map((faq, index) => <details key={faq.question} open={index === 0}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+          </div>
+        </section>
+          </div>
+        </div>
+
+        <section id="product-inquiry" className="product-final-cta" aria-labelledby="product-final-cta-title">
+          <div className="product-final-intro">
+            <span className="eyebrow">Request a quote</span>
+            <h2 id="product-final-cta-title">Share the operating conditions for {displayName}</h2>
+            <p>Share your material, throughput and installation details so we can review the right configuration.</p>
+            <div className="product-final-media" data-cutout={cutout ? "" : undefined}>
+              <Image src={cutout || product.image} alt={displayName} width={660} height={440} sizes="(max-width: 760px) 40vw, 36vw" />
+            </div>
+          </div>
+          <div className="product-final-form">
+            <QuoteForm compact productContext={{ ...inquiryContext, name: landing ? displayName : product.name, selectionFields: profile.selectionFields }} />
+          </div>
+        </section>
+
         <section className="product-detail-section product-related-section">
           <div className="product-detail-section-heading">
             <span className="eyebrow">Process equipment</span>
@@ -406,28 +446,6 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
             ))}
           </div>
         </section>
-
-        <section data-product-panel="support" hidden={initialSection !== "support"} className="product-detail-section product-faq-section">
-          <div className="product-detail-section-heading">
-            <span className="eyebrow">Product FAQ</span>
-            <h2>Questions to resolve before ordering</h2>
-          </div>
-          <div className="product-faq-list">
-            {profile.faqs.map((faq, index) => <details key={faq.question} open={index === 0}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
-          </div>
-        </section>
-
-        <section data-product-panel="support" hidden={initialSection !== "support"} className="product-final-cta" aria-labelledby="product-final-cta-title">
-          <div className="product-final-media"><Image src={product.image} alt={`${displayName} inquiry support`} width={660} height={440} sizes="(max-width: 900px) 100vw, 46vw" /></div>
-          <div className="product-final-form">
-            <span className="eyebrow">Request a quote</span>
-            <h2 id="product-final-cta-title">Share the operating conditions for {displayName}</h2>
-            <p>Share your material, throughput and installation details so we can review the right configuration.</p>
-            <QuoteForm compact productContext={{ ...inquiryContext, name: landing ? displayName : product.name, selectionFields: profile.selectionFields }} />
-          </div>
-        </section>
-          </div>
-        </div>
       </div>
       <div className="product-mobile-actions" aria-label="Product contact actions">
         {landing ? mobileQuote : <Link href={quotePath}>Request a Quote</Link>}

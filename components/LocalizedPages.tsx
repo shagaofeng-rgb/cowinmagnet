@@ -401,6 +401,12 @@ export function LocalizedBlogDetailPage({ locale, post }: { locale: Locale; post
   const relatedInternalLinks = indexable ? getStaticInternalLinkSuggestions({ type: "blog", slug: post.slug, limit: 5 }) : [];
   const publicContent = stripLegacyEditorialSections(post.content);
   const headings = markdownHeadings(publicContent);
+  // A few imported excerpts stop mid-word. Use the complete opening paragraph
+  // only when its prefix matches the excerpt exactly.
+  const lead = publicContent.split(/\n\s*\n/).find(paragraph =>
+    post.excerpt && paragraph.startsWith(post.excerpt) && /^\p{L}/u.test(paragraph.slice(post.excerpt.length))
+  );
+  const intro = lead && lead.length < 500 ? lead : post.excerpt;
   const entryPath = `/blog/${post.slug}`;
   const hasSearchEntry = Boolean(getProductSearchEntry(entryPath, locale));
   const article = <article className="blog-article" lang="en"><MarkdownContent content={publicContent} /></article>;
@@ -408,7 +414,7 @@ export function LocalizedBlogDetailPage({ locale, post }: { locale: Locale; post
     <InnerPage locale={locale} title={post.title} parent={{ label: t.nav.blog, href: "/blog" }} variant="blog-detail">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: post.title, description: post.metaDescription, image: absoluteUrl(post.image), datePublished: post.publishedAt, dateModified: post.updatedAt, author: { "@type": "Organization", name: site.name }, publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: absoluteUrl("/images/cowin-logo.png") } } }} />
       {locale !== "en" ? <p className="inner-container inner-original-note">{ui.news[8]}</p> : null}
-      <section className="blog-hero"><div className="blog-hero-copy"><span className="eyebrow" lang="en">{post.category}</span><h1 lang="en">{post.h1}</h1><p lang="en">{post.excerpt}</p><div className="blog-meta"><span>{t.common.updated} {new Intl.DateTimeFormat(locale, { month: "short", day: "2-digit", year: "numeric" }).format(new Date(`${post.updatedAt}T00:00:00Z`))}</span><span>{post.readingTime} {t.common.minRead}</span></div></div><div className="blog-hero-image"><BlogImage src={post.image} width={980} height={620} alt={post.title} priority /></div></section>
+      <section className="blog-hero"><div className="blog-hero-copy"><span className="eyebrow" lang="en">{post.category}</span><h1 lang="en">{post.h1}</h1><p lang="en">{intro}</p><div className="blog-meta"><span>{t.common.updated} {new Intl.DateTimeFormat(locale, { month: "short", day: "2-digit", year: "numeric" }).format(new Date(`${post.updatedAt}T00:00:00Z`))}</span><span>{post.readingTime} {t.common.minRead}</span></div></div><div className="blog-hero-image"><BlogImage src={post.image} width={980} height={620} alt={post.title} priority /></div></section>
       <div className="inner-container inner-article-layout">
         <aside className="inner-article-rail">
           {headings.length ? <nav aria-label={articleLabels.contents}><strong>{articleLabels.contents}</strong><ol>{headings.map((heading) => <li key={heading.id} lang="en"><a href={`#${heading.id}`}>{heading.label}</a></li>)}</ol></nav> : null}

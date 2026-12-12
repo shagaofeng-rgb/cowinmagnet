@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { IndustrialHomePage } from "@/components/industrial-home/IndustrialHomePage";
 import { getDictionary, isLocale, localizedPageAlternates, localizedPageRobots, type Locale } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/seo";
-import "../industrial-home.css";
 
 type PageProps = { params: Promise<{ locale: string }> };
 

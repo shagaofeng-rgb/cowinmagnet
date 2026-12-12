@@ -41,15 +41,16 @@
   background: var(--home-black);
   isolation: isolate;
   overflow: clip;
-  --home-header-height: 70px;
+  --home-header-height: 72px;
+  --home-section-space: clamp(48px, 4.5vw, 80px);
   --home-motion-ease: cubic-bezier(.18, .76, .24, 1);
 }
 
 .cowin-home :is(h1, h2, h3, p) { color: inherit; }
 .cowin-home p { color: var(--home-muted); }
-.cowin-home :where(a, button, input, select, summary):focus-visible,
+.cowin-home :where(a, button, input, select, textarea):focus-visible,
 .site-header-industrial :where(a, button):focus-visible,
-.footer-industrial :where(a, summary):focus-visible {
+.footer-industrial :where(a, button):focus-visible {
   outline: 2px solid var(--home-cyan);
   outline-offset: 4px;
 }
@@ -57,6 +58,7 @@
 .cowin-home [data-home-section] { scroll-margin-block-start: calc(var(--home-header-height) + 10px); }
 .cowin-home-container { width: min(100% - var(--home-gutter) * 2, 1440px); margin-inline: auto; min-width: 0; }
 
+.cowin-home :is(h1,h2,h3,p,a,button,label) { overflow-wrap: anywhere; }
 .cowin-home .cowin-home-heading {
   margin: 0;
   color: var(--home-white);
@@ -80,7 +82,7 @@
 .cowin-home-button {
   display: inline-flex;
   width: fit-content;
-  min-height: 42px;
+  min-height: 46px;
   gap: 10px;
   align-items: center;
   justify-content: center;
@@ -90,7 +92,7 @@
   color: var(--home-white);
   font: inherit;
   font-weight: 700;
-  font-size: clamp(.78rem, .98vw, .97rem);
+  font-size: clamp(.88rem, 1.03vw, 1rem);
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
@@ -102,30 +104,28 @@
 .cowin-home-button-glow { border-color: var(--home-cyan); background: #091b29d9; box-shadow: inset 0 0 10px #03ebff17, 0 0 10px #22e6f646; }
 .cowin-home-button-glow svg { color: var(--home-cyan); }
 .cowin-home-button-glow:hover { background: #103343; box-shadow: inset 0 0 14px #22e6f620, 0 0 14px #22e6f66b; }
-.cowin-home-button-outline { border-color: #d8e4e9; background: #07111bbd; }
-.cowin-home-button-outline:hover { border-color: var(--home-cyan); background: #102837; }
 .cowin-home-button-solid { border-color: #8bfdff; color: #031621; background: #0ee4f7; box-shadow: inset 0 0 15px #a2fcff76, 0 0 18px #22e6f650; }
 .cowin-home-button-solid:hover { background: #86f4fc; box-shadow: 0 0 20px #22e6f674; }
 
 .cowin-home-text-link { display: inline-flex; align-items: center; gap: 8px; color: #88eff9; font-weight: 700; }
 .cowin-home-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Clipping the viewport without creating a second scrolling container lets the header stay sticky. */
-html:has(.cowin-home), body:has(.cowin-home) { overflow-x: clip; }
-body:has(.cowin-home) .whatsapp-float {
-  top: auto;
-  bottom: max(17px, env(safe-area-inset-bottom));
-  right: max(16px, env(safe-area-inset-right));
-  transform: none;
-  width: 46px;
-  height: 46px;
+/* Keep one scroll container and canvas when Next changes the main content.
+   Smooth document scrolling otherwise carries the old offset into a new route. */
+html:has(.locale-shell, .inner-page, .cowin-home),
+body:has(.locale-shell, .inner-page, .cowin-home) {
+  overflow-x: clip;
+  scroll-behavior: auto;
+  background: #050c14;
 }
-body:has(.cowin-home) .whatsapp-float :is(.whatsapp-float-wave,.whatsapp-float-ring) { animation: none; }
-body:has(.cowin-home) .whatsapp-float svg { width: 24px; height: 24px; }
+@media (min-width: 901px) {
+  .cowin-home, .footer-industrial { --home-gutter: clamp(68px, 3.9vw, 76px); }
+}
 
-/* Shared header, with the homepage colors applied only on homepage routes. */
+/* The masthead stays mounted on the home, catalogue and content routes. */
 .site-header.site-header-industrial {
   background: #06131ef5;
+  overflow: visible;
   border-block-end: 1px solid #83cee329;
   color: var(--home-white);
   z-index: 45;
@@ -144,7 +144,7 @@ body:has(.cowin-home) .whatsapp-float svg { width: 24px; height: 24px; }
 .site-header-industrial .brand { flex-shrink: 0; gap: 9px; }
 .site-header-industrial .brand img { width: 38px; height: 38px; object-fit: contain; }
 .site-header-industrial .brand span,
-.footer-industrial .cowin-home-footer-bar .footer-brand-mark span {
+.footer-industrial .footer-brand-mark span {
   color: var(--home-white);
   font: italic 850 clamp(1.08rem, 1.6vw, 1.61rem)/1 var(--home-display);
   letter-spacing: -.024em;
@@ -155,7 +155,7 @@ body:has(.cowin-home) .whatsapp-float svg { width: 24px; height: 24px; }
   padding-inline: 6px;
   color: var(--home-white);
   gap: 4px;
-  font-size: clamp(.72rem, .9vw, .94rem);
+  font-size: clamp(.78rem, .96vw, 1rem);
   font-weight: 640;
 }
 .site-header-industrial .nav-trigger svg { margin-inline-start: 3px; vertical-align: middle; }
@@ -184,12 +184,37 @@ body:has(.cowin-home) .whatsapp-float svg { width: 24px; height: 24px; }
   background: #0a202e;
   color: #f2f7fa;
 }
-.site-header-industrial .language-option { color: #d6e8ef; background: transparent; }
-.site-header-industrial .language-option:hover, .site-header-industrial .language-option.is-active { color: #ccfbff; background: #144257; }
+.site-header-industrial .language-menu a { color: #d6e8ef; }
+.site-header-industrial .language-menu a span { color: var(--home-cyan); }
+.site-header-industrial .language-menu a:is(:hover,.active),
+.site-header.site-header-industrial :is(.nav-links a, .nav-trigger, .mobile-site-nav > a)[aria-current] {
+  color: #87f8ff;
+  background: #113448;
+}
+.site-header-industrial .mega-card-grid span { color: var(--home-muted); }
+.site-header-industrial .has-mega.mega-open .nav-trigger { color: #87f8ff; background: #113448; }
+.site-header-industrial .mega-intro h3 { margin-block-start: 0; font-size: clamp(1.22rem, 1.6vw, 1.45rem); }
+.site-header-industrial .mega-link-grid { grid-template-rows: auto 1fr 1fr; }
+.site-header-industrial .mega-link-grid h4 { grid-column: 1/-1; margin-bottom: 4px; }
+.site-header-industrial .mega-link-grid a { display: flex; align-items: center; }
+.site-header-industrial .mega-panel { gap: 18px; padding: 18px; border-radius: 10px; max-height: calc(100dvh - 122px); overflow-y: auto; overscroll-behavior: contain; }
+.site-header-industrial .mega-panel :is(h3,h4,a,p) { overflow-wrap: anywhere; }
+.site-header-industrial .mega-menu {
+  width: min(980px, calc(100vw - 2 * var(--contact-space)));
+  padding-top: 8px;
+  transition: opacity .14s ease;
+  transform: translateX(-50%);
+}
+.site-header-industrial .mega-products .mega-panel { grid-template-columns: minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.2fr); }
+.site-header-industrial .mega-applications .mega-panel { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
+.site-header-industrial .mega-menu::before { top: -17px; height: 18px; }
+.site-header-industrial .mega-panel a:hover { transform: none; }
+.site-header-industrial .nav-links > a::after,
+.site-header-industrial .nav-trigger::after { background: var(--home-cyan); }
 .site-header-industrial .mega-panel :is(h3, h4, strong, a), .site-header-industrial .mega-panel p { color: #f2f7fa; }
 .site-header-industrial .mega-panel .mega-intro, .site-header-industrial .mega-panel .mega-section { background: #0d2636; }
-.site-header-industrial .mega-panel :is(.mega-chip-list a, .mega-link-grid a) { background: #123447; border-color: #29576f; }
-.site-header-industrial .mega-panel :is(.mega-chip-list a, .mega-link-grid a):hover { background: #19516a; }
+.site-header-industrial .mega-panel :is(.mega-chip-list a, .mega-link-grid a, .mega-card-grid a) { background: #123447; border-color: #29576f; }
+.site-header-industrial .mega-panel :is(.mega-chip-list a, .mega-link-grid a, .mega-card-grid a):hover { background: #19516a; }
 .site-header-industrial .mobile-nav-toggle { border-color: #31576a; color: #ecfcff; background: #0b2637; }
 .site-header-industrial .mobile-site-nav > a { color: #eaf4f8; border-color: #275067; background: #102d3d; }
 .site-header-industrial .mobile-site-nav > a:focus-visible, .site-header-industrial .mobile-site-nav > a:hover { color: #a4f5fc; }
@@ -216,10 +241,10 @@ body:has(.cowin-home) .whatsapp-float svg { width: 24px; height: 24px; }
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, .39fr) minmax(0, .61fr);
-  min-height: clamp(382px, 36.5vw, 634px);
+  min-height: clamp(428px, 39.5vw, 668px);
   align-items: center;
 }
-.cowin-home-hero-copy { position: relative; z-index: 3; padding-block: clamp(28px, 4vw, 62px); }
+.cowin-home-hero-copy { position: relative; z-index: 3; padding-block: clamp(36px, 4.3vw, 72px); }
 .cowin-home-kicker {
   display: flex;
   align-items: center;
@@ -232,7 +257,7 @@ body:has(.cowin-home) .whatsapp-float svg { width: 24px; height: 24px; }
   line-height: 1.4;
   text-transform: uppercase;
 }
-.cowin-home-kicker::before, .cowin-home-section-copy::before, .cowin-home-industry-copy::before {
+.cowin-home-kicker::before, .cowin-home-section-copy::before {
   display: inline-block;
   width: 30px;
   height: 3px;
@@ -243,9 +268,9 @@ body:has(.cowin-home) .whatsapp-float svg { width: 24px; height: 24px; }
 }
 .cowin-home:lang(ar) .cowin-home-kicker { letter-spacing: 0; }
 .cowin-home .cowin-home-hero h1 {
-  font-size: clamp(37px, 4.02vw, 66px);
+  font-size: clamp(37px, 3.88vw, 63px);
   text-wrap: initial;
-  white-space: nowrap;
+  white-space: normal;
 }
 .cowin-home .cowin-home-hero h1 span { display: block; }
 .cowin-home .cowin-home-hero h1 .is-cyan { color: #23eafb; }
@@ -279,13 +304,13 @@ body:has(.cowin-home) .whatsapp-float svg { width: 24px; height: 24px; }
   filter: drop-shadow(0 0 5px #13d5f5) drop-shadow(0 0 13px #0bb7dc);
   pointer-events: none;
 }
-.cowin-home-hero-equipment { position: relative; z-index: 2; align-self: stretch; min-width: 0; margin-inline: -2% 6%; overflow: clip; container-type: size; }
+.cowin-home-hero-equipment { position: relative; z-index: 2; align-self: stretch; min-width: 0; margin-inline: -1% -1%; overflow: clip; container-type: size; }
 .cowin-home-device-frame {
   position: absolute;
   z-index: 3;
-  left: 47.5%;
+  left: 50%;
   top: 46.5%;
-  width: 91%;
+  width: 94%;
   max-width: 141cqh;
   aspect-ratio: 1440 / 644;
   transform: translate(-50%, -50%);
@@ -294,7 +319,7 @@ body:has(.cowin-home) .whatsapp-float svg { width: 24px; height: 24px; }
   position: absolute;
   z-index: 3;
   inset: 0;
-  filter: drop-shadow(0 21px 13px #0008) drop-shadow(0 3px 4px #84d9eb45);
+  isolation: isolate;
 }
 .cowin-home-hero-machine img { object-fit: contain; object-position: center; }
 .cowin-home-suspension { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: .82; pointer-events: none; }
@@ -302,8 +327,8 @@ body:has(.cowin-home) .whatsapp-float svg { width: 24px; height: 24px; }
 .cowin-home-part-guides path { stroke: #6df2ff; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .cowin-home-part-guides circle { fill: #c4fbff; filter: drop-shadow(0 0 5px #00e7ff); }
 .cowin-home-field { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.cowin-home-field-glow { stroke: #27e5fa; stroke-width: 9; opacity: .23; filter: blur(5px); }
-.cowin-home-field-lines { stroke: url(#cowin-field-depth); stroke-width: 2.8; }
+.cowin-home-field-glow { stroke: #27e5fa; stroke-width: 11; opacity: .35; filter: blur(5px); }
+.cowin-home-field-lines { stroke: url(#cowin-field-depth); stroke-width: 3.2; }
 .cowin-home-field-flow { stroke: #b9fcff; stroke-width: 3.8; stroke-linecap: round; stroke-dasharray: .07 .93; opacity: .62; }
 .cowin-home-metal-edge { fill: none; stroke: #e1f4fa; stroke-width: 1.8; stroke-linecap: round; }
 .cowin-home-fragment-nut {
@@ -353,7 +378,7 @@ body:has(.cowin-home) .whatsapp-float svg { width: 24px; height: 24px; }
 .cowin-home-annotations li:nth-child(1) { bottom: calc(100% + 8px); left: 3%; }
 .cowin-home-annotations li:nth-child(2) { bottom: calc(100% + 8px); right: 0; }
 .cowin-home-annotations li:nth-child(3) { bottom: calc(8% + 5px); right: 0; }
-.cowin-home-illustration-tag, .cowin-home-blueprint figcaption, .cowin-home-industry-art figcaption {
+.cowin-home-illustration-tag {
   color: #e2f1f5;
   background: #081a28de;
   border: 1px solid #40768a8c;
@@ -381,467 +406,763 @@ body:has(.cowin-home) .whatsapp-float svg { width: 24px; height: 24px; }
   .cowin-home[data-page-active] .cowin-home-demo-playback { display: inline-grid; }
 }
 
+/* The chapter rail keeps its own margin, independent of the active section. */
 .cowin-home-section-nav {
-  --rail-dot-offset: 2px;
-  --rail-line-offset: 6px;
   position: fixed;
   z-index: 22;
-  inset: calc(var(--home-header-height) + 23px) max(7px,calc((100vw - 1630px) / 2)) auto auto;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  right: 8px;
   display: grid;
-  gap: 0;
-  width: 78px;
+  width: 92px;
 }
-.cowin-home-section-nav::before { content: ""; position: absolute; z-index: -1; inset-block: 14px 24px; inset-inline-start: var(--rail-line-offset); width: 1px; background: #89b7cc; }
+/* Leave the middle of the rail free for the right-hand WhatsApp control. */
+.cowin-home-section-nav a:nth-child(4) { margin-block-start: 102px; }
+.cowin-home-section-nav::before {
+  position: absolute;
+  inset-block: 22px;
+  inset-inline-start: 6px;
+  width: 1px;
+  background: linear-gradient(#5b879e calc(50% - 43px), transparent calc(50% - 43px) calc(50% + 43px), #5b879e calc(50% + 43px));
+  content: "";
+}
 .cowin-home-section-nav a {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1px;
+  gap: 2px;
   position: relative;
-  min-height: 43px;
-  padding-inline-start: 17px;
+  min-height: 48px;
+  padding-inline-start: 18px;
   align-content: center;
-  color: #edf7fa;
-  font-size: .64rem;
-  line-height: 1.1;
+  color: #d5e8f1;
+  font-size: .7rem;
+  line-height: 1.15;
   overflow-wrap: anywhere;
   text-shadow: 0 1px 5px #000, 0 0 7px #000;
 }
-.cowin-home-section-nav a::before { position: absolute; content: ""; border: 1px solid #daf3ff; border-radius: 50%; background: #0b1825; inset-block-start: 11px; inset-inline-start: var(--rail-dot-offset); width: 9px; height: 9px; }
-.cowin-home-section-nav a[aria-current] { color: #5cf5ff; font-weight: 800; }
-.cowin-home-section-nav a[aria-current]::before { border-color: #c9fcff; background: #23e9f9; box-shadow: 0 0 0 3px #29e8f42e, 0 0 11px 2px #15eaff; }
-:dir(rtl) .cowin-home-section-nav { right: auto; left: max(9px,calc((100vw - 1630px) / 2)); }
-.cowin-home-section-nav[data-compact="true"] { width: 28px; --rail-dot-offset: 10px; --rail-line-offset: 14px; }
-.cowin-home-section-nav[data-compact="true"] a { padding: 0; }
-.cowin-home-section-nav[data-compact="true"] .cowin-home-section-number { display: none; }
-.cowin-home-section-nav[data-compact="true"] .cowin-home-section-name {
-  position: absolute; inset-block-start: 15px; inset-inline-end: 100%; transform: translateY(-50%);
-  padding: 5px 8px; border: 1px solid #40768a; border-radius: 4px; background: #081a28;
-  font-size: .75rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .16s ease-out;
+.cowin-home-section-number { font-size: .65rem; font-variant-numeric: tabular-nums; }
+.cowin-home-section-nav a::before {
+  position: absolute;
+  content: "";
+  border: 1px solid #a3cbdb;
+  border-radius: 50%;
+  background: #0b1825;
+  inset-block-start: 12px;
+  inset-inline-start: 2px;
+  width: 9px;
+  height: 9px;
 }
-.cowin-home-section-nav[data-compact="true"] a:is(:hover,:focus-visible) .cowin-home-section-name { opacity: 1; }
+.cowin-home-section-nav a:is([aria-current],:hover,:focus-visible) { color: #61f5ff; }
+.cowin-home-section-nav a[aria-current] { font-weight: 750; }
+.cowin-home-section-nav a[aria-current]::before {
+  border-color: #c9fcff;
+  background: #23e9f9;
+  box-shadow: 0 0 0 3px #29e8f42e, 0 0 11px 2px #15eaff;
+}
+@media (min-width: 1200px) {
+  .cowin-home, .footer-industrial {
+    --home-rail: max(0px, 114px - max(var(--home-gutter), (100vw - 1440px) / 2));
+  }
+  .cowin-home-container, .footer-industrial :is(.footer-grid, .footer-bottom) {
+    padding-right: var(--home-rail);
+  }
+}
+@media (max-width: 1199px), (max-height: 599px) {
+  .cowin-home-section-nav { display: none; }
+}
 
-.cowin-home-technology, .cowin-home-equipment, .cowin-home-engineering, .cowin-home-industries, .cowin-home-contact-banner { border-block-end: 1px solid #386177; }
-.cowin-home-technology {
-  position: relative;
-  background: radial-gradient(ellipse at 68% 88%,#0b3d54b3 0%,#092336 33%,#07151f 77%,#07141e 100%);
+.cowin-home :is(.cowin-home-technology,.cowin-home-equipment,.cowin-home-engineering,.cowin-home-industries,.cowin-home-contact-banner) {
+  border-block-end: 1px solid #305365;
 }
-.cowin-home-showcase-layout { display: grid; grid-template-columns: minmax(0,.26fr) minmax(0,.74fr); align-items: center; gap: clamp(15px, 2.2vw, 38px); }
-.cowin-home-section-copy { padding-block: clamp(26px, 3.3vw, 53px); }
-.cowin-home-section-copy::before, .cowin-home-industry-copy::before { margin-block-end: 9px; }
-.cowin-home-section-copy h2, .cowin-home-industry-copy h2, .cowin-home-contact h2 { font-size: clamp(29px, 3.15vw, 51px); }
-.cowin-home-section-copy p { max-width: 36ch; margin-block: 13px 17px; font-size: clamp(.86rem, 1.14vw, 1.08rem); line-height: 1.42; }
-.cowin-home-tech-stage { position: relative; min-width: 0; padding-block: clamp(18px, 2.1vw, 31px) 37px; isolation: isolate; }
+.cowin-home-showcase-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 26fr) minmax(0, 74fr);
+  align-items: center;
+  gap: clamp(28px, 3.6vw, 64px);
+}
+.cowin-home-section-copy { min-width: 0; }
+.cowin-home-section-copy::before { display: block; margin-block-end: 16px; }
+.cowin-home-section-copy h2, .cowin-home-industry-heading h2, .cowin-home-contact-layout h2 {
+  font-size: clamp(30px, 2.95vw, 48px);
+  line-height: 1.04;
+}
+.cowin-home-section-copy p {
+  max-width: 38ch;
+  margin-block: 18px 24px;
+  font-size: clamp(.96rem, 1.11vw, 1.08rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* Keep the light track behind the equipment. The copy stays upright on every panel. */
+.cowin-home-technology {
+  background: radial-gradient(ellipse at 68% 80%,#0c3c52 0%,#092233 38%,#06141f 82%);
+  padding-block: var(--home-section-space);
+}
+.cowin-home-tech-stage { position: relative; min-width: 0; isolation: isolate; }
 .cowin-home-light-track {
   position: absolute;
   z-index: -1;
-  inset: auto -4% 8px;
-  width: 108%;
-  height: 27%;
+  inset: auto -3% -26px;
+  width: 106%;
+  height: 26%;
   overflow: visible;
-  stroke: #45def8;
-  stroke-width: 2;
-  filter: drop-shadow(0 0 5px #05cfff) drop-shadow(0 0 12px #05ccff93);
-  opacity: .95;
+  stroke: #35d8f5;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 2px 6px #05cfff);
 }
-.cowin-home-tech-deck { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(6px, .8vw, 13px); perspective: 850px; }
+.cowin-home-tech-deck {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  column-gap: clamp(10px, 1vw, 18px);
+}
 .cowin-home-tech-panel {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
   min-width: 0;
-  min-height: 210px;
-  padding: 0 9px 11px;
-  background: linear-gradient(150deg,#174458 0%,#0c2b3e 49%,#0a2436 75%,#1b5a72 100%);
-  border: 1px solid #6ceafaad;
-  border-radius: 12% 5% 3% 3% / 6% 6% 3% 3%;
-  box-shadow: inset 0 5px 15px #51d9fa24, inset 0 -5px 8px #34eaff37, 0 4px 12px #0008;
-  transform-origin: center bottom;
-  transition: border-color .18s, box-shadow .18s;
+  background: linear-gradient(155deg,#164358 0%,#0b2537 53%,#0b2436 78%,#12415a 100%);
+  border: 1px solid #3d8397;
+  border-radius: 12px 12px 4px 4px;
+  padding: 0 clamp(12px, 1.1vw, 20px) 20px;
+  transition: border-color .2s, background-color .2s;
 }
-.cowin-home-tech-panel:nth-child(1) { transform: rotateY(8deg) rotateZ(-4deg) translateY(-3px); }
-.cowin-home-tech-panel:nth-child(2) { transform: rotateY(3deg) rotateZ(-1.7deg); }
-.cowin-home-tech-panel:nth-child(3) { transform: rotateY(-3deg) rotateZ(1.7deg); }
-.cowin-home-tech-panel:nth-child(4) { transform: rotateY(-8deg) rotateZ(4deg) translateY(-3px); }
-.cowin-home-tech-panel:is(:focus-visible,:active) { border-color: #a5f7ff; }
-.cowin-home-tech-panel:focus-visible { --tech-scan: cowin-home-inspect; --tech-photo-scale: 1.045; }
-@media (hover: hover) and (pointer: fine) {
-  .cowin-home-tech-panel:hover { --tech-scan: cowin-home-inspect; --tech-photo-scale: 1.045; border-color: #a5f7ff; }
+.cowin-home-tech-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 9% auto;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#87f6ff,transparent);
 }
-.cowin-home-tech-image { position: relative; overflow: clip; isolation: isolate; height: clamp(94px, 10vw, 155px); margin-block: 5px 2px; }
+.cowin-home-tech-panel:is(:hover,:focus-visible) {
+  --tech-scan: cowin-home-inspect;
+  border-color: #9df8ff;
+}
+.cowin-home-tech-image {
+  position: relative;
+  height: clamp(112px, 10.2vw, 170px);
+  overflow: clip;
+  margin-block: 4px 10px;
+  isolation: isolate;
+}
 .cowin-home-tech-image img { object-fit: contain; object-position: center; }
+.cowin-home-tech-image-magnetic-principle img {
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 99%);
+}
 @media (prefers-reduced-motion: no-preference) {
-  .cowin-home-tech-image img {
-    transform: scale(var(--tech-photo-scale, 1));
-    transition: transform .3s var(--home-motion-ease);
-  }
   .cowin-home-tech-image::after {
     position: absolute; inset: -12% auto -12% 0; width: 33%; opacity: 0;
     pointer-events: none; content: "";
     background: linear-gradient(90deg, transparent, #7dedff1a 50%, #c3faff8c 95%, transparent);
     animation: var(--tech-scan, none) .57s var(--home-motion-ease) both;
   }
-  .cowin-home-tech-panel:active .cowin-home-tech-image img { transform: scale(.985); transition-duration: .1s; }
 }
 @keyframes cowin-home-inspect {
   0% { opacity: 0; transform: translateX(-135%) skewX(-12deg); }
   23% { opacity: .9; }
   100% { opacity: 0; transform: translateX(350%) skewX(-12deg); }
 }
-.cowin-home-tech-image-magnetic-principle img { border-radius: 10px; mix-blend-mode: screen; mask-image: radial-gradient(ellipse at center, #000 52%, transparent 96%); }
-.cowin-home-tech-caption { display: flex; align-items: center; gap: 7px; }
-.cowin-home-tech-caption svg { flex: 0 0 25px; color: #98f2ff; }
+.cowin-home-tech-caption { display: flex; align-items: center; gap: 9px; min-height: 2.6em; }
+.cowin-home-tech-caption svg { flex: 0 0 23px; color: #8af6ff; }
 .cowin-home .cowin-home-tech-caption h3 {
   margin: 0;
   color: #f6fbff;
-  font: italic 800 clamp(.77rem, 1.22vw, 1.15rem)/1.05 var(--home-display);
+  font: italic 800 clamp(.94rem, 1.16vw, 1.18rem)/1.13 var(--home-display);
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
-.cowin-home-tech-panel p { margin: 6px 0 0; color: #d9eaf1; font-size: clamp(.72rem, .78vw, .85rem); line-height: 1.32; }
-.cowin-home:lang(ar) .cowin-home-tech-caption h3 { font: 750 clamp(.84rem, 1.28vw, 1.2rem)/1.25 Tahoma,Arial,sans-serif; }
+.cowin-home-tech-panel p { margin: 10px 0 0; color: #d2e5ef; font-size: clamp(.84rem,.95vw,.94rem); line-height: 1.48; }
+.cowin-home:lang(ar) :is(.cowin-home-tech-caption h3,.cowin-home-stage-item a span,.cowin-home-industry h3,.cowin-home-selector h3,.video-showcase h2) {
+  font-family: Tahoma,Arial,sans-serif;
+  font-style: normal;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
 
-.cowin-home-equipment { background: radial-gradient(ellipse at 61% 78%,#0b3149 0%,#092334 48%,#071521 95%); }
+/* One uninterrupted display stand for the flagship and two equipment shelves. */
+.cowin-home-equipment {
+  background: radial-gradient(ellipse at 52% 50%,#10334b 0%,#091f2f 51%,#06151f 100%);
+  padding-block-start: var(--home-section-space);
+}
 .cowin-home-product-stage {
-  height: clamp(266px, 23.8vw, 396px);
+  display: grid;
+  grid-template-columns: minmax(0, 44fr) repeat(2,minmax(0, 28fr));
+  gap: 22px clamp(16px, 2vw, 36px);
+  align-items: center;
   min-width: 0;
-  position: relative;
   margin: 0;
   padding: 0;
-  isolation: isolate;
   list-style: none;
 }
-.cowin-home-product-stage::before {
+.cowin-home-stage-overband { grid-row: span 2; }
+.cowin-home-stage-item { min-width: 0; }
+.cowin-home-stage-item a { display: grid; gap: 14px; color: var(--home-white); }
+.cowin-home-stage-image {
+  position: relative;
+  height: clamp(112px, 9.2vw, 152px);
+  isolation: isolate;
+}
+.cowin-home-stage-overband .cowin-home-stage-image { height: clamp(170px, 15vw, 236px); }
+.cowin-home-stage-image::before {
   position: absolute;
   z-index: -1;
-  left: 0;
-  bottom: 6%;
-  width: 100%;
-  height: 18%;
-  transform: perspective(560px) rotateX(28deg);
+  inset: auto 1% 0;
+  height: 24%;
+  transform: perspective(180px) rotateX(46deg);
   transform-origin: center bottom;
-  background: linear-gradient(180deg,#247b9d73 0%,#112f43 8%,#0c2537 100%);
-  border-block-start: 2px solid #6aefff83;
-  border-block-end: 2px solid #27d6ee;
-  box-shadow: 0 -5px 22px #1bb3e045, 0 4px 22px #22e6f63a, inset 0 0 25px #174559;
+  background: linear-gradient(180deg,#1b577188,#0c2433);
+  border-block: 1px solid #367b90;
+  border-block-end-color: #49ddee;
+  box-shadow: 0 5px 20px #03d7f623;
   content: "";
 }
-.cowin-home-stage-item { position: absolute; display: grid; min-width: 0; }
-.cowin-home-stage-item a { display: block; height: 100%; position: relative; color: var(--home-white); }
-.cowin-home-stage-image { position: absolute; z-index: 1; inset: 0 0 15%; transition: transform .24s, filter .24s; filter: drop-shadow(0 11px 10px #000a); }
-.cowin-home-stage-image img { object-fit: contain; object-position: center bottom; }
-.cowin-home-stage-item a:hover .cowin-home-stage-image, .cowin-home-stage-item a:focus-visible .cowin-home-stage-image { transform: translateY(-5px); filter: drop-shadow(0 8px 12px #1ee6fa42); }
+.cowin-home-stage-image img {
+  object-fit: contain;
+  object-position: center bottom;
+  padding-bottom: 8px;
+  filter: drop-shadow(0 9px 6px #0008);
+}
 .cowin-home-stage-item a span {
-  position: absolute;
-  z-index: 2;
-  inset: auto 0 0 auto;
-  padding: 4px 8px;
-  max-width: 92%;
-  border-inline-start: 2px solid #3ee9f6;
-  background: #091c29ea;
-  color: #f7fcfe;
-  font: italic 740 clamp(.76rem,1.08vw,1.04rem)/1.13 var(--home-display);
+  display: block;
+  min-height: 2.55em;
+  color: #f2f9ff;
+  font: italic 720 clamp(.97rem,1.12vw,1.16rem)/1.24 var(--home-display);
+  text-align: center;
+  text-wrap: balance;
+  transition: color .2s;
 }
-.cowin-home:lang(ar) .cowin-home-stage-item a span { font-style: normal; font-family: Tahoma,Arial,sans-serif; }
-.cowin-home-stage-overband { inset: 0 auto 40% 0; width: 43%; }
-.cowin-home-stage-drum { inset: 0 auto 49% 43%; width: 36%; }
-.cowin-home-stage-overband::before, .cowin-home-stage-drum::before {
-  position: absolute;
-  inset: auto 14% -15% 9%;
-  height: 21%;
-  content: "";
-  background: linear-gradient(174deg,#17485f 10%,#0a2840 14%,#0a2031 85%);
-  border-block-start: 1px solid #5ee2ef;
-  box-shadow: 0 0 12px #39cbe959;
-  transform: skewX(-14deg);
-}
-.cowin-home-stage-pulley { inset: auto auto 4% 28%; width: 28%; height: 44%; }
-.cowin-home-stage-filter { inset: auto auto 4% 52%; width: 24%; height: 47%; }
-.cowin-home-stage-detector { inset: auto 0 4% auto; width: 25%; height: 43%; }
-.cowin-home-families { display: flex; flex-wrap: wrap; gap: 6px clamp(10px, 1.4vw, 21px); justify-content: space-between; border-block-start: 1px solid #3a687b; padding-block: 5px 9px; }
-.cowin-home-families a { display: flex; align-items: center; gap: 8px; min-height: 42px; color: #e2f5fa; font-size: clamp(.73rem, .92vw, .93rem); font-weight: 670; }
-.cowin-home-families a:hover { color: var(--home-cyan); }
-.cowin-home-families small { color: #8bdaec; font-size: .74rem; font-variant-numeric: tabular-nums; }
-
-.cowin-home-industries { position: relative; isolation: isolate; background: #0a2031; }
-.cowin-home-industry-art {
-  position: absolute;
-  z-index: -2;
-  inset: 0 37% 0 0;
-  margin: 0;
-  overflow: hidden;
-}
-.cowin-home-industry-art img { object-fit: cover; object-position: 51% 50%; }
-/* The outgoing photograph dissolves over the fully decoded next photograph. */
-.cowin-home-industry-photo { z-index: 1; opacity: 0; pointer-events: none; transition: opacity .34s var(--home-motion-ease); }
-.cowin-home-industry-photo[data-shown="true"] { z-index: 0; opacity: 1; transition: none; }
-.cowin-home-industry-art figcaption { position: absolute; z-index: 2; left: var(--home-gutter); bottom: 9px; }
-.cowin-home-industries::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,transparent 35%,#0a2031a2 53%,#0a2031 63%); pointer-events: none; }
-.cowin-home-industry-layout { min-height: clamp(219px, 20vw, 310px); display: grid; grid-template-columns: minmax(0,54fr) minmax(0,46fr); align-items: center; }
-.cowin-home-industry-copy { grid-column: 2; min-width: 0; padding-block: 21px; }
-.cowin-home-industry-copy h2 { max-width: 16ch; }
-.cowin-home-industry-tabs { position: relative; display: grid; grid-template-columns: repeat(var(--tab-count),minmax(0,1fr)); margin-block: 14px 7px; }
-.cowin-home-industry-tabs::after {
-  position: absolute; inset-inline-start: 0; inset-block-end: 0; width: calc(100% / var(--tab-count)); height: 2px;
-  background: #67effa; pointer-events: none; content: "";
-  transform: translateX(calc(var(--tab-index) * 100%)); transition: transform .25s var(--home-motion-ease);
-}
-:dir(rtl) .cowin-home-industry-tabs::after { transform: translateX(calc(var(--tab-index) * -100%)); }
-.cowin-home-industry-tabs button {
-  position: relative;
+.cowin-home-stage-overband a span { font-size: clamp(1.15rem, 1.5vw, 1.5rem); }
+.cowin-home-stage-item svg { display: inline-block; vertical-align: -.14em; color: #70f4ff; }
+.cowin-home-stage-item a:is(:hover,:focus-visible) span { color: #74f6ff; }
+.cowin-home-stage-item a:is(:hover,:focus-visible) .cowin-home-stage-image::before { border-color: #68edff; box-shadow: 0 5px 20px #03d7f655; }
+.cowin-home-families {
   display: grid;
-  gap: 5px;
-  justify-items: center;
-  align-content: start;
-  min-block-size: 65px;
-  padding: 5px 4px 9px;
-  border: 0;
-  border-radius: 0;
-  border-inline-end: 1px solid #368094;
-  color: #e6f3fa;
-  font: inherit;
-  font-weight: 680;
-  font-size: clamp(.75rem, 1.04vw, .98rem);
-  line-height: 1.16;
-  background: transparent;
-  cursor: pointer;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 0 clamp(12px,1.8vw,30px);
+  margin-block-start: 32px;
+  padding-block-end: 16px;
 }
-.cowin-home-industry-tabs button:last-child { border-inline-end: 0; }
-.cowin-home-industry-tabs button svg { color: #a4e5f0; }
-.cowin-home-industry-tabs button[aria-selected="true"] { color: #a7faff; }
-.cowin-home-industry-tabs button:hover { background: #143b4e; }
-.cowin-home-industry-panels { display: grid; }
-.cowin-home-industry-panel { grid-area: 1 / 1; min-height: 58px; }
-.cowin-home-industry-panel[hidden] { display: block; visibility: hidden; }
-.cowin-home-industry-panel p { margin-block-end: 4px; font-size: clamp(.79rem, 1.1vw, .99rem); line-height: 1.4; }
-.cowin-home-industry-panel a { font-size: .83rem; }
-:dir(rtl) .cowin-home-industry-art { inset: 0 0 0 37%; }
-:dir(rtl) .cowin-home-industries::before { background: linear-gradient(270deg,transparent 35%,#0a2031a2 53%,#0a2031 63%); }
+.cowin-home-families a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 72px;
+  color: #e2f5fa;
+  font-size: clamp(.84rem,.98vw,1rem);
+  line-height: 1.3;
+  font-weight: 650;
+  border-block-start: 1px solid #37677e;
+}
+.cowin-home-families a:is(:hover,:focus-visible) { color: var(--home-cyan); border-color: currentColor; }
+.cowin-home-families small { color: #71e6f4; flex: none; white-space: nowrap; font-size: 1rem; font-variant-numeric: tabular-nums; }
+
+/* Four application scenes share one panorama and never require tab changes. */
+.cowin-home-industries {
+  background: #071723;
+  padding-block: var(--home-section-space) 28px;
+}
+.cowin-home-industry-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-block-end: 28px;
+}
+.cowin-home-industry-heading .cowin-home-text-link { flex: none; min-height: 44px; }
+.cowin-home-industry-scenes { margin: 0; }
+.cowin-home-industry-scenes ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  list-style: none;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+.cowin-home-industry-scenes li { display: flex; }
+.cowin-home-industry {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding-block-start: clamp(122px, 11.5vw, 200px);
+  background: #0c2636;
+  border-block-end: 2px solid #285e75;
+  transition: border-color .2s;
+}
+.cowin-home-industry img { object-fit: cover; object-position: 50% 35%; z-index: -2; }
+.cowin-home-industry::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg,#02121c05 9%,#03172466 27%,#041827ec 57%,#051b2a 100%);
+}
+.cowin-home-industry-info {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  justify-items: start;
+  padding: 0 clamp(16px, 1.8vw, 30px) 24px;
+}
+.cowin-home-industry-info > svg { color: #7af4ff; filter: drop-shadow(0 3px 5px #00101a); }
+.cowin-home-industry h3 {
+  margin: 12px 0 0;
+  color: #f5fbff;
+  font: italic 780 clamp(1.25rem, 1.66vw, 1.75rem)/1.15 var(--home-display);
+  text-wrap: balance;
+}
+.cowin-home-industry p { color: #d8e8f1; margin: 10px 0 20px; line-height: 1.5; font-size: clamp(.92rem,1vw,1rem); }
+.cowin-home-industry span { color: #88f4ff; display: flex; gap: 8px; align-items: center; font-size: .87rem; font-weight: 650; }
+.cowin-home-industry span svg { flex-shrink: 0; }
+.cowin-home-industry:is(:focus-visible,:hover) { border-color: var(--home-cyan); z-index: 1; }
+.cowin-home-industry:is(:focus-visible,:hover) span { text-decoration: underline; text-underline-offset: 4px; }
+.cowin-home-industry-scenes figcaption { text-align: end; font-size: .78rem; color: var(--home-muted); margin-block-start: 10px; }
+:dir(rtl) :is(.cowin-home-industry span, .cowin-home-stage-item, .cowin-home-featured-name) svg { transform: scaleX(-1); }
 
 .cowin-home-engineering {
-  background: radial-gradient(ellipse at 43% 54%,#0d3147 0%,#092436 43%,#061520 88%);
+  padding-block: var(--home-section-space);
+  background: radial-gradient(ellipse at 43% 54%,#0c344e 0%,#092437 43%,#061520 88%);
 }
-.cowin-home-engineering-layout { display: grid; grid-template-columns: minmax(0, 26fr) minmax(0, 38fr) minmax(0, 36fr); align-items: center; gap: clamp(15px, 1.8vw, 32px); }
+.cowin-home-engineering-layout {
+  display: grid;
+  grid-template-columns: minmax(0,25fr) minmax(0,36fr) minmax(0,39fr);
+  align-items: center;
+  gap: clamp(16px,2vw,32px);
+}
 .cowin-home-blueprint {
   position: relative;
-  min-height: clamp(185px, 22vw, 305px);
+  min-height: clamp(225px, 24vw, 375px);
   margin: 0;
-  background-image: linear-gradient(#38aece1d 1px,transparent 1px), linear-gradient(90deg,#38aece1d 1px,transparent 1px);
-  background-size: 25px 25px;
-  mask-image: radial-gradient(ellipse 75% 73%,#000 53%,#0004 99%);
+  isolation: isolate;
 }
-.cowin-home-blueprint img { object-fit: contain; object-position: center; padding: 17px 4px 34px; filter: drop-shadow(0 0 9px #2bd0ff75); }
-.cowin-home-blueprint figcaption { position: absolute; inset: auto 7px 12px auto; }
+.cowin-home-blueprint::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  background-image: linear-gradient(#38aece26 1px,transparent 1px), linear-gradient(90deg,#38aece26 1px,transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 68%,#000 54%,transparent 98%);
+}
+.cowin-home-blueprint img {
+  object-fit: contain;
+  padding: 16px 4px 36px;
+  filter: brightness(1.3) drop-shadow(0 3px 12px #2bd0ff70);
+}
+.cowin-home-blueprint figcaption { position: absolute; inset: auto 0 12px; text-align: center; color: #add4e3; font-size: .78rem; }
 .cowin-home-selector {
   display: grid;
-  gap: 6px;
-  margin-block: clamp(12px, 1.45vw, 26px);
-  padding: clamp(11px, 1.12vw, 19px);
-  border: 1px solid #68ddef9c;
-  border-radius: 9px;
-  background: #071923eb;
-  box-shadow: inset 0 0 18px #16465794;
+  gap: 12px;
+  padding: clamp(18px, 1.8vw, 32px);
+  border: 1px solid #408aa3;
+  border-radius: 12px;
+  background: #061925eb;
 }
 .cowin-home .cowin-home-selector h3 {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 3px;
+  gap: 12px;
+  margin: 0 0 4px;
   color: var(--home-white);
-  font: italic 820 clamp(1rem,1.45vw,1.38rem)/1.2 var(--home-display);
+  font: italic 820 clamp(1.16rem,1.55vw,1.56rem)/1.2 var(--home-display);
   text-transform: uppercase;
 }
-.cowin-home:lang(ar) .cowin-home-selector h3 { font: 750 1.15rem/1.25 Tahoma,Arial,sans-serif; }
 .cowin-home-selector h3 svg { color: var(--home-cyan); flex-shrink: 0; }
-.cowin-home-selector label { display: grid; grid-template-columns: minmax(0,41fr) minmax(0,59fr); gap: 6px; align-items: center; color: #eff8fc; font-size: clamp(.77rem, .94vw, .96rem); line-height: 1.2; }
-.cowin-home-selector :is(input,select) {
+.cowin-home-selector label {
+  display: grid;
+  grid-template-columns: minmax(0,39fr) minmax(0,61fr);
+  gap: 10px;
+  align-items: center;
+  color: #eff8fc;
+  font-size: .9rem;
+  line-height: 1.3;
+}
+.cowin-home-selector :is(input,select), .cowin-home-inline-quote .quote-form :is(input,select,textarea) {
   width: 100%;
   min-width: 0;
-  min-height: 34px;
-  padding: 4px 8px;
-  border: 1px solid #497b90;
-  border-radius: 4px;
-  background: #112b3c;
-  color: #edf7fa;
-  color-scheme: dark;
-  font: inherit;
-}
-.cowin-home-selector input::placeholder { color: #c7d9e3; opacity: 1; }
-.cowin-home-selector .cowin-home-button { width: 100%; margin-top: 3px; }
-.cowin-home-selector p { margin: 0; font-size: .76rem; line-height: 1.35; }
-
-.cowin-home-contact-banner {
-  background: #061522 url("/images/industrial-home/world-arc.webp") center right / cover no-repeat;
-}
-.cowin-home-contact-layout { min-height: clamp(122px, 12.2vw, 184px); display: flex; gap: 22px; align-items: center; justify-content: space-between; padding-block: 20px; }
-.cowin-home-contact-layout p { margin: 8px 0 0; color: #eef6fa; line-height: 1.4; }
-.cowin-home-contact-layout .cowin-home-button { flex: 0 0 auto; min-width: clamp(130px, 15vw, 220px); }
-.cowin-home-expanded-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 24px; padding-block: 9px; align-items: start; }
-.cowin-home-disclosure summary {
-  display: flex;
-  align-items: center;
-  gap: 9px;
   min-height: 44px;
-  color: #e0f2f8;
-  font-weight: 740;
-  font-size: .93rem;
-  cursor: pointer;
+  padding: 9px 11px;
+  border: 1px solid #4c778a;
+  border-radius: 5px;
+  background: #102b3c;
+  color: #f0faff;
+  color-scheme: dark;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 450;
+  line-height: 1.4;
 }
-.cowin-home-disclosure summary::after { content: "+"; color: var(--home-cyan); font-size: 1.2rem; margin-inline-start: auto; }
-.cowin-home-disclosure[open] summary::after { content: "−"; }
-.cowin-home-disclosure .video-showcase { min-width: 0; }
-.cowin-home-disclosure .video-showcase .video-showcase-copy :is(span,h2) { color: #f0f9fa; }
-.cowin-home-disclosure .video-showcase h2 { font-size: clamp(22px, 2.6vw, 36px); }
-.cowin-home-inline-quote {
-  background: #0c2333;
-  border: 1px solid #2c596f;
-  border-radius: 8px;
-  padding: 14px;
-}
-.cowin-home-inline-quote .quote-form {
-  padding: 0;
-  border: 0;
-  background: transparent;
+.cowin-home :is(.cowin-home-selector,.cowin-home-inline-quote) :is(input,select,textarea):focus {
+  border-color: var(--home-cyan);
+  outline: 2px solid #51eaff;
+  outline-offset: 2px;
   box-shadow: none;
 }
-.cowin-home-inline-quote .quote-form label { color: #e8f6fa; }
-.cowin-home-inline-quote .quote-form input, .cowin-home-inline-quote .quote-form select, .cowin-home-inline-quote .quote-form textarea { color: #eaf7fd; background: #102c3e; border-color: #50758a; color-scheme: dark; }
-.cowin-home-inline-quote .quote-form :is(input,textarea)::placeholder { color: #bad1df; }
-.cowin-home-inline-quote .cowin-home-text-link { margin-block-start: 12px; }
+.cowin-home-selector input::placeholder, .cowin-home-inline-quote .quote-form :is(input,textarea)::placeholder { color: #b4cad7; opacity: 1; }
+.cowin-home-selector .cowin-home-button { width: 100%; margin-block-start: 4px; min-height: 48px; }
+.cowin-home-selector p { margin: 0; font-size: .82rem; line-height: 1.42; }
 
-.footer.footer-industrial { border-top: 1px solid #2d566b; background: #071621; color: #e0edf4; padding: 0 var(--home-gutter); }
-.cowin-home-footer-bar { min-height: 76px; max-width: 1440px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 21px; }
-.cowin-home-footer-bar .footer-brand-mark { width: auto; margin: 0; padding-inline-end: 18px; border-inline-end: 1px solid #446477; }
-.cowin-home-footer-bar .footer-brand-mark img { width: 35px; height: 35px; background: transparent; }
-.cowin-home-footer-bar nav { display: flex; flex-wrap: wrap; gap: 6px clamp(13px,2vw,30px); align-items: center; }
-.cowin-home-footer-bar nav a { padding-block: 8px; color: #eef6fa; font-size: .87rem; font-weight: 670; }
-.cowin-home-footer-bar nav a:hover { color: #76f4ff; }
-.cowin-home-footer-social { display: flex; gap: 12px; }
-.cowin-home-footer-social a { display: grid; place-items: center; min-width: 38px; min-height: 42px; color: #ecf9fc; }
-.cowin-home-footer-social svg { width: 22px; height: 22px; }
-.cowin-home-footer-social a:hover { color: #6eeffd; }
-.cowin-home-footer-directory { max-width: 1440px; margin-inline: auto; }
-.cowin-home-footer-directory summary { color: #b6d2e1; font-size: .82rem; cursor: pointer; min-height: 33px; }
-.footer-industrial .footer-grid { padding: 10px 0 20px; }
-.footer-industrial .footer-grid :is(.footer-brand,.footer-contact-card,.footer-connect) { background: #0e293b; color: #e3f2f6; border-color: #33596d; }
-.footer-industrial .footer-grid :is(h3, a, p, figcaption) { color: #e1f0f5; }
-.footer-industrial .footer-bottom { border-color: #244456; margin-block-start: 0; color: #adc7d6; padding-block: 10px 18px; }
-
-@media (max-width: 1160px) {
-  .cowin-home-hero-equipment { margin-inline-end: 7%; }
-  .cowin-home-tech-panel { padding-inline: 7px; }
-  .cowin-home-tech-caption { gap: 4px; }
-  .cowin-home-tech-caption svg { flex-basis: 20px; }
-  .site-header.site-header-industrial .navbar { padding-inline: clamp(16px, 2.3vw, 36px); }
+.cowin-home-contact { background: #071925; }
+.cowin-home-contact-banner { background: #061522 url("/images/industrial-home/world-arc.webp") center right / cover no-repeat; }
+.cowin-home-contact-layout {
+  min-height: clamp(172px, 14.5vw, 240px);
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 36px;
 }
+.cowin-home-contact-layout p { margin: 12px 0 0; max-width: 72ch; color: #e2f1f8; line-height: 1.5; }
+.cowin-home-contact-layout .cowin-home-button { flex: 0 0 auto; min-height: 52px; min-width: clamp(160px, 15vw, 224px); font-size: 1rem; }
+.cowin-home-expanded-actions {
+  display: grid;
+  grid-template-columns: minmax(0,48fr) minmax(0,52fr);
+  gap: clamp(32px, 5vw, 88px);
+  padding-block: var(--home-section-space);
+  align-items: start;
+}
+.cowin-home-media .video-showcase {
+  display: block;
+  background: none;
+  padding: 0;
+  border: 0;
+}
+.cowin-home-media .video-showcase h2, .cowin-home-inline-quote h2.cowin-home-heading {
+  margin: 0;
+  color: #f0f9ff;
+  font: italic 800 clamp(1.62rem,2.15vw,2.25rem)/1.1 var(--home-display);
+  letter-spacing: -.018em;
+  text-transform: uppercase;
+}
+.cowin-home-media .video-tech-card { width: 100%; padding: 0; margin-block-start: 24px; background: none; border: 0; box-shadow: none; }
+.cowin-home-media .video-tech-card::before { content: none; }
+.cowin-home-media .home-video-frame { border: 1px solid #35657a; aspect-ratio: 16 / 9; background: #03101a; box-shadow: none; }
+.cowin-home-media .home-video-frame video { object-fit: contain; }
+.cowin-home-media .home-video-frame video:not([src]) { object-fit: cover; }
+.cowin-home-media .home-video-frame .video-load-button {
+  inset: 50% auto auto 50%;
+  transform: translate(-50%,-50%);
+  background: #042333ea;
+  border: 1px solid #80f7ff;
+  width: 64px;
+  height: 64px;
+  color: #89f8ff;
+  transition: color .2s, background-color .2s;
+}
+.cowin-home-media .video-load-button:is(:hover,:focus-visible) { background: #1fe1f4; color: #061a29; }
+.cowin-home-media .video-play-error { color: #ffbdaf; }
+.cowin-home-direct { display: flex; align-items: center; gap: 0 32px; flex-wrap: wrap; margin-block-start: 16px; }
+.cowin-home-direct a { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; min-height: 44px; font-size: .93rem; font-weight: 630; }
+.cowin-home-direct a svg, .cowin-home-direct a:hover { color: var(--home-cyan); }
+.cowin-home-inline-quote > p { margin: 12px 0 20px; font-size: .94rem; line-height: 1.5; }
+.cowin-home-inline-quote .quote-form { padding: 0; margin: 0; border: 0; background: transparent; box-shadow: none; }
+.cowin-home-inline-quote .field-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-block-end: 20px; }
+.cowin-home-inline-quote .quote-form label { color: #e8f6fa; gap: 0; font-size: .89rem; font-weight: 600; min-width: 0; }
+.cowin-home-inline-quote .quote-form label:has(input[name="name"],input[name="company"]) { grid-column: auto; }
+.cowin-home-inline-quote .quote-form label span[aria-hidden] { color: #7beaf9; }
+.cowin-home-inline-quote .quote-form :is(input,select,textarea) { margin-block-start: 7px; }
+.cowin-home-inline-quote .quote-form textarea { min-height: 108px; resize: vertical; }
+.cowin-home-inline-quote .quote-form .btn {
+  width: 100%;
+  min-height: 48px;
+  background: #21dded;
+  color: #041c29;
+  border: 0;
+  border-radius: 5px;
+  font-size: 1rem;
+  box-shadow: none;
+  transform: none;
+}
+.cowin-home-inline-quote .quote-form .btn:hover { background: #86f4fc; }
+.cowin-home-inline-quote .quote-form .btn:disabled { background: #91b7c1; cursor: progress; }
+.cowin-home-inline-quote .quote-form :is(.form-success,.form-error) { margin: 16px 0 0; background: none; padding: 0; color: #88f5d2; }
+.cowin-home-inline-quote .quote-form .form-error { color: #ffc4b8; }
+.cowin-home-inline-quote .cowin-home-text-link { margin-block-start: 8px; font-size: .85rem; min-height: 40px; }
 
-@media (max-width: 1000px) {
-  .cowin-home-section-nav { inset-inline-end: 5px; width: 68px; }
-  .cowin-home-section-nav a { font-size: .58rem; }
+.footer.footer-industrial {
+  border-top: 1px solid #2d566b;
+  background: #04101a;
+  color: #d1e5ee;
+  padding: 0 var(--home-gutter);
+}
+.footer.footer-industrial::before { content: none; }
+.footer-industrial :is(.footer-grid, .footer-bottom) { max-width: 1440px; }
+.footer-industrial .footer-grid {
+  padding-block: 48px 36px;
+  grid-template-columns: 1.12fr 1.3fr .92fr 1.2fr 1fr;
+  gap: clamp(20px,2vw,36px);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.footer-industrial .footer-grid > * { min-width: 0; overflow-wrap: anywhere; }
+.footer-industrial .footer-grid :is(.footer-brand,.footer-contact-card,.footer-connect) {
+  background: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  gap: 12px;
+}
+.footer-industrial .footer-brand-mark { gap: 8px; }
+.footer-industrial .footer-brand-mark img { width: 36px; height: 36px; background: none; }
+.footer-industrial .footer-brand-mark span { font-size: clamp(1rem, 1.32vw, 1.25rem); }
+.footer-industrial .footer-grid p { color: var(--home-muted); line-height: 1.5; font-size: .89rem; }
+.footer-industrial .footer-grid .footer-badges { gap: 4px 12px; }
+.footer-industrial .footer-badges span { color: #91ccdf; background: none; border: 0; padding: 0; }
+.footer-industrial .footer-grid .footer-quote-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-block-start: 10px;
+  font-weight: 700;
+  color: #70f4ff;
+}
+.footer-industrial .footer-grid h3 { color: #f3faff; font-size: 1.04rem; line-height: 1.32; margin: 0; }
+.footer-industrial .footer-links h3 { margin-block-end: 10px; }
+.footer-industrial .footer-links ul { gap: 0; }
+.footer-industrial .footer-brand + .footer-links ul { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 16px; }
+.footer-industrial .footer-links a { display: inline-flex; align-items: center; padding-block: 5px; font-weight: 500; }
+.footer-industrial .footer-grid :is(a,figcaption) { color: #c9dfec; }
+.footer-industrial .footer-grid .footer-contact-line svg, .footer-industrial :is(.footer-grid,.footer-bottom) a:hover { color: #70f4ff; }
+.footer-industrial .footer-chat { color: var(--home-muted); flex-flow: row wrap; align-items: center; justify-content: start; padding: 0; }
+.footer-industrial .footer-chat a {
+  color: #89f4fc;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  transform: none;
+}
+.footer-industrial .footer-social-buttons { gap: 4px; flex-wrap: wrap; }
+.footer-industrial .footer-social-buttons a {
+  color: #e6f5ff;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  transition: color .2s;
+}
+.footer-industrial .footer-social-buttons svg { width: 21px; height: 21px; color: inherit; }
+.footer-industrial .footer-bottom {
+  border-color: #244456;
+  margin-block-start: 0;
+  color: #adc7d6;
+  align-items: center;
+  padding-block: 16px 24px;
+  flex-wrap: wrap;
+}
+.footer-industrial .footer-bottom a { display: inline-flex; gap: 8px; align-items: center; min-height: 40px; }
+.footer-industrial .footer-bottom a svg { transform: rotate(-90deg); }
+
+@media (max-width: 1199px) {
+  .site-header.site-header-industrial .navbar { padding-inline: clamp(16px, 2.3vw, 32px); }
+  .cowin-home-showcase-layout { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .cowin-home-showcase-layout .cowin-home-section-copy {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 12px 32px;
+    align-items: center;
+  }
+  .cowin-home-showcase-layout .cowin-home-section-copy::before { grid-column: 1/-1; margin: 0; }
+  .cowin-home-showcase-layout .cowin-home-section-copy h2 { text-wrap: pretty; }
+  .cowin-home-showcase-layout .cowin-home-section-copy p { margin: 0; max-width: 70ch; }
+  .cowin-home-showcase-layout .cowin-home-section-copy .cowin-home-button { grid-column: 2; grid-row: 2/4; }
+  .cowin-home-stage-image { height: clamp(120px,14vw,160px); }
+  .cowin-home-stage-overband .cowin-home-stage-image { height: 20vw; }
+  .cowin-home-families { grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 28px; }
+  .cowin-home-families a { min-height: 54px; }
+  .cowin-home-engineering-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px 5vw; }
+  .cowin-home-selector { grid-row: 1/3; grid-column: 2; }
+  .cowin-home-blueprint { min-height: 205px; }
+  .cowin-home-expanded-actions { gap: 32px; }
+  .footer-industrial .footer-grid { grid-template-columns: 1.25fr 1fr 1.2fr 1fr; gap: 24px; }
+  .footer-industrial .footer-grid :is(.footer-contact-card,.footer-connect) { grid-column: auto; }
+  .footer-industrial .footer-brand { grid-column: 1/-1; }
+  .footer-industrial .footer-brand p { margin: 0 0 8px; }
+}
+@media (min-width: 901px) and (max-width: 1120px) {
+  .site-header.site-header-industrial .navbar { grid-template-columns: 1fr auto; gap: 2px; padding-block: 8px 0; }
+  .site-header-industrial .nav-actions { grid-column: 2; grid-row: 1; }
+  .site-header-industrial .nav-links { grid-column: 1/-1; grid-row: 2; justify-content: space-between; }
+  .site-header-industrial .mega-intro { padding: 15px; }
+  .site-header-industrial .mega-link-grid { grid-template-columns: 1fr; grid-template-rows: auto repeat(4, 1fr); }
+  .cowin-home { --home-header-height: 100px; }
+}
+@media (max-width: 1023px) {
+  .cowin-home-tech-caption { gap: 6px; }
+  .cowin-home-tech-caption svg { flex-basis: 19px; }
+  .cowin-home-industry-scenes ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cowin-home-industry { padding-block-start: 16vw; }
+  .cowin-home-industry-info { padding-inline: 24px; }
+  .cowin-home-annotations li { max-width: 38%; font-size: .72rem; }
+  .cowin-home-expanded-actions { grid-template-columns: minmax(0,42fr) minmax(0,58fr); }
+  .cowin-home-contact-layout h2 { text-wrap: pretty; }
+  .cowin-home-inline-quote .field-grid { gap: 12px; }
   .cowin-home-hero-layout { grid-template-columns: minmax(0,41fr) minmax(0,59fr); }
-  .cowin-home-hero-equipment { margin-inline-end: 4%; }
-  .cowin-home-annotations li { max-width: 40%; }
-  .cowin-home-selector label { grid-template-columns: minmax(0,45fr) minmax(0,55fr); }
 }
-
 @media (max-width: 900px) {
-  .cowin-home-section-nav { display: none; }
-  .site-header.site-header-industrial .navbar { min-height: 58px; }
+  .site-header.site-header-industrial .navbar {
+    min-height: 64px;
+    grid-template-columns: minmax(0,1fr) 44px;
+    gap: 8px;
+    padding-inline: var(--home-gutter);
+  }
   .site-header-industrial .brand img { width: 34px; height: 34px; }
-  .site-header-industrial .mobile-nav-toggle { min-width: 44px; min-height: 44px; }
-  .cowin-home { --home-header-height: 58px; }
-  .cowin-home-tech-panel { min-height: 183px; }
+  .site-header-industrial .mobile-nav-toggle { min-width: 44px; min-height: 44px; grid-column: 2; }
+  .site-header-industrial .mobile-site-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 12px var(--contact-space) 18px var(--home-gutter);
+    max-height: calc(100dvh - 65px);
+    box-shadow: 0 18px 32px #03111bb3;
+    overscroll-behavior: contain;
+  }
+  .site-header-industrial:has(.mobile-site-nav) ~ .whatsapp-float { z-index: 46; }
+  .site-header-industrial .mobile-site-nav > a { overflow-wrap: anywhere; }
+  .site-header-industrial .mobile-site-actions .btn { min-height: 44px; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+  .cowin-home { --home-header-height: 64px; }
   .cowin-home:lang(en) .cowin-home-hero h1 { font-size: clamp(31px, 4.2vw, 38px); }
+  .cowin-home-annotations li svg { flex-basis: 17px; }
+  .cowin-home-selector label { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .cowin-home-tech-deck { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 12px; }
+  .cowin-home-tech-image { height: 17vw; }
+  .cowin-home-tech-caption { min-height: 0; }
+  .cowin-home-tech-panel { padding: 0 18px 18px; row-gap: 0; }
+  .cowin-home-expanded-actions { grid-template-columns: minmax(0,1fr); }
+  .cowin-home-media { border-block-end: 1px solid var(--home-line); padding-block-end: 24px; }
+  .footer-industrial .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-industrial .footer-grid .footer-links { grid-column: 1/-1; }
+  .footer-industrial .footer-links ul { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 16px; }
+  .footer-industrial .footer-links a { min-height: 42px; }
+  .footer-industrial .footer-qr-grid { max-width: 236px; }
 }
 
-@media (max-width: 720px) {
-  .cowin-home, .site-header-industrial, .footer-industrial { --home-gutter: 18px; }
-
+@media (max-width: 767px) {
+  .cowin-home, .site-header-industrial, .footer-industrial { --home-gutter: clamp(16px,4.8vw,32px); }
+  .cowin-home { --home-section-space: 40px; }
   .cowin-home-hero-layout { grid-template-columns: minmax(0,1fr); min-height: 0; }
   .cowin-home-hero-horizon { height: 12px; inset-block-end: -7px; }
   .cowin-home-hero::before, :dir(rtl) .cowin-home-hero::before {
     background: linear-gradient(180deg,#050e17 0%,#07141ef5 35%,#0613216a 72%,#06131c44 100%);
   }
   .cowin-home-hall img { object-position: center bottom; }
-  .cowin-home-hero-copy { padding-block: 31px 4px; }
-  .cowin-home .cowin-home-hero h1, .cowin-home:lang(en) .cowin-home-hero h1 { font-size: clamp(35px, 9.4vw, 56px); white-space: normal; }
-  .cowin-home:not(:lang(en)) .cowin-home-hero h1 { font-size: clamp(29px, 8.2vw, 54px); }
-  .cowin-home-kicker { margin-block-end: 13px; font-size: .66rem; letter-spacing: .132em; }
-  .cowin-home-hero-copy p { margin-block: 13px 14px; }
-  .cowin-home-hero-copy p > span { max-width: 36ch; }
-  .cowin-home-actions { gap: 8px; }
-  .cowin-home-button { min-height: 44px; }
-  .cowin-home-hero-equipment { min-height: clamp(277px, 72vw, 440px); margin-inline: -5px; }
+  .cowin-home-hero-copy { padding-block: 32px 4px; }
+  .cowin-home .cowin-home-hero h1, .cowin-home:lang(en) .cowin-home-hero h1 { font-size: clamp(26px, calc(10.8vw - 8px), 60px); white-space: normal; }
+  .cowin-home:not(:lang(en)) .cowin-home-hero h1 { font-size: clamp(28px, 8.2vw, 54px); }
+  .cowin-home-kicker { margin-block-end: 16px; font-size: .69rem; letter-spacing: .125em; }
+  .cowin-home-hero-copy p { margin-block: 16px 20px; }
+  .cowin-home-hero-copy p > span { max-width: 42ch; }
+  .cowin-home-actions { gap: 10px; }
+  .cowin-home-hero-equipment {
+    container-type: normal;
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: clamp(134px, calc(46vw - 20px), 340px) 56px auto;
+    margin-inline: -4px;
+    padding-block-start: 8px;
+  }
   .cowin-home-device-frame { display: contents; }
   .cowin-home-part-guides { display: none; }
-  .cowin-home-hero-machine, .cowin-home-field { inset: 4% auto auto 1%; width: 98%; height: 63%; }
+  .cowin-home-hero-machine, .cowin-home-field {
+    grid-area: 1 / 1;
+    position: relative;
+    inset: auto;
+    place-self: center;
+    width: 98%;
+    height: 100%;
+  }
   .cowin-home-suspension { opacity: .6; }
-  .cowin-home-demo-caption { inset-block-end: 21%; inset-inline-end: 0; gap: 0; }
-  .cowin-home-illustration-tag { font-size: .61rem; }
-  .cowin-home-annotations { inset: auto 0 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+  .cowin-home-demo-caption { grid-area: 2 / 1; position: relative; inset: auto; place-self: center end; gap: 0; }
+  .cowin-home-illustration-tag { font-size: .66rem; }
+  .cowin-home-annotations { grid-area: 3 / 1; position: relative; inset: auto; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
   .cowin-home-annotations li:nth-child(n) {
     position: static;
-    display: flex;
-    align-self: stretch;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    justify-items: center;
     width: auto;
     max-width: none;
-    min-height: 53px;
-    gap: 5px;
-    padding: 5px;
-    align-items: center;
-    font-size: .65rem;
-    background: #071925e8;
+    min-height: 72px;
+    gap: 4px;
+    padding: 8px 3px;
+    text-align: center;
+    font-size: .75rem;
+    text-wrap: balance;
+    background: #071925ed;
     border-block-start: 1px solid #48d8e8a0;
   }
-  .cowin-home-annotations li svg { width: 18px; flex-basis: 18px; height: 18px; }
+  .cowin-home-annotations li svg { width: 20px; height: 20px; }
   .cowin-home-annotations li span { overflow-wrap: anywhere; }
-  .cowin-home-showcase-layout, .cowin-home-industry-layout, .cowin-home-engineering-layout { grid-template-columns: minmax(0,1fr); gap: 0; }
-  .cowin-home-section-copy { padding-block: 25px 12px; }
-  .cowin-home-section-copy h2, .cowin-home-industry-copy h2, .cowin-home-contact h2 { font-size: clamp(28px, 7.9vw, 43px); text-wrap: initial; }
-  .cowin-home-section-copy p { max-width: 46ch; margin-block: 9px 11px; }
-  .cowin-home-tech-stage { padding-block: 8px 30px; }
-  .cowin-home-tech-deck { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
-  .cowin-home-tech-panel:nth-child(n) { transform: none; min-height: 163px; padding: 0 8px 9px; border-radius: 5px; }
-  .cowin-home-tech-image { height: clamp(88px, 27vw, 156px); }
-  .cowin-home-tech-panel p { font-size: .73rem; }
-  .cowin-home-tech-caption h3 { font-size: .83rem; }
-  .cowin-home-light-track { inset-block-end: 3px; height: 12%; }
-  .cowin-home-product-stage { height: clamp(306px, 76vw, 410px); margin-top: 7px; }
-  .cowin-home-stage-overband { width: 52%; inset-block-end: 44%; }
-  .cowin-home-stage-drum { left: 52%; width: 48%; inset-block-end: 43%; }
-  .cowin-home-stage-pulley { left: 0; width: 35%; height: 39%; }
-  .cowin-home-stage-filter { left: 34%; width: 29%; height: 39%; }
-  .cowin-home-stage-detector { right: 0; width: 36%; height: 37%; }
-  .cowin-home-stage-item a span { max-width: 100%; padding: 3px 5px; }
-  .cowin-home-families { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); justify-content: initial; gap: 0 11px; }
-  .cowin-home-families a { justify-content: space-between; border-block-end: 1px solid #35586b; line-height: 1.16; }
-  .cowin-home-industries .cowin-home-industry-art { position: relative; width: 100%; height: clamp(165px, 44vw, 255px); inset: auto; }
-  .cowin-home-industries::before { display: none; }
-  .cowin-home-industry-layout { min-height: 0; }
-  .cowin-home-industry-copy { grid-column: 1; padding-block: 17px 22px; }
-  .cowin-home-industry-copy h2 { max-width: none; }
-  .cowin-home-industry-tabs button { min-height: 76px; }
-  .cowin-home-industry-art figcaption { inset-inline-start: var(--home-gutter); }
-  .cowin-home-blueprint { min-height: clamp(164px, 49vw, 260px); }
-  .cowin-home-selector { margin-block: 7px 21px; }
-  .cowin-home-selector :is(input,select) { min-height: 41px; }
-  .cowin-home-contact-layout { align-items: start; flex-direction: column; gap: 13px; min-height: 0; padding-block: 25px; background: #06152235; }
-  .cowin-home-contact-layout p { font-size: .88rem; max-width: 48ch; }
-  .cowin-home-contact-banner { background-position: 75% center; }
-  .cowin-home-expanded-actions { grid-template-columns: minmax(0,1fr); gap: 1px; padding-block: 3px; }
-  .cowin-home-disclosure + .cowin-home-disclosure { border-block-start: 1px solid #25495c; }
-  .cowin-home-footer-bar { padding-block: 12px; }
-  .cowin-home-footer-bar .footer-brand-mark { border: 0; }
-  .cowin-home-footer-bar nav { order: 3; width: 100%; gap: 2px 14px; }
-  .cowin-home-footer-social { gap: 3px; }
-  .cowin-home-footer-social a { min-width: 33px; }
-  .cowin-home-footer-social svg { width: 19px; height: 19px; }
+  .cowin-home-showcase-layout .cowin-home-section-copy { display: block; }
+  .cowin-home-showcase-layout .cowin-home-section-copy::before { margin-block-end: 12px; }
+  .cowin-home-section-copy h2, .cowin-home-industry-heading h2, .cowin-home-contact-layout h2 { font-size: clamp(28px, 7.7vw, 42px); }
+  .cowin-home-section-copy p, .cowin-home-showcase-layout .cowin-home-section-copy p { margin-block: 12px 18px; }
+  .cowin-home-tech-panel { padding: 0 12px 14px; }
+  .cowin-home-tech-image { height: clamp(92px, 26vw, 166px); margin-block: 4px 6px; }
+  .cowin-home-tech-caption { flex-direction: column; align-items: start; gap: 8px; }
+  .cowin-home-tech-caption svg { width: 22px; height: 22px; flex-basis: 22px; }
+  .cowin-home-tech-panel p { margin-block-start: 8px; }
+  .cowin-home-light-track { inset-block-end: -20px; height: 10%; }
+  .cowin-home-product-stage { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 16px; }
+  .cowin-home-stage-overband { grid-column: 1/-1; grid-row: auto; }
+  .cowin-home-stage-overband .cowin-home-stage-image { height: min(42vw,255px); }
+  .cowin-home-stage-image { height: min(30vw,162px); }
+  .cowin-home-stage-item a span { font-size: .93rem; gap: 4px; }
+  .cowin-home-stage-overband a span { font-size: 1.13rem; min-height: 0; }
+  .cowin-home-stage-item svg { width: 15px; margin-block-start: 0; }
+  .cowin-home-families { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; margin-block-start: 24px; }
+  .cowin-home-families a { min-height: 62px; padding-block: 12px; }
+  .cowin-home-families small { font-size: .89rem; }
+  .cowin-home-industry-heading { flex-wrap: wrap; gap: 4px 16px; margin-block-end: 12px; }
+  .cowin-home-industry-info { padding-inline: 18px; }
+  .cowin-home-engineering-layout { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .cowin-home-blueprint { min-height: clamp(186px, 51vw, 300px); }
+  .cowin-home-selector { grid-column: auto; grid-row: auto; }
+  .cowin-home-contact-layout { align-items: start; flex-direction: column; gap: 20px; }
+  .cowin-home-contact-layout p { font-size: .94rem; max-width: 48ch; }
+  .cowin-home-contact-banner { background-position: 74% center; }
+  .cowin-home-direct { gap: 0 20px; }
+  .cowin-home-media .video-load-button { width: 54px; height: 54px; }
+  .cowin-home-media .video-load-button svg { width: 34px; height: 34px; }
+  .footer-industrial .footer-grid { gap: 28px 20px; padding-block: 36px 24px; }
+  .footer-industrial .footer-grid > :is(.footer-contact-card,.footer-connect) { grid-column: 1/-1; }
+  .footer-industrial .footer-bottom { gap: 4px 24px; align-items: start; padding-block-end: max(24px,env(safe-area-inset-bottom)); }
 }
 
+@media (max-width: 580px) {
+  .cowin-home-industry-scenes ul { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .cowin-home-industry { padding-block-start: clamp(96px, 28vw, 144px); }
+  .cowin-home-industry p { margin-block: 8px 14px; }
+  .cowin-home-industry-info { padding: 0 20px 20px; }
+  .cowin-home-industry-info > svg { width: 26px; height: 26px; }
+  .cowin-home-industry h3 { margin-block-start: 8px; }
+  .cowin-home-inline-quote .field-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+}
+@media (max-width: 430px) {
+  .cowin-home-actions .cowin-home-button { padding-inline: 9px; gap: 5px; font-size: .8rem; }
+  .cowin-home-tech-panel { padding-inline: 10px; }
+}
+@media (max-width: 1199px) {
+  .cowin-home-container, .footer-industrial :is(.footer-grid,.footer-bottom) {
+    padding-right: max(0px, var(--contact-space) - var(--home-gutter));
+  }
+}
 @media (max-width: 390px) {
-  .cowin-home-actions .cowin-home-button { padding-inline: 11px; gap: 6px; }
-  .cowin-home-hero-equipment { min-height: 272px; }
-  .cowin-home-footer-social a { min-width: 30px; }
+  .cowin-home-tech-deck { grid-template-columns: minmax(0, 1fr); }
+  .cowin-home-tech-caption { flex-direction: row; }
+  .cowin-home-tech-image { height: 132px; }
+  .cowin-home-families { grid-template-columns: minmax(0,1fr); }
+  .cowin-home-actions { gap: 8px; }
+  .cowin-home-actions .cowin-home-button { padding-inline: 8px; font-size: .78rem; }
+  .cowin-home-annotations li:nth-child(n) { font-size: .68rem; }
 }
-
+@media (max-width: 359px) {
+  .site-header-industrial .mobile-site-nav > a { padding-inline: 7px; gap: 4px; font-size: .8125rem; }
+  .site-header-industrial .brand { gap: 4px; }
+  .site-header-industrial .brand span { font-size: .93rem; }
+  .site-header-industrial .brand img { width: 30px; height: 30px; }
+  .cowin-home-actions .cowin-home-button { width: 100%; }
+}
 @media (prefers-reduced-motion: reduce) {
   html:has(.cowin-home) { scroll-behavior: auto; }
   .cowin-home *, .cowin-home *::before, .cowin-home *::after, .site-header-industrial *, .footer-industrial * { animation: none !important; transition: none !important; }

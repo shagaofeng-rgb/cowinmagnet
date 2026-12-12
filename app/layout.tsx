@@ -10,6 +10,7 @@ import { organizationSchema } from "@/lib/seo";
 import { site } from "@/data/site";
 import "./globals.css";
 import "./interiors.css";
+import "./industrial-home.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

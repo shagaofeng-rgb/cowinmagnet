@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { equipmentCutout } from "@/lib/industrialEquipment";
 
 type PageHeroProps = {
   eyebrow: string;
@@ -30,6 +31,7 @@ export function PageHero({
   secondaryHref,
   secondaryLabel
 }: PageHeroProps) {
+  const cutout = image && mediaStyle === "equipment" ? equipmentCutout(image) : undefined;
   return (
     <section className={`page-hero${compact ? " page-hero--compact" : ""}${mediaStyle === "equipment" ? " page-hero--equipment" : ""}`}>
       <div className="page-hero-copy">
@@ -44,8 +46,8 @@ export function PageHero({
         </div> : null}
       </div>
       {image && (
-        <div className="page-hero-media">
-          <Image src={image} width={780} height={520} sizes="(max-width: 900px) 100vw, 48vw" alt={imageAlt || title} priority />
+        <div className="page-hero-media" data-cutout={cutout ? "" : undefined}>
+          <Image src={cutout || image} width={780} height={520} sizes="(max-width: 900px) 100vw, 48vw" alt={imageAlt || title} priority />
           {imageNote ? <span className="inner-hero-image-note">{imageNote}</span> : null}
         </div>
       )}

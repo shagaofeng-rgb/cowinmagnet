@@ -52,10 +52,10 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
     <label key={name}>{label}<input name={name} placeholder={placeholder} defaultValue={prefill?.[name as keyof EngineeringInquiryPrefill]} maxLength={160} /></label>
   ));
   const selectedProduct = productContext ? (
-    <>
-      <input value={productContext.name} readOnly aria-readonly="true" />
-      {applicationFields && productContext.model ? <small>{ui.productModel} {productContext.model}</small> : null}
-    </>
+    <span className="selected-product">
+      {productContext.name}
+      {productContext.model ? <small>{ui.productModel} <bdi>{productContext.model}</bdi></small> : null}
+    </span>
   ) : null;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -187,9 +187,11 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
             <fieldset><legend>{isProject ? <span className="inner-step-number" aria-hidden>2</span> : null}{isProject ? labels.application : labels.message}</legend><div className="inner-field-grid">
               {isProject ? <label>{ui.industry}<input name="industry" placeholder={ui.industry} /></label> : null}
               {isProject && !applicationFields ? <label>{ui.material}<input name="material" placeholder={ui.material} defaultValue={prefill?.material} /></label> : null}
-              <label className="field-wide">{productContext ? ui.selectedProduct : ui.productInterest}
-                {selectedProduct || <input name="requiredProduct" defaultValue={defaultProduct} placeholder={ui.productInterestHint} />}
-              </label>
+              {selectedProduct ? <div className="field-wide selected-product-field">{ui.selectedProduct}{selectedProduct}</div> : (
+                <label className="field-wide">{ui.productInterest}
+                  <input name="requiredProduct" defaultValue={defaultProduct} placeholder={ui.productInterestHint} />
+                </label>
+              )}
               {!isProject ? <label className="field-wide">{ui.requirements} *<textarea name="message" required maxLength={3000} rows={4} placeholder={ui.requirementsHint} /></label> : null}
             </div></fieldset>
             {isProject ? <fieldset><legend><span className="inner-step-number" aria-hidden>3</span>{labels.operation}</legend><div className="inner-field-grid">
@@ -243,10 +245,10 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
               </>
             )}
             {productContext ? (
-              <label className="field-wide">
+              <div className="field-wide selected-product-field">
                 {ui.selectedProduct}
                 {selectedProduct}
-              </label>
+              </div>
             ) : (
               <label className="field-wide">
                 {ui.productInterest}

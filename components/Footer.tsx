@@ -7,7 +7,7 @@ import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
 import { site } from "@/data/site";
 import { homeProductFamilies } from "@/lib/homeProductTaxonomy";
-import { getDictionary, getDirection, getLocaleFromPath, localizeHref, stripLocale } from "@/lib/i18n";
+import { getDictionary, getDirection, getLocaleFromPath, localizeHref } from "@/lib/i18n";
 import { getPublicUi } from "@/lib/publicUi";
 import { industrialTechnologyLabels } from "@/lib/industrialHomeLocale";
 import { getMarketingCopy, marketingPreferenceEvent } from "@/lib/marketingConsent";
@@ -22,11 +22,13 @@ export function Footer() {
   const t = getDictionary(locale);
   const ui = getPublicUi(locale);
   const dir = getDirection(locale);
-  const isHome = stripLocale(pathname) === "/";
+  const homePath = localizeHref("/", locale);
   const infoLinks = [
     { label: ui.home, href: "/" },
     { label: t.nav.products, href: "/products" },
     { label: ui.industries, href: "/industries" },
+    { label: industrialTechnologyLabels[locale], href: "#home-technology" },
+    { label: "OEM/ODM", href: "#home-engineering" },
     { label: t.nav.blog, href: "/blog" },
     { label: t.nav.news, href: "/news" },
     { label: ui.search, href: "/search" },
@@ -35,7 +37,8 @@ export function Footer() {
     { label: ui.privacy, href: "/privacy-policy" },
     { label: ui.terms, href: "/terms" }
   ];
-  const grid = (
+  return (
+    <footer className="footer footer-industrial" dir={dir}>
       <div className="footer-grid">
         <div className="footer-brand">
           <Link href={localizeHref("/", locale)} className="footer-brand-mark" aria-label={`COWIN MAGNET — ${ui.home}`}>
@@ -48,6 +51,9 @@ export function Footer() {
             <span>{ui.globalB2b}</span>
             <span>{ui.serviceFirst}</span>
           </div>
+          <Link className="footer-quote-link" href={localizeHref("/request-quote", locale)}>
+            {t.common.getQuote} <ArrowRight size={16} aria-hidden />
+          </Link>
         </div>
 
         <div className="footer-links">
@@ -55,7 +61,7 @@ export function Footer() {
           <ul>
             {infoLinks.map((item) => (
               <li key={item.href}>
-                <Link href={localizeHref(item.href, locale)}>{item.label}</Link>
+                <Link href={item.href.startsWith("#") ? homePath + item.href : localizeHref(item.href, locale)}>{item.label}</Link>
               </li>
             ))}
           </ul>
@@ -105,6 +111,7 @@ export function Footer() {
             </figure>
           </div>
           <div className="footer-social-buttons" aria-label={ui.connect}>
+            <a href={`mailto:${site.email}`} aria-label={site.email}><Mail size={22} aria-hidden /></a>
             <a href={whatsappChatUrl} target="_blank" rel="noopener noreferrer nofollow" aria-label="WhatsApp" data-whatsapp-placement="footer-social" data-whatsapp-component="site-footer">
               <BrandIcon name="whatsapp" />
             </a>
@@ -117,47 +124,9 @@ export function Footer() {
           </div>
         </div>
       </div>
-  );
-
-  return (
-    <footer className={`footer${isHome ? " footer-industrial" : ""}`} dir={dir}>
-      {isHome ? <div className="cowin-home-footer-bar">
-        <Link href={localizeHref("/", locale)} className="footer-brand-mark" aria-label={`COWIN MAGNET — ${ui.home}`}>
-          <Image src="/images/cowin-logo.png" width={41} height={41} alt="" />
-          <span>COWIN MAGNET</span>
-        </Link>
-        <nav aria-label={ui.navigation}>
-          <Link href={localizeHref("/products", locale)}>{t.nav.products}</Link>
-          <Link href={localizeHref("/industries", locale)}>{ui.industries}</Link>
-          <a href="#home-technology">{industrialTechnologyLabels[locale]}</a>
-          <a href="#home-engineering">OEM/ODM</a>
-          <Link href={localizeHref("/about", locale)}>{t.nav.about}</Link>
-          <Link href={localizeHref("/contact", locale)}>{t.nav.contact}</Link>
-        </nav>
-        <div className="cowin-home-footer-social">
-          <a href={`mailto:${site.email}`} aria-label={site.email}><Mail size={22} aria-hidden="true" /></a>
-          <a href={whatsappChatUrl} target="_blank" rel="noopener noreferrer nofollow" aria-label="WhatsApp" data-whatsapp-placement="footer-social" data-whatsapp-component="site-footer"><BrandIcon name="whatsapp" /></a>
-          {site.social.facebook && <a href={site.social.facebook} target="_blank" rel="noopener noreferrer nofollow" aria-label="Facebook"><BrandIcon name="facebook" /></a>}
-          {site.social.tiktok && <a href={site.social.tiktok} target="_blank" rel="noopener noreferrer nofollow" aria-label="TikTok"><BrandIcon name="tiktok" /></a>}
-        </div>
-      </div> : <div className="footer-cta">
-        <div>
-          <span className="eyebrow">{t.footer.quoteSupport}</span>
-          <h2>{ui.footerHelp}</h2>
-          <p>{t.footer.quoteText}</p>
-        </div>
-        <Link href={localizeHref("/request-quote", locale)} className="btn btn-primary">
-          {t.common.getQuote} <ArrowRight size={17} aria-hidden />
-        </Link>
-      </div>}
-
-      {isHome ? <details className="cowin-home-footer-directory">
-        <summary>{ui.navigationLinks} · {ui.contacts}</summary>
-        {grid}
-      </details> : grid}
       <div className="footer-bottom">
         <span>&copy; {new Date().getFullYear()} {site.legalName}</span>
-        <a href={site.googleMapsUrl} target="_blank" rel="noopener noreferrer nofollow">{site.address}</a>
+        <Link href={homePath}>{ui.home} <ArrowRight size={16} aria-hidden /></Link>
         {/^\d+$/.test(process.env.NEXT_PUBLIC_META_PIXEL_ID || "") && (
           <button type="button" className="footer-preference-button" onClick={() => window.dispatchEvent(new Event(marketingPreferenceEvent))}>{getMarketingCopy(locale)[0]}</button>
         )}

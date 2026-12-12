@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Factory, Menu, MessageCircle, Search, Sparkles, X } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -36,40 +36,48 @@ export function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const mobileToggle = useRef<HTMLButtonElement>(null);
   const pagePath = stripLocale(pathname);
-  const isHome = pagePath === "/";
-  const homeLinks = [
-    ["#home-technology", industrialTechnologyLabels[locale]],
-    ["#home-industries", ui.industries],
-    ["#home-engineering", "OEM/ODM"],
-    [localizeHref("/about", locale), t.nav.about],
-    [localizeHref("/contact", locale), ui.contact]
-  ] as const;
+  const homePath = localizeHref("/", locale);
+  const technology = `${homePath}#home-technology`;
+  const engineering = `${homePath}#home-engineering`;
   const isCurrent = (path: string) => pagePath === path || pagePath.startsWith(`${path}/`);
   const pageLinks = [
-    ["/about", ui.aboutUs],
-    ["/blog", t.nav.blog],
-    ["/news", t.nav.news],
+    ["/about", t.nav.about],
     ["/contact", ui.contact]
   ] as const;
   const megaCloseTimer = useRef<number | null>(null);
   const [activeMega, setActiveMega] = useState<"products" | "industries" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const previousPath = useRef(pathname);
+
+  // A short scroll can leave the new route's first element just inside the
+  // viewport. Start new pages at the top, preserving history and deep links.
+  useLayoutEffect(() => {
+    if (previousPath.current !== pathname && !window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+    previousPath.current = pathname;
+  }, [pathname]);
 
   useEffect(() => {
-    if (!isHome) return;
+    const restore = () => { previousPath.current = window.location.pathname; };
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+
+  useEffect(() => {
     const update = () => setScrolled(window.scrollY > 16);
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, [isHome]);
+  }, []);
 
   useEffect(() => {
-    if (!mobileOpen || !isHome) return;
+    if (!mobileOpen) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = previous; };
-  }, [isHome, mobileOpen]);
+  }, [mobileOpen]);
 
   const clearMegaCloseTimer = () => {
     if (megaCloseTimer.current) {
@@ -143,9 +151,9 @@ export function Header() {
   const closeMobile = () => setMobileOpen(false);
 
   return (
-    <header className={`site-header${isHome ? " site-header-industrial" : ""}${isHome && scrolled ? " is-scrolled" : ""}`} dir={dir} key={pathname} ref={headerRef}>
+    <header className={`site-header site-header-industrial${scrolled ? " is-scrolled" : ""}`} dir={dir} ref={headerRef}>
       <nav className="navbar" aria-label={ui.navigation}>
-        <Link href={localizeHref("/", locale)} className="brand" aria-label={`COWIN MAGNET — ${ui.home}`}>
+        <Link href={homePath} className="brand" onClick={closeMobile} aria-label={`COWIN MAGNET — ${ui.home}`}>
           <Image src="/images/cowin-logo.png" width={52} height={52} alt="COWIN MAGNET logo" />
           <span>COWIN MAGNET</span>
         </Link>
@@ -177,7 +185,7 @@ export function Header() {
               aria-current={isCurrent("/products") ? "location" : undefined}
               onClick={() => setActiveMega(null)}
             >
-              {t.nav.products} {isHome && <ChevronDown size={13} aria-hidden="true" />}
+              {t.nav.products} <ChevronDown size={13} aria-hidden="true" />
             </Link>
             <div className="mega-menu mega-products" id="site-product-menu" inert={activeMega !== "products"}>
               <div className="mega-panel">
@@ -208,25 +216,23 @@ export function Header() {
               </div>
             </div>
           </div>
-          {isHome ? homeLinks.map(([href, label]) => href.startsWith("#") ? (
-            <a key={href} href={href}>{label}</a>
-          ) : <Link key={href} href={href}>{label}</Link>) : <>
+          <Link href={technology}>{industrialTechnologyLabels[locale]}</Link>
           <div
             className={`nav-item has-mega${activeMega === "industries" ? " mega-open" : ""}`}
             onMouseEnter={() => openMega("industries")}
             onMouseLeave={scheduleMegaClose}
             onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setActiveMega(null); }}
           >
-            <button
-              type="button"
-              className="nav-trigger nav-trigger-button"
+            <Link
+              href={pagePath === "/" ? "#home-industries" : localizeHref("/industries", locale)}
+              className="nav-trigger"
               aria-expanded={activeMega === "industries"}
               aria-controls="site-industry-menu"
               aria-current={isCurrent("/industries") ? "location" : undefined}
-              onClick={() => activeMega === "industries" ? setActiveMega(null) : openMega("industries")}
+              onClick={() => setActiveMega(null)}
             >
-              {ui.industries}
-            </button>
+              {ui.industries} <ChevronDown size={13} aria-hidden="true" />
+            </Link>
             <div className="mega-menu mega-applications" id="site-industry-menu" inert={activeMega !== "industries"}>
               <div className="mega-panel mega-panel-compact">
                 <div className="mega-intro">
@@ -248,10 +254,10 @@ export function Header() {
               </div>
             </div>
           </div>
+          <Link href={engineering}>OEM/ODM</Link>
           {pageLinks.map(([path, label]) => (
             <Link key={path} href={localizeHref(path, locale)} aria-current={isCurrent(path) ? "location" : undefined}>{label}</Link>
           ))}
-          </>}
           <Link href={localizeHref("/search", locale)} className="nav-search-link" aria-label={`${ui.search} COWIN MAGNET`}>
             <Search size={16} aria-hidden />
             <span className="nav-search-label">{ui.search}</span>
@@ -260,15 +266,16 @@ export function Header() {
         <div className="nav-actions">
           <LanguageSwitcher />
           <Link href={localizeHref("/request-quote", locale)} className="btn btn-primary">
-            {t.common.getQuote} {isHome && <ArrowRight size={15} aria-hidden="true" />}
+            {t.common.getQuote} <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
         {mobileOpen ? (
           <div className="mobile-site-nav" id="mobile-site-navigation">
-            {isHome && homeLinks.filter(([href]) => href.startsWith("#")).map(([href, label]) => (
-              <a key={href} href={href} onClick={closeMobile}>{label}</a>
-            ))}
-            {([["/products", t.nav.products], ["/industries", ui.industries], ...pageLinks] as const).map(([path, label]) => (
+            <Link href={localizeHref("/products", locale)} onClick={closeMobile}>{t.nav.products}</Link>
+            <Link href={technology} onClick={closeMobile}>{industrialTechnologyLabels[locale]}</Link>
+            <Link href={localizeHref("/industries", locale)} onClick={closeMobile}>{ui.industries}</Link>
+            <Link href={engineering} onClick={closeMobile}>OEM/ODM</Link>
+            {([...pageLinks, ["/blog", t.nav.blog], ["/news", t.nav.news]] as const).map(([path, label]) => (
               <Link key={path} href={localizeHref(path, locale)} aria-current={isCurrent(path) ? "location" : undefined} onClick={closeMobile}>{label}</Link>
             ))}
             <Link href={localizeHref("/search", locale)} onClick={closeMobile}><Search size={16} aria-hidden /> {ui.search}</Link>

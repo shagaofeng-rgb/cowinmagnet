@@ -19,10 +19,6 @@ export function WhatsAppFloatingButton() {
       data-whatsapp-placement="floating"
       data-whatsapp-component="global-floating-button"
     >
-      <span className="whatsapp-float-ring" aria-hidden />
-      <span className="whatsapp-float-wave whatsapp-float-wave-one" aria-hidden />
-      <span className="whatsapp-float-wave whatsapp-float-wave-two" aria-hidden />
-      <span className="whatsapp-float-badge" aria-hidden />
       <BrandIcon name="whatsapp" className="whatsapp-float-icon" />
     </a>
   );

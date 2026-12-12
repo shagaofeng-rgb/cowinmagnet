@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { BookOpen, ClipboardList, FileQuestion, Settings2, Workflow } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { getLocaleFromPath } from "@/lib/i18n";
+import { getDictionary, getLocaleFromPath } from "@/lib/i18n";
 import { getPublicUi } from "@/lib/publicUi";
 import { getProductSection, productSections, type ProductSection } from "@/lib/productSections";
 
@@ -25,11 +25,13 @@ function subscribeToHistory(callback: () => void) {
 
 export function ProductDetailSectionTabs({ initialSection }: { initialSection: ProductSection }) {
   const pathname = usePathname();
-  const ui = getPublicUi(getLocaleFromPath(pathname));
-  const activeId = useSyncExternalStore(subscribeToHistory, readSectionFromUrl, () => initialSection);
+  const locale = getLocaleFromPath(pathname);
+  const ui = getPublicUi(locale);
+  const requested = useSyncExternalStore(subscribeToHistory, readSectionFromUrl, () => initialSection);
+  const activeId = requested === "support" && locale !== "en" ? "overview" : requested;
   const controls = useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const workspace = controls.current?.closest(".product-detail-workspace");
     workspace?.querySelectorAll<HTMLElement>("[data-product-panel]").forEach((element) => {
       element.hidden = element.dataset.productPanel !== activeId;
@@ -49,6 +51,10 @@ export function ProductDetailSectionTabs({ initialSection }: { initialSection: P
   return <nav ref={controls} id="product-sections" className="product-section-tabs" aria-label={ui.productCenter}>
     {productSections.map((id, index) => {
       const Icon = icons[index];
+      // Only English has a separate FAQ panel. Other locales link to the permanent form.
+      if (id === "support" && locale !== "en") {
+        return <a key={id} href="#product-inquiry"><Icon size={17} aria-hidden />{getDictionary(locale).common.getQuote}</a>;
+      }
       return (
         <a
           key={id}
