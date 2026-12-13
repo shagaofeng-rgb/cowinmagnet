@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "shredded-scrap-eddy-current-size-bands",
+    "title": "Why one scrap sample can mislead an eddy current trial",
+    "excerpt": "Report eddy current trials by size. Two tonnes of shredded scrap can contain the same aluminium mass and still give very different results on the belt.",
+    "seoTitle": "Why one scrap sample can mislead an eddy current trial",
+    "seoDescription": "Report eddy current trials by size. Two tonnes of shredded scrap can contain the same aluminium mass and still give very different results on the belt.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-13T10:15:00+08:00",
+    "updatedAt": "2026-12-13T10:15:00+08:00",
+    "id": "editorial-shredded-scrap-eddy-current-size-bands",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "Report eddy current trials by size. Two tonnes of shredded scrap can contain the same aluminium mass and still give very different results on the belt.",
+    "createdAt": "2026-12-13T10:15:00+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/shredded-scrap-eddy-current-size-bands",
+    "sourceUrl": "https://www.miningsee.eu/italian-recycling-technology-enters-operation-at-south-korean-steel-scrap-plant/",
+    "sourcePublisher": "Mining South East Europe",
+    "sourceTitle": "Italian recycling technology enters operation at South Korean steel scrap plant",
+    "sourcePublishedAt": "2026-12-08T12:00:00Z",
+    "sourceFetchedAt": "2026-12-13T10:15:00+08:00",
+    "image": "/editorial/shredded-scrap-eddy-current-size-bands.webp",
+    "coverImageAlt": "Three size fractions of shredded metal in sample trays beside a separation line",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "Why one scrap sample can mislead an eddy current trial",
+      "summary": "Report eddy current trials by size. Two tonnes of shredded scrap can contain the same aluminium mass and still give very different results on the belt.",
+      "primaryTopic": "Shredded scrap size distribution",
+      "sections": [
+        {
+          "heading": "What the scrap plant processes",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Mining South East Europe reported on 8 December that a Danieli scrap processing installation for DAON Steel in South Korea had completed acceptance testing. The line processes different incoming materials through more than one shredding stage. Our interest at COWIN MAGNET is in the sample that reaches a downstream non-ferrous separation trial."
+            }
+          ]
+        },
+        {
+          "heading": "Which fraction dominates the result?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Consider a sample containing 90 kg of coarse aluminium and 10 kg of fine aluminium. In an illustrative trial, recovering 90% of the coarse metal and 40% of the fine metal gives an overall recovery of 85%. Now reverse the amounts. At the same two recovery rates the combined figure falls to 45%."
+            }
+          ]
+        },
+        {
+          "heading": "Why the mix changes the result",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Both reports could describe the same separator. The first sample simply contained more of the material that was easier to recover. A single percentage without the weight of each size fraction can turn a change in feed into an apparent change in machine performance."
+            }
+          ]
+        },
+        {
+          "heading": "What should go to the test centre?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "For our eccentric eddy current separator, send separately labelled fractions with the size boundaries used by the plant, the mass of each fraction and a note on upstream ferrous removal. Keep a mixed reference sample so the team can check the final estimate against a normal shift."
+            },
+            {
+              "type": "paragraph",
+              "text": "Ask for a table showing aluminium entering and leaving each fraction, then calculate a combined figure using the plant’s usual mix. These figures are examples for comparing test reports. They describe neither the Korean installation nor a guaranteed recovery rate."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "Mining South East Europe",
+          "title": "Italian recycling technology enters operation at South Korean steel scrap plant",
+          "url": "https://www.miningsee.eu/italian-recycling-technology-enters-operation-at-south-korean-steel-scrap-plant/",
+          "publishedAt": "2026-12-08",
+          "accessedAt": "2026-12-13",
+          "relevanceNote": "Acceptance of a scrap processing line",
+          "editorialSummary": "Mining South East Europe reported on 8 December that a Danieli scrap processing installation for DAON Steel in South Korea had completed acceptance testing. The line processes different incoming materials through more than one shredding stage. Our interest at COWIN MAGNET is in the sample that reaches a downstream non-ferrous separation trial."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the eccentric eddy current separator",
+        "href": "/en/products/eccentric-eddy-current-separator",
+        "text": "Share the feed description and sample weights to discuss a representative test.",
+        "heading": "Compare your size fractions"
+      },
+      "seo": {
+        "metaTitle": "Why one scrap sample can mislead an eddy current trial",
+        "metaDescription": "Report eddy current trials by size. Two tonnes of shredded scrap can contain the same aluminium mass and still give very different results on the belt.",
+        "canonicalPath": "/en/news/shredded-scrap-eddy-current-size-bands"
+      },
+      "publishedAt": "2026-12-13T10:15:00+08:00",
+      "modifiedAt": "2026-12-13T10:15:00+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Scrap processors and aluminium buyers",
+      "heroImage": {
+        "assetId": "/editorial/shredded-scrap-eddy-current-size-bands.webp",
+        "alt": "Three size fractions of shredded metal in sample trays beside a separation line",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/shredded-scrap-eddy-current-size-bands.webp",
+    "coverAlt": "Three size fractions of shredded metal in sample trays beside a separation line",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/shredded-scrap-eddy-current-size-bands",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>Mining South East Europe reported on 8 December that a Danieli scrap processing installation for DAON Steel in South Korea had completed acceptance testing. The line processes different incoming materials through more than one shredding stage. Our interest at COWIN MAGNET is in the sample that reaches a downstream non-ferrous separation trial.</p><h2>Which fraction dominates the result?</h2><p>Consider a sample containing 90 kg of coarse aluminium and 10 kg of fine aluminium. In an illustrative trial, recovering 90% of the coarse metal and 40% of the fine metal gives an overall recovery of 85%. Now reverse the amounts. At the same two recovery rates the combined figure falls to 45%.</p><p>Both reports could describe the same separator. The first sample simply contained more of the material that was easier to recover. A single percentage without the weight of each size fraction can turn a change in feed into an apparent change in machine performance.</p><h2>What should go to the test centre?</h2><p>For our <a href=\"/en/products/eccentric-eddy-current-separator\"><strong>eccentric eddy current separator</strong></a>, send separately labelled fractions with the size boundaries used by the plant, the mass of each fraction and a note on upstream ferrous removal. Keep a mixed reference sample so the team can check the final estimate against a normal shift.</p><p>Ask for a table showing aluminium entering and leaving each fraction, then calculate a combined figure using the plant’s usual mix. These figures are examples for comparing test reports. They describe neither the Korean installation nor a guaranteed recovery rate.</p>"
+  },
+  {
     "id": "editorial-aluminium-scrap-eddy-current-trial",
     "slug": "aluminium-scrap-eddy-current-trial",
     "title": "Recycled aluminium orders put the focus on eddy current trials",
