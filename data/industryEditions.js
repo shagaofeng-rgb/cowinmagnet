@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "sorting-loss-counts-ferrous-weight",
+    "title": "How much lost metal can an overband magnet address?",
+    "excerpt": "A count of discarded cans can exaggerate the opportunity for a magnet. Weigh the ferrous share of residue separately before pricing an overband.",
+    "seoTitle": "How much lost metal can an overband magnet address?",
+    "seoDescription": "A count of discarded cans can exaggerate the opportunity for a magnet. Weigh the ferrous share of residue separately before pricing an overband.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-14T15:46:51+08:00",
+    "updatedAt": "2026-12-14T15:46:51+08:00",
+    "id": "editorial-sorting-loss-counts-ferrous-weight",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "A count of discarded cans can exaggerate the opportunity for a magnet. Weigh the ferrous share of residue separately before pricing an overband.",
+    "createdAt": "2026-12-14T15:46:51+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/sorting-loss-counts-ferrous-weight",
+    "sourceUrl": "https://www.wastedive.com/news/metal-and-fiber-recycling-trends-improved-in-2026-but-pet-a-sticking-point/877105/",
+    "sourcePublisher": "Waste Dive",
+    "sourceTitle": "Metal and fiber recycling trends improved in 2026, but PET a sticking point",
+    "sourcePublishedAt": "2026-12-11T12:00:00Z",
+    "sourceFetchedAt": "2026-12-14T15:46:51+08:00",
+    "image": "/editorial/sorting-loss-counts-ferrous-weight.webp",
+    "coverImageAlt": "Blue overband separator above a mixed packaging conveyor with a collection bin alongside",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "How much lost metal can an overband magnet address?",
+      "summary": "A count of discarded cans can exaggerate the opportunity for a magnet. Weigh the ferrous share of residue separately before pricing an overband.",
+      "primaryTopic": "Ferrous sorting losses in packaging residue",
+      "sections": [
+        {
+          "heading": "The latest sorting data",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Waste Dive reported on Greyparrot’s analysis of 89 billion objects at materials recovery facilities in 2026. Its coverage described improvements in the sorting of metal and fibre packaging. A plant looking at its own losses needs one more distinction within the metal category."
+            }
+          ]
+        },
+        {
+          "heading": "What is inside the count?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Consider a sample with 80 lightweight aluminium cans and 20 steel tins. A camera tally might flag 100 metal containers in the residue. Only the steel group is a candidate for conventional magnetic recovery, and those 20 items need not represent one fifth of the weight."
+            }
+          ]
+        },
+        {
+          "heading": "Match the sampling intervals",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Give each sample its own time window and record the incoming tonnes for that interval. If a sample represents only part of the residue, record the sampling fraction as well. Mixing a small grab sample with a full shift of incoming tonnage makes losses look artificially small."
+            }
+          ]
+        },
+        {
+          "heading": "Which figure belongs in the equipment brief?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We would start a permanent overband magnetic separator review with kilograms of ferrous material lost per tonne processed, measured on a consistent basis. Keep aluminium in a separate column. Add the belt width, material depth and a photograph of how the steel sits in the stream."
+            },
+            {
+              "type": "paragraph",
+              "text": "A second sample from a different shift can change the buying decision. If heavy steel losses occur only under deep loads, ask for a trial that reproduces that condition. The average count alone will never show it."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "Waste Dive",
+          "title": "Metal and fiber recycling trends improved in 2026, but PET a sticking point",
+          "url": "https://www.wastedive.com/news/metal-and-fiber-recycling-trends-improved-in-2026-but-pet-a-sticking-point/877105/",
+          "publishedAt": "2026-12-11",
+          "accessedAt": "2026-12-14",
+          "relevanceNote": "Packaging sorting trends and object counts",
+          "editorialSummary": "Waste Dive reported on Greyparrot’s analysis of 89 billion objects at materials recovery facilities in 2026. Its coverage described improvements in the sorting of metal and fibre packaging. A plant looking at its own losses needs one more distinction within the metal category."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the permanent overband magnetic separator",
+        "href": "/en/products/permanent-overband-magnetic-separator",
+        "text": "Share your ferrous sample weights and belt loading data.",
+        "heading": "Review ferrous losses"
+      },
+      "seo": {
+        "metaTitle": "How much lost metal can an overband magnet address?",
+        "metaDescription": "A count of discarded cans can exaggerate the opportunity for a magnet. Weigh the ferrous share of residue separately before pricing an overband.",
+        "canonicalPath": "/en/news/sorting-loss-counts-ferrous-weight"
+      },
+      "publishedAt": "2026-12-14T15:46:51+08:00",
+      "modifiedAt": "2026-12-14T15:46:51+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Materials recovery facility operators",
+      "heroImage": {
+        "assetId": "/editorial/sorting-loss-counts-ferrous-weight.webp",
+        "alt": "Blue overband separator above a mixed packaging conveyor with a collection bin alongside",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/sorting-loss-counts-ferrous-weight.webp",
+    "coverAlt": "Blue overband separator above a mixed packaging conveyor with a collection bin alongside",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/sorting-loss-counts-ferrous-weight",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>Waste Dive reported on Greyparrot’s analysis of 89 billion objects at materials recovery facilities in 2026. Its coverage described improvements in the sorting of metal and fibre packaging. A plant looking at its own losses needs one more distinction within the metal category.</p><h2>What is inside the count?</h2><p>Consider a sample with 80 lightweight aluminium cans and 20 steel tins. A camera tally might flag 100 metal containers in the residue. Only the steel group is a candidate for conventional magnetic recovery, and those 20 items need not represent one fifth of the weight.</p><p>Give each sample its own time window and record the incoming tonnes for that interval. If a sample represents only part of the residue, record the sampling fraction as well. Mixing a small grab sample with a full shift of incoming tonnage makes losses look artificially small.</p><h2>Which figure belongs in the equipment brief?</h2><p>We would start a <a href=\"/en/products/permanent-overband-magnetic-separator\"><strong>permanent overband magnetic separator</strong></a> review with kilograms of ferrous material lost per tonne processed, measured on a consistent basis. Keep aluminium in a separate column. Add the belt width, material depth and a photograph of how the steel sits in the stream.</p><p>A second sample from a different shift can change the buying decision. If heavy steel losses occur only under deep loads, ask for a trial that reproduces that condition. The average count alone will never show it.</p>"
+  },
+  {
     "slug": "shredded-scrap-eddy-current-size-bands",
     "title": "Why one scrap sample can mislead an eddy current trial",
     "excerpt": "Report eddy current trials by size. Two tonnes of shredded scrap can contain the same aluminium mass and still give very different results on the belt.",
