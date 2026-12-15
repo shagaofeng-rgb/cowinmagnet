@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "aluminium-bale-contamination-eddy-current",
+    "title": "Where did the plastic in the aluminium bale come from?",
+    "excerpt": "Compare the aluminium stream at the separator discharge and the baler inlet. The distance between them can explain contamination in the final bale.",
+    "seoTitle": "Where did the plastic in the aluminium bale come from?",
+    "seoDescription": "Compare the aluminium stream at the separator discharge and the baler inlet. The distance between them can explain contamination in the final bale.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-15T09:12:30+08:00",
+    "updatedAt": "2026-12-15T09:12:30+08:00",
+    "id": "editorial-aluminium-bale-contamination-eddy-current",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "Compare the aluminium stream at the separator discharge and the baler inlet. The distance between them can explain contamination in the final bale.",
+    "createdAt": "2026-12-15T09:12:30+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/aluminium-bale-contamination-eddy-current",
+    "sourceUrl": "https://newsreel.com.au/article/government/new-mega-recycling-facility-officially-opened/",
+    "sourcePublisher": "Newsreel",
+    "sourceTitle": "New mega recycling facility officially opened",
+    "sourcePublishedAt": "2026-12-14T12:00:00Z",
+    "sourceFetchedAt": "2026-12-15T09:12:30+08:00",
+    "image": "/editorial/aluminium-bale-contamination-eddy-current.webp",
+    "coverImageAlt": "Compressed aluminium can bales with a plastic bottle caught against one bale at a recycling facility",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "Where did the plastic in the aluminium bale come from?",
+      "summary": "Compare the aluminium stream at the separator discharge and the baler inlet. The distance between them can explain contamination in the final bale.",
+      "primaryTopic": "Aluminium bale contamination",
+      "sections": [
+        {
+          "heading": "A new sorting facility in Queensland",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Newsreel reported the opening of the Greenovate materials recovery facility at Browns Plains in Queensland. The facility sorts household recyclables into streams that include aluminium, steel, plastics and glass. For a buyer of recovered aluminium, the bale is the place where the value of that sorting becomes visible."
+            }
+          ]
+        },
+        {
+          "heading": "What can a bale inspection tell you?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A plastic bottle pressed into the face of a bale is a reason to investigate. It cannot establish where the bottle entered the stream or how much of the entire bale is plastic. Record the bale number and the production interval before the material moves off site."
+            }
+          ]
+        },
+        {
+          "heading": "Check the transfer points",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Compare samples of the same material as it travels from the separator to the baler. Allow for conveyor travel and any intermediate storage. If the first sample is clean but the second includes plastic, review shared bins and transfer points with the plant team."
+            }
+          ]
+        },
+        {
+          "heading": "When should the separator enter the discussion?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "For a COWIN MAGNET eccentric eddy current separator review, we would want a sample of the incoming mix as well as the aluminium discharge. Include photos showing any cans nested inside other packaging. Two pieces travelling together can land in the same collection area."
+            },
+            {
+              "type": "paragraph",
+              "text": "Report kilograms of unwanted material for a stated sample weight at each point. This gives the equipment supplier and the baling contractor something more useful than a photograph of the finished bale alone."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "Newsreel",
+          "title": "New mega recycling facility officially opened",
+          "url": "https://newsreel.com.au/article/government/new-mega-recycling-facility-officially-opened/",
+          "publishedAt": "2026-12-14",
+          "accessedAt": "2026-12-15",
+          "relevanceNote": "Opening of a household recycling facility",
+          "editorialSummary": "Newsreel reported the opening of the Greenovate materials recovery facility at Browns Plains in Queensland. The facility sorts household recyclables into streams that include aluminium, steel, plastics and glass. For a buyer of recovered aluminium, the bale is the place where the value of that sorting becomes visible."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the eccentric eddy current separator",
+        "href": "/en/products/eccentric-eddy-current-separator",
+        "text": "Share paired samples from the separator discharge and baler feed.",
+        "heading": "Discuss the aluminium stream"
+      },
+      "seo": {
+        "metaTitle": "Where did the plastic in the aluminium bale come from?",
+        "metaDescription": "Compare the aluminium stream at the separator discharge and the baler inlet. The distance between them can explain contamination in the final bale.",
+        "canonicalPath": "/en/news/aluminium-bale-contamination-eddy-current"
+      },
+      "publishedAt": "2026-12-15T09:12:30+08:00",
+      "modifiedAt": "2026-12-15T09:12:30+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Materials recovery facility operators",
+      "heroImage": {
+        "assetId": "/editorial/aluminium-bale-contamination-eddy-current.webp",
+        "alt": "Compressed aluminium can bales with a plastic bottle caught against one bale at a recycling facility",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/aluminium-bale-contamination-eddy-current.webp",
+    "coverAlt": "Compressed aluminium can bales with a plastic bottle caught against one bale at a recycling facility",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/aluminium-bale-contamination-eddy-current",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>Newsreel reported the opening of the Greenovate materials recovery facility at Browns Plains in Queensland. The facility sorts household recyclables into streams that include aluminium, steel, plastics and glass. For a buyer of recovered aluminium, the bale is the place where the value of that sorting becomes visible.</p><h2>What can a bale inspection tell you?</h2><p>A plastic bottle pressed into the face of a bale is a reason to investigate. It cannot establish where the bottle entered the stream or how much of the entire bale is plastic. Record the bale number and the production interval before the material moves off site.</p><p>Compare samples of the same material as it travels from the separator to the baler. Allow for conveyor travel and any intermediate storage. If the first sample is clean but the second includes plastic, review shared bins and transfer points with the plant team.</p><h2>When should the separator enter the discussion?</h2><p>For a COWIN MAGNET <a href=\"/en/products/eccentric-eddy-current-separator\"><strong>eccentric eddy current separator</strong></a> review, we would want a sample of the incoming mix as well as the aluminium discharge. Include photos showing any cans nested inside other packaging. Two pieces travelling together can land in the same collection area.</p><p>Report kilograms of unwanted material for a stated sample weight at each point. This gives the equipment supplier and the baling contractor something more useful than a photograph of the finished bale alone.</p>"
+  },
+  {
     "slug": "sorting-loss-counts-ferrous-weight",
     "title": "How much lost metal can an overband magnet address?",
     "excerpt": "A count of discarded cans can exaggerate the opportunity for a magnet. Weigh the ferrous share of residue separately before pricing an overband.",
