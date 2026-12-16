@@ -1,0 +1,6 @@
+﻿源路径,线上HTTP,线上落点,本地HTTP,本地落点,决定
+/,308,/en,308,/en,保留单跳至英文规范页
+/en/cowin-qa-not-a-real-page-1216,404,,404,,负控测试，保留404
+/en/products/nonexistent-cowin-qa-1216,404,,404,,负控测试，保留404
+/inquiry,308,/en/request-quote,308,/en/request-quote,保留单跳至英文规范页
+/about,308,/en/about,308,/en/about,保留单跳至英文规范页

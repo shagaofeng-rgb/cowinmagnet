@@ -17,6 +17,7 @@ export async function POST(request, { params }) {
   const formData = await request.formData();
   const supplierConfirmed = value(formData, "supplierConfirmed") === "true";
   const requestedStatus = value(formData, "publicContentStatus") || "review";
+  if (supplierConfirmed && requestedStatus === "published" && (!value(formData,"approvedBy") || !value(formData,"documentVersion") || !/^https:\/\//i.test(value(formData,"approvedDatasheetUrl") || value(formData,"approvedDrawingUrl")))) redirect("/admin/products/research?error=evidence");
   const confirmedFacts = supplierConfirmed ? parseSpecifications(value(formData, "confirmedSpecifications")).map(([label, specValue]) => ({ label, value: specValue })) : [];
   const status = supplierConfirmed && requestedStatus === "published" ? "published" : "review";
 
@@ -25,6 +26,7 @@ export async function POST(request, { params }) {
     publicContentStatus: status,
     confirmedFacts,
     approvedBy: value(formData, "approvedBy"),
+    documentVersion: value(formData, "documentVersion"),
     approvedDatasheetUrl: value(formData, "approvedDatasheetUrl"),
     approvedDrawingUrl: value(formData, "approvedDrawingUrl")
   });

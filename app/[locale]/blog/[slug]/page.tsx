@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: post.seoTitle,
     description: post.metaDescription,
     keywords: post.keywords,
-    alternates: localizedPageAlternates(current, `/blog/${post.slug}`),
+    alternates: !indexable ? {canonical:absoluteUrl("/"+current+"/blog/"+post.slug)} : localizedPageAlternates(current, `/blog/${post.slug}`),
     robots: indexable ? undefined : { index: false, follow: true },
     openGraph: {
       title: post.seoTitle,

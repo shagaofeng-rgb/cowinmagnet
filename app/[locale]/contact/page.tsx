@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale } = await params;
   const current = isLocale(locale) ? locale : "en";
   const t = getDictionary(current);
-  return { title: t.contact.seoTitle, description: t.contact.metaDescription, robots: localizedPageRobots(current, "/contact"), alternates: localizedPageAlternates(current, "/contact") };
+  return { title: current === "fr" ? "Contacter notre équipe" : t.contact.seoTitle, description: t.contact.metaDescription, robots: localizedPageRobots(current, "/contact"), alternates: localizedPageAlternates(current, "/contact") };
 }
 
 export default async function Page({ params }: PageProps) {

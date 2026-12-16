@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { formatDisplayDate } from "@/data/contentHub";
 import { site } from "@/data/site";
 import { getArticleDocument, articleSchemaType } from "@/lib/articleDocument";
-import { absoluteUrl, breadcrumbSchema, faqSchema, organizationSchema } from "@/lib/seo";
+import { absoluteUrl, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { isLocale } from "@/lib/i18n";
 import { getPublicUi } from "@/lib/publicUi";
 import { getArticleLabels } from "@/lib/articleLocale";
@@ -75,7 +75,6 @@ export function NewsDetailView({ post, posts, categories, locale, visualVariant 
 
   const body = <div className={previewVariant ? "product-first-news-preview" : undefined}>
     <JsonLd data={articleSchema} />
-    <JsonLd data={organizationSchema()} />
     {document.faq.length ? <JsonLd data={faqSchema(document.faq)} /> : null}
     <JsonLd data={breadcrumbSchema([
       { name: ui.home, path: basePath || "/" },

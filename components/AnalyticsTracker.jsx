@@ -38,7 +38,7 @@ function getExternalReferrer() {
   if (!document.referrer) return "";
   try {
     const referrerUrl = new URL(document.referrer);
-    return referrerUrl.origin === window.location.origin ? "" : document.referrer;
+    return referrerUrl.origin === window.location.origin ? "" : referrerUrl.origin;
   } catch {
     return "";
   }
@@ -46,7 +46,7 @@ function getExternalReferrer() {
 
 function getSessionAttribution(searchParams) {
   const currentTouch = classifyTraffic({
-    currentUrl: window.location.href,
+    currentUrl: window.location.origin + window.location.pathname,
     search: searchParams?.toString() || window.location.search,
     referrer: getExternalReferrer(),
     locale: document.documentElement.lang || window.location.pathname.split("/").filter(Boolean)[0] || "en"
@@ -151,8 +151,15 @@ export default function AnalyticsTracker() {
     if (pathname?.startsWith("/admin")) return;
     window.__cowinTrackEvent = publicTrackEvent;
 
-    const page = `${pathname || "/"}${searchParams?.toString() ? `?${searchParams.toString()}` : ""}`;
-    const attribution = getSessionAttribution(searchParams);
+    const page = pathname || "/";
+    let attribution;
+    try {
+      attribution = getSessionAttribution(searchParams);
+    } catch {
+      // Storage can be disabled by the browser. Keep RFQs independent of analytics.
+      delete window.__cowinTrackEvent;
+      return;
+    }
     const eventBase = {
       visitorId: getVisitorId(),
       sessionId: getSessionId(),
@@ -168,6 +175,7 @@ export default function AnalyticsTracker() {
     startedAtRef.current = Date.now();
     scrollDepthRef.current = new Set();
     sendAnalyticsEvent({ ...eventBase, type: "page_view" });
+    if (document.querySelector(".product-detail-workspace") && previousPageRef.current.split("?")[0] !== pathname) publicTrackEvent("view_product");
     previousPageRef.current = page;
 
     const reportDuration = () => {
@@ -210,7 +218,11 @@ export default function AnalyticsTracker() {
       const link = event.target.closest?.("a");
       if (!link?.href) return;
       const targetUrl = new URL(link.href);
-      if (targetUrl.origin !== window.location.origin) {
+      if (targetUrl.origin === window.location.origin) {
+        if (targetUrl.pathname.endsWith("/request-quote") || targetUrl.hash === "#product-inquiry") publicTrackEvent("click_request_quote");
+        if (/\/products\/[^/]+$/.test(targetUrl.pathname) && targetUrl.pathname !== pathname && link.closest(".product-card,.product-related-grid,.cowin-home-product-stage,.cowin-home-hero")) publicTrackEvent("select_product");
+        if (link.hasAttribute("download")) publicTrackEvent("download_datasheet");
+      } else {
         const lowerHref = link.href.toLowerCase();
         const eventType = lowerHref.includes("wa.me") || lowerHref.includes("whatsapp")
           ? "click_whatsapp"
@@ -226,7 +238,7 @@ export default function AnalyticsTracker() {
           page: window.location.pathname,
           pageTitle: document.title,
           attribution: window.__cowinAttribution || null,
-          outboundUrl: link.href,
+          outboundUrl: /^https?:$/.test(targetUrl.protocol) ? targetUrl.origin + targetUrl.pathname : targetUrl.protocol,
           targetText: link.textContent?.trim().slice(0, 120) || "",
           ...(eventType === "click_whatsapp" ? { whatsapp: buildWhatsAppClickContext(link) } : {}),
           timestamp: new Date().toISOString()
@@ -237,20 +249,17 @@ export default function AnalyticsTracker() {
       }
     }
 
-    function handleSubmit(event) {
-      const form = event.target;
-      if (form?.dataset?.homeEvent === "selector_submit") return;
-      sendAnalyticsEvent({
-        type: "form_submit",
-        visitorId: getVisitorId(),
-        sessionId: getSessionId(),
-        page: window.location.pathname,
-        pageTitle: document.title,
-        targetText: form?.getAttribute("aria-label") || form?.className || "form",
-        timestamp: new Date().toISOString()
-      });
+    const started = new WeakSet();
+    function handleStart(event) {
+      const form = event.target.closest?.("form.quote-form,form.cowin-home-selector");
+      if (!form || started.has(form)) return;
+      started.add(form);
+      publicTrackEvent(form.matches(".quote-form") ? "start_form" : "start_equipment_selection");
     }
-
+    function handleSubmit(event) {
+      if (event.target?.dataset?.homeEvent === "selector_submit") publicTrackEvent("complete_equipment_selection");
+    }
+    document.addEventListener("focusin", handleStart);
     window.addEventListener("scroll", handleScroll, { passive: true });
     document.addEventListener("click", handleClick);
     document.addEventListener("submit", handleSubmit, true);
@@ -258,6 +267,7 @@ export default function AnalyticsTracker() {
     return () => {
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("click", handleClick);
+      document.removeEventListener("focusin", handleStart);
       document.removeEventListener("submit", handleSubmit, true);
     };
   }, [pathname]);

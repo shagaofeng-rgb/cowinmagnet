@@ -1,3 +1,8 @@
+import { validPhone, validDrawingLink } from "@/lib/contactRules";
+import { getProductBySlugWithCms } from "@/lib/productCms";
+import { getProductInquiryModel } from "@/lib/productDisplay";
+import { getLocalizedProductTitle } from "@/lib/productLocalizedTitle";
+import { isLocale } from "@/lib/i18n";
 import { createHash } from "node:crypto";
 import { after } from "next/server";
 import { appendConversionAttribution } from "@/lib/analyticsDatabase";
@@ -12,7 +17,6 @@ import { hasMarketingConsent } from "@/lib/marketingConsent";
 export const runtime = "nodejs";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const phonePattern = /^\+?[0-9\s().-]{7,24}$/;
 const MAX_TEXT_LENGTH = 3000;
 const MAX_REQUEST_BYTES = 24 * 1024;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
@@ -24,10 +28,10 @@ function validate(payload) {
   const errors = {};
   const text = (key) => typeof payload[key] === "string" ? payload[key].trim() : "";
   if (!text("name")) errors.name = "Name is required.";
-  if (!text("email")) errors.email = "Email is required.";
-  else if (!emailPattern.test(text("email"))) errors.email = "Email format is invalid.";
-  if (!text("phone")) errors.phone = "Phone is required.";
-  else if (!phonePattern.test(text("phone"))) errors.phone = "Phone format is invalid.";
+  if (!text("email") && !text("phone")) errors.email = "Provide an email or WhatsApp number.";
+  if (text("email") && !emailPattern.test(text("email"))) errors.email = "Email format is invalid.";
+  if (text("phone") && !validPhone(text("phone"))) errors.phone = "Phone format is invalid.";
+  if (text("attachmentNote") && !validDrawingLink(text("attachmentNote"))) errors.attachmentNote = "Enter an HTTPS link.";
   if (!text("message")) errors.message = "Message is required.";
   if (payload.website && (typeof payload.website !== "string" || payload.website.trim())) errors.website = "Spam submission blocked.";
   if (payload.consent !== true && payload.consent !== "true") errors.consent = "Business inquiry confirmation is required.";
@@ -192,7 +196,7 @@ async function recordInquiryAttribution(payload) {
     sessionId: payload.sessionId || payload.attribution?.sessionId || "",
     attribution: payload.attribution || {},
     sourcePath: payload.sourcePath || "",
-    email: payload.email || "",
+
     country: payload.country || "",
     convertedAt: payload.submittedAt || new Date().toISOString()
   }).catch((error) => {
@@ -209,8 +213,6 @@ async function recordMetaLead(payload) {
     eventId: payload.metaEventId,
     eventSourceUrl,
     userData: buildMetaUserData({
-      email: payload.email,
-      phone: payload.phone,
       visitorId: payload.visitorId || payload.attribution?.visitorId,
       fbp: payload.metaFbp,
       fbc: payload.metaFbc,
@@ -218,7 +220,7 @@ async function recordMetaLead(payload) {
       clientUserAgent: payload.userAgent
     }),
     customData: {
-      content_name: payload.productRequirement || payload.productName || "Website inquiry",
+      content_name: payload.productName || "Website inquiry",
       content_category: "B2B inquiry"
     }
   });
@@ -257,6 +259,7 @@ export async function POST(request) {
     formType: isMarkedTest ? "test" : "inquiry",
     isTest: isMarkedTest,
     inquiryId: undefined,
+    salesEvents: undefined,
     status: undefined,
     clientIp: ip,
     userAgent: request.headers.get("user-agent") || "-",
@@ -268,13 +271,31 @@ export async function POST(request) {
     return Response.json({ message: "Please complete the required fields.", errors }, { status: 400 });
   }
 
-  const email = payload.email.trim().toLowerCase();
-  const rateLimitKey = `${ip}:${email}`;
+  payload.email = typeof payload.email === "string" ? payload.email.trim().toLowerCase() : "";
+  payload.phone = typeof payload.phone === "string" ? payload.phone.trim() : "";
+  payload.attachmentNote = typeof payload.attachmentNote === "string" ? payload.attachmentNote.trim() : "";
+  payload.contactChannel = payload.email && payload.phone ? "Email / WhatsApp" : payload.phone ? "WhatsApp" : "Email";
+  const sender = payload.email || payload.phone.replace(/\D/g, "");
+  const rateLimitKey = ip + ":" + sender;
   if (!checkRateLimit(rateLimitKey)) {
     return Response.json(
       { message: "Too many submissions. Please wait a few minutes and try again." },
       { status: 429 }
     );
+  }
+
+  if (payload.productSlug) {
+    if (typeof payload.productSlug !== "string" || !/^[a-z0-9-]{1,180}$/.test(payload.productSlug)) return Response.json({message:"Invalid product."},{status:400});
+    const product = await getProductBySlugWithCms(payload.productSlug);
+    if (!product) return Response.json({message:"Unknown product."},{status:400});
+    const locale = isLocale(payload.sourceLanguage) ? payload.sourceLanguage : "en";
+    payload.productName = getLocalizedProductTitle(product, locale);
+    payload.productModel = getProductInquiryModel(product);
+    payload.productCategory = product.category;
+    payload.productUrl = "/" + locale + "/products/" + product.slug;
+  } else {
+    payload.productModel = "";
+    payload.productUrl = "";
   }
 
   // Scope the browser's retry key to this sender and keep record identifiers
@@ -283,7 +304,7 @@ export async function POST(request) {
     ? payload.submissionKey.toLowerCase()
     : "";
   const id = retryKey
-    ? `inq-${createHash("sha256").update(JSON.stringify([email, retryKey, isMarkedTest])).digest("hex").slice(0, 36)}`
+    ? `inq-${createHash("sha256").update(JSON.stringify([sender, retryKey, isMarkedTest])).digest("hex").slice(0, 36)}`
     : undefined;
 
   let savedInquiry;

@@ -17,7 +17,7 @@ export async function POST(request, { params }) {
     redirect(`${detailPath}?notification=${queued ? "queued" : "unchanged"}`);
   }
   const status = String(formData.get("status") || "new");
-  await updateInquiryStatus(id, status);
+  await updateInquiryStatus(id, status, formData.get("note"));
   const returnTo = String(formData.get("returnTo") || "");
   redirect(returnTo === detailPath ? `${detailPath}?updated=1` : "/admin/inquiries?updated=1");
 }

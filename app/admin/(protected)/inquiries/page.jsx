@@ -14,7 +14,7 @@ const statusLabels = {
   pending: "待联系",
   contacted: "已联系",
   qualified: "有效线索",
-  quoted: "报价中",
+  quoted: "已报价",
   won: "已成交",
   lost: "未成交",
   spam: "垃圾信息",
@@ -94,7 +94,7 @@ export default async function AdminInquiriesPage({ searchParams }) {
         <div>
           <p className="eyebrow">客户表单</p>
           <h1>询盘与客户线索管理</h1>
-          <p>查看网站表单提交的客户线索、跟进状态和访问记录。</p>
+          <a href={"/api/admin/quality?"+new URLSearchParams({...filterParams,page:String(page),type:"inquiries"})}>导出本页 CSV</a>
         </div>
         <div className={data.storageMode === "database" ? "admin-status good" : "admin-status"}>
           {data.storageMode === "database" ? "数据同步正常" : "数据暂不可用"}

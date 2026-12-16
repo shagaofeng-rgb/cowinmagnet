@@ -5,6 +5,10 @@
   "scripts": {
     "prebuild": "node scripts/build-sitemap-static-dates.mjs",
     "dev": "next dev",
+    "quality:daily": "node scripts/quality/check.mjs daily",
+    "quality:weekly": "node scripts/quality/check.mjs weekly",
+    "quality:monthly": "node scripts/quality/check.mjs monthly",
+    "quality:watch": "node scripts/quality/check.mjs watch",
     "monitor": "node scripts/monitor/run-monitor.mjs",
     "monitor:no-email": "node scripts/monitor/run-monitor.mjs --no-email",
     "audit:runtime-health": "node scripts/audit-runtime-health.mjs",

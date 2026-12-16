@@ -35,8 +35,9 @@ test("public product component contains no editorial workflow labels", () => {
   assert.equal(page.includes("Technical content sample"), false);
   assert.equal(page.includes("Technical review in progress"), false);
   assert.equal(page.includes("Model reference"), false);
-  assert.match(page, /function technicalRows/);
-  assert.match(page, /Final configuration is confirmed for the project/);
+  assert.match(page, /technicalRecords\(product, inquiryModel, cleanProductSpecs\(product.specs\)/);
+  assert.match(page, /Confirm before ordering/);
+  assert.doesNotMatch(page, /Available on request/);
 });
 
 test("priority products have separate engineering copy instead of one family-only paragraph", () => {

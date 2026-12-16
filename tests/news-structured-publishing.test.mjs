@@ -35,7 +35,7 @@ test("News publisher persists a validated structured document and verifies befor
 test("public News pages use the structured renderer instead of raw MarkdownContent", async () => {
   const [localized, defaultRoute] = await Promise.all([
     readFile(new URL("../app/[locale]/news/[slug]/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/news/[slug]/page.tsx", import.meta.url), "utf8")
+    readFile(new URL("../app/(legacy)/news/[slug]/page.tsx", import.meta.url), "utf8")
   ]);
   for (const source of [localized, defaultRoute]) {
     assert.match(source, /NewsDetailView/);

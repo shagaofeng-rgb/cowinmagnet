@@ -1,3 +1,4 @@
+import { catalogMetadata } from "@/lib/catalogMetadata";
 import { connection } from "next/server";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import { InnerArticleCard } from "@/components/InnerArticleCard";
 import { PaginationNav } from "@/components/PaginationNav";
 import { PageHero } from "@/components/PageHero";
 import { getNewsCategories, getNewsPosts } from "@/data/contentHub";
-import { isLocale, localizedPageAlternates, localizeHref, type Locale } from "@/lib/i18n";
+import { isLocale, localizeHref, type Locale } from "@/lib/i18n";
 import { getPublicUi } from "@/lib/publicUi";
 
 type PageProps = {
@@ -31,15 +32,11 @@ function newsPageHref(locale: Locale, page: number, category?: string) {
 }
 
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   const current = (isLocale(locale) ? locale : "en") as Locale;
   const ui = getPublicUi(current);
-  return {
-    title: ui.news[1],
-    description: ui.news[3],
-    alternates: localizedPageAlternates(current, "/news")
-  };
+  return catalogMetadata(current, "/news", ui.news[1], ui.news[3], await searchParams, (await getNewsPosts()).length, NEWS_PER_PAGE);
 }
 
 export default async function LocalizedNewsPage({ params, searchParams }: PageProps) {

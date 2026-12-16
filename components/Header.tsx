@@ -144,10 +144,6 @@ export function Header() {
     };
   }, [activeMega, mobileOpen]);
 
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
-
   const closeMobile = () => setMobileOpen(false);
 
   return (
@@ -193,6 +189,7 @@ export function Header() {
                   <span><Sparkles size={15} aria-hidden /> {ui.productCenter}</span>
                   <h3>{t.products.h1}</h3>
                   <p>{t.products.description}</p>
+                  <Link href={engineering} className="mega-cta" onClick={() => setActiveMega(null)}>{ui.productCenter} <ArrowRight size={15} aria-hidden /></Link>
                   <Link href={localizeHref("/products", locale)} className="mega-cta" onClick={() => setActiveMega(null)}>
                     {t.common.viewProducts} <ArrowRight size={15} aria-hidden />
                   </Link>
@@ -209,7 +206,7 @@ export function Header() {
                   <h4>{ui.popularProducts}</h4>
                   {featuredProducts.map((product, index) => (
                     <Link key={product.slug} href={localizeHref(`/products/${product.slug}`, locale)} onClick={() => setActiveMega(null)}>
-                      {ui.featuredProducts[index]}
+                      {index === 3 && <Image src="/images/industrial-home/overband.webp" alt="" aria-hidden="true" width={46} height={30} />} {ui.featuredProducts[index]}
                     </Link>
                   ))}
                 </div>
@@ -271,7 +268,12 @@ export function Header() {
         </div>
         {mobileOpen ? (
           <div className="mobile-site-nav" id="mobile-site-navigation">
-            <Link href={localizeHref("/products", locale)} onClick={closeMobile}>{t.nav.products}</Link>
+            <details className="mobile-catalog"><summary>{t.nav.products}</summary>
+              <Link href={localizeHref("/products", locale)} onClick={closeMobile}>{t.common.viewProducts}</Link>
+              {homeProductFamilies.map((family,index) => <Link key={family} href={localizeHref("/products",locale)+"?family="+family} onClick={closeMobile}>{ui.homeCategories[index+1]}</Link>)}
+              <Link href={engineering} onClick={closeMobile}>{ui.productCenter}</Link>
+            </details>
+            {locale === "en" && <Link href="/en/engineering" onClick={closeMobile}>Engineering guides</Link>}
             <Link href={technology} onClick={closeMobile}>{industrialTechnologyLabels[locale]}</Link>
             <Link href={localizeHref("/industries", locale)} onClick={closeMobile}>{ui.industries}</Link>
             <Link href={engineering} onClick={closeMobile}>OEM/ODM</Link>

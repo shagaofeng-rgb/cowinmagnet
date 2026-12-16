@@ -1,0 +1,65 @@
+﻿本机验收,结果
+mobile menu hierarchy,通过
+selector / RFQ prefill,通过
+tab 1,通过
+single WA 1,通过
+contact required 1,通过
+server record 1,通过
+tab 54,通过
+single WA 54,通过
+contact required 54,通过
+server record 54,通过
+tab 0,通过
+single WA 0,通过
+contact required 0,通过
+server record 0,通过
+tab 62,通过
+single WA 62,通过
+contact required 62,通过
+server record 62,通过
+contact required -1,通过
+server record -1,通过
+contact required -2,通过
+server record -2,通过
+reject email,通过
+reject phone,通过
+reject consent,通过
+reject website,通过
+reject attachmentNote,通过
+reject productSlug,通过
+idempotent submit,通过
+comparison interaction,通过
+private export denied to anonymous,通过
+inbox 1,通过
+model 1,通过
+drawing 1,通过
+inbox 54,通过
+model 54,通过
+drawing 54,通过
+inbox 0,通过
+model 0,通过
+drawing 0,通过
+inbox 62,通过
+model 62,通过
+drawing 62,通过
+inbox -1,通过
+drawing -1,通过
+inbox -2,通过
+drawing -2,通过
+inbox 0,通过
+model 0,通过
+status and follow-up,通过
+quality products,通过
+quality articles,通过
+quality history,通过
+quality conversion,通过
+export products,通过
+export articles,通过
+export inquiries,通过
+reject batch without source,通过
+batch stored as draft,通过
+block offsite redirect,通过
+redirect stays in review,通过
+review contains batch,通过
+private batch excluded from product page,通过
+no console errors,通过

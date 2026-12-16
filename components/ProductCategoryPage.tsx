@@ -46,7 +46,7 @@ export function ProductCategoryPage({ category, products, locale = "en", request
     if (page > 1) params.set("page", String(page));
     return `${localizeHref(path, locale)}${params.size ? `?${params}` : ""}`;
   };
-  const schema = { "@context": "https://schema.org", "@type": "CollectionPage", name: categoryName, description, url: absoluteUrl(localizeHref(path, locale)) };
+  const schema = { "@context": "https://schema.org", "@type": "CollectionPage", name: categoryName, description, url: absoluteUrl(href(currentPage, family)) };
 
   return <InnerPage locale={locale} title={categoryName} parent={{ label: t.nav.products, href: "/products" }} variant="category">
     <JsonLd data={schema} />

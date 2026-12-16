@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Globe2, Headphones, ShieldCheck, Truck, Wrench } from "lucide-react";
-import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { organizationSchema } from "@/lib/seo";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -31,7 +29,6 @@ const services = [
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={organizationSchema()} />
       <PageHero
         eyebrow="About COWIN MAGNET"
         title="A service-first magnetic separation equipment supplier"

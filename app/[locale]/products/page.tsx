@@ -1,3 +1,4 @@
+import { catalogMetadata } from "@/lib/catalogMetadata";
 import { connection } from "next/server";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
@@ -5,18 +6,18 @@ import { InnerPage } from "@/components/InnerPage";
 import { getPublicUi } from "@/lib/publicUi";
 import { catalogLabels } from "@/lib/interiorLocale";
 import { getLocalizedProductTitle } from "@/lib/productLocalizedTitle";
-import { PaginatedProductCatalog } from "@/components/PaginatedProductCatalog";
+import { PaginatedProductCatalog, PRODUCTS_PER_PAGE } from "@/components/PaginatedProductCatalog";
 import { getProductCategoryNamesWithCms, getProductsWithCms } from "@/lib/productCms";
-import { getDictionary, isLocale, localizedPageAlternates, type Locale } from "@/lib/i18n";
+import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 
 type PageProps = { params: Promise<{ locale: string }>; searchParams?: Promise<{ category?: string; page?: string; family?: string; q?: string; application?: string; installation?: string }> };
 
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   const current = isLocale(locale) ? locale : "en";
   const t = getDictionary(current);
-  return { title: t.products.seoTitle, description: t.products.metaDescription, alternates: localizedPageAlternates(current, "/products") };
+  return catalogMetadata(current, "/products", t.products.seoTitle, t.products.metaDescription, await searchParams, (await getProductsWithCms()).length, PRODUCTS_PER_PAGE);
 }
 
 export default async function Page({ params, searchParams }: PageProps) {

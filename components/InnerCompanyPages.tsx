@@ -3,14 +3,12 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, Boxes, ClipboardCheck, FileText, Headphones, Mail, MapPin, MessageCircle, Settings2, Truck } from "lucide-react";
 import { GoogleMapCard } from "@/components/GoogleMapCard";
 import { InnerAction, InnerPage } from "@/components/InnerPage";
-import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { PaginationNav } from "@/components/PaginationNav";
 import { QuoteForm, type ProductInquiryContext, type EngineeringInquiryPrefill } from "@/components/QuoteForm";
 import { products } from "@/data/products";
 import { applications } from "@/data/applications";
 import { site } from "@/data/site";
-import { organizationSchema } from "@/lib/seo";
 import { getDictionary, localizeHref, type Locale } from "@/lib/i18n";
 import { catalogLabels } from "@/lib/interiorLocale";
 import { getPublicUi } from "@/lib/publicUi";
@@ -27,7 +25,6 @@ export function LocalizedAboutPage({ locale }: { locale: Locale }) {
   const ui = getPublicUi(locale);
   const labels = catalogLabels[locale];
   return <InnerPage locale={locale} title={ui.aboutUs} variant="about">
-    <JsonLd data={organizationSchema()} />
     <PageHero eyebrow={t.about.eyebrow} title={t.about.h1} description={t.about.description} image={about} imageAlt={labels.illustration} imageNote={labels.illustration} primaryHref={localizeHref("/request-quote", locale)} primaryLabel={t.common.getQuote} secondaryHref={localizeHref("/factory", locale)} secondaryLabel={t.factory.eyebrow} />
     <div className="inner-container inner-stack">
       <section className="inner-story-list">
@@ -62,7 +59,7 @@ export function LocalizedSupplyPage({ locale }: { locale: Locale }) {
   </InnerPage>;
 }
 
-const PROJECTS_PER_PAGE = 6;
+export const PROJECTS_PER_PAGE = 6;
 export function LocalizedProjectsPage({ locale, requestedPage, industry }: { locale: Locale; requestedPage?: string; industry?: string }) {
   const t = getDictionary(locale);
   const ui = getPublicUi(locale);

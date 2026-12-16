@@ -5703,7 +5703,6 @@ export const products: Product[] = [
     "slug": "permanent-overband-magnetic-separator",
     "name": "Permanent Overband Magnetic Separator",
     "category": "Metal Detection & Recycling Sorting",
-    "inquiryModel": "RCYC(D) (self-cleaning series)",
     "image": "/assets/products/permanent-overband-magnetic-separator/permanent-overband-magnetic-separator-01-cowin-brand-20261001.jpg",
     "imageGallery": [
       "/assets/products/permanent-overband-magnetic-separator/permanent-overband-magnetic-separator-01-cowin-brand-20261001.jpg",

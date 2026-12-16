@@ -1,3 +1,4 @@
+import { selectionCopy } from "@/lib/selectionCopy";
 import type { Metadata } from "next";
 import { getProductBySlugWithCms, getProductsWithCms } from "@/lib/productCms";
 import { getProductDetailProfile } from "@/data/productDetailProfiles";
@@ -35,11 +36,12 @@ export default async function Page({ params, searchParams }: PageProps) {
     context: {
       name: title,
       slug: product.slug,
+      category: product.category,
       applicationFields: getProductSearchLanding(product.slug, current)?.applicationFields,
       family: getProductDetailProfile(product).family,
       model: getProductInquiryModel(product)
     }
   } : undefined;
-  const prefill = readEngineeringPrefill(query, getIndustrialHomeCopy(current));
+  const prefill = readEngineeringPrefill(query, getIndustrialHomeCopy(current), selectionCopy[current]);
   return <LocalizedRequestQuotePage locale={current} selected={selected} defaultProduct={name} prefill={prefill} />;
 }

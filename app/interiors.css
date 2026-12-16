@@ -154,7 +154,7 @@
 .inner-page .product-card-body .text-link, .inner-page .blog-card-body .text-link { font-size: .77rem; margin-block-start: auto; }
 .inner-guide-grid { display: flex; flex-wrap: wrap; gap: 12px; }
 .inner-guide-grid > article { display: flex; gap: 12px; align-items: flex-start; flex: 1 1 210px; min-width: 0; padding: 15px; border: 1px solid var(--inner-line); border-radius: var(--inner-radius); background: var(--inner-soft); }
-.inner-guide-grid h3 { font-size: .99rem; }
+.inner-industry-points.inner-guide-grid h2, .inner-guide-grid h3 { font-size: .99rem; }
 .inner-guide-grid p { margin: 0; font-size: .85rem; }
 .inner-process-band { min-width: 0; padding: clamp(16px, 2.7vw, 27px); border: 1px solid var(--inner-line); border-radius: var(--inner-radius); background: var(--inner-ice); }
 .inner-process-band p { margin: 0 0 10px; }
@@ -202,7 +202,9 @@
 .inner-page .blog-card-meta { margin: 0; gap: 5px 9px; color: var(--inner-muted); font-size: .72rem; }
 .inner-page .blog-card-meta span { color: var(--inner-blue); }
 .inner-page .inner-article-featured { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); }
-.inner-page .inner-article-featured .blog-card-image { aspect-ratio: 2; height: 100%; }
+.inner-page .inner-article-featured .blog-card-image { width: 100%; min-width: 0; aspect-ratio: auto; height: 100%; position: relative; }
+.inner-page .inner-article-featured .blog-card-image img { position: absolute; inset: 0; width: 100%; height: 100%; filter: none; opacity: 1; }
+.inner-page .inner-article-featured .blog-card-body { min-width: 0; overflow-wrap: anywhere; }
 .inner-page .inner-article-featured .blog-card-body { align-self: center; padding: clamp(15px, 3vw, 35px); gap: 8px; }
 .inner-page .inner-article-featured h3 { font-size: clamp(18px, 2.3vw, 30px); }
 .inner-page .inner-article-featured p { font-size: .93rem; }
@@ -378,7 +380,7 @@
   .inner-story-list p { font-size: .81rem; }
   .inner-story-list img { max-height: none; }
   .inner-page .inner-article-featured { grid-template-columns: minmax(0, 1fr); }
-  .inner-page .inner-article-featured .blog-card-image { aspect-ratio: 2.15; }
+  .inner-page .inner-article-featured .blog-card-image { aspect-ratio: 1.85; height: auto; }
   .inner-page .inner-article-featured .blog-card-body { padding: 13px; }
   .inner-page .blog-hero, .inner-article-layout, .inner-article-layout--news, .inner-contact-layout, .inner-quote-layout, .inner-search-layout, .inner-legal-layout { grid-template-columns: minmax(0, 1fr); }
   .inner-article-layout--news > article { order: 0; }

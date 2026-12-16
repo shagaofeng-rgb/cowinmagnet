@@ -1660,7 +1660,11 @@ p {
 
 .form-honeypot {
   position: absolute;
-  left: -9999px;
+  clip-path: inset(50%);
+  pointer-events: none;
+  margin: -1px;
+  padding: 0;
+  white-space: nowrap;
   width: 1px;
   height: 1px;
   overflow: hidden;
@@ -7747,7 +7751,7 @@ textarea:focus {
   }
 
   .product-model-specification-table {
-    min-width: 760px;
+    min-width: 0;
     font-size: 13px;
   }
 

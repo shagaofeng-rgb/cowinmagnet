@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: NewsPageProps): Promise<Metad
   const title = pageTitleForTemplate(sourceTitle);
   const description = document.seo.metaDescription || document.summary;
   const image = brandedImageUrl(document.seo.ogImageAssetId || document.heroImage?.assetId || post.coverImage || "");
-  return { title, description, robots: indexable ? { index: true, follow: true } : { index: false, follow: true }, alternates: { canonical: `/${locale}/news/${post.slug}`, languages: localizedPageAlternates(locale, `/news/${post.slug}`) }, openGraph: { title: document.seo.ogTitle || sourceTitle, description: document.seo.ogDescription || description, url: absoluteUrl(`/${locale}/news/${post.slug}`), ...(image ? { images: [absoluteUrl(image)] } : {}), type: "article" }, twitter: { title: document.seo.ogTitle || sourceTitle, description: document.seo.ogDescription || description, ...(image ? { images: [absoluteUrl(image)] } : {}) } };
+  return { title, description, robots: indexable ? { index: true, follow: true } : { index: false, follow: true }, alternates: indexable ? localizedPageAlternates(locale, "/news/" + post.slug) : { canonical: "/" + locale + "/news/" + post.slug }, openGraph: { title: document.seo.ogTitle || sourceTitle, description: document.seo.ogDescription || description, url: absoluteUrl(`/${locale}/news/${post.slug}`), ...(image ? { images: [absoluteUrl(image)] } : {}), type: "article" }, twitter: { title: document.seo.ogTitle || sourceTitle, description: document.seo.ogDescription || description, ...(image ? { images: [absoluteUrl(image)] } : {}) } };
 }
 
 export default async function LocalizedNewsDetailPage({ params }: NewsPageProps) {

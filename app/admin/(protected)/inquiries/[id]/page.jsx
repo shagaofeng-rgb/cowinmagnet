@@ -11,7 +11,7 @@ const statusLabels = {
   pending: "待联系",
   contacted: "已联系",
   qualified: "有效线索",
-  quoted: "报价中",
+  quoted: "已报价",
   won: "已成交",
   lost: "未成交",
   spam: "垃圾信息",
@@ -79,7 +79,6 @@ function detailsFromPayload(inquiry) {
     ...inquiryApplicationDetails(payload, "zh"),
     ["预计数量", payload.expectedQuantity],
     ["选型信息", payload.selectionDetails],
-    ["附件说明", payload.attachmentNote],
     ["客户类型", payload.buyerType]
   ];
 
@@ -170,7 +169,8 @@ export default async function AdminInquiryDetailPage({ params, searchParams }) {
             <select name="status" defaultValue={inquiry.status} aria-label="更新询盘状态">
               {Object.entries(statusLabels).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
             </select>
-            <button type="submit">保存状态</button>
+            <input name="note" aria-label="跟进记录" placeholder="本次跟进记录" maxLength={1200} />
+            <button type="submit">保存跟进</button>
           </form>
         </div>
       </header>
@@ -179,6 +179,7 @@ export default async function AdminInquiryDetailPage({ params, searchParams }) {
       {query?.notification === "queued" ? <div className="admin-alert success">已加入邮件通知重试队列。</div> : null}
       {query?.notification === "unchanged" ? <div className="admin-alert warning">当前通知状态无需手动重试。</div> : null}
 
+      {inquiry.internalNote && <section className="admin-panel"><h2>跟进记录</h2><p style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{inquiry.internalNote}</p></section>}
       <div className="admin-detail-layout">
         <section className="admin-panel admin-detail-section">
           <div className="admin-panel-headline">

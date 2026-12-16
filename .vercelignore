@@ -5,3 +5,5 @@ node_modules
 reports/website-monitor
 *.zip
 npm-debug.log*
+reports/quality
+docs/website-optimization

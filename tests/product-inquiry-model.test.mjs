@@ -11,7 +11,7 @@ test("catalogue inquiry models survive when a product has no approved technical 
     ["wet-drum-magnetic-separator", "CTB / CTS / CTN"],
     ["suspended-permanent-magnetic-separator", "RCYB / RCYP"],
     ["suspended-electromagnetic-conveyor-belt-separator", "RCDD / RCDC / RCDF"],
-    ["permanent-overband-magnetic-separator", "RCYC(D) (self-cleaning series)"]
+    ["permanent-overband-magnetic-separator", ""]
   ]);
   for (const [slug, model] of expected) {
     const product = products.find((item) => item.slug === slug);

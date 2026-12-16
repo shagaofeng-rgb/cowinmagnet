@@ -7,13 +7,18 @@ type MarkdownContentProps = {
 };
 
 function renderInline(text: string): ReactNode[] {
-  const parts = text
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .split(/(\*\*[^*]+\*\*)/g);
-
+  const parts = text.split(/(\[[^\]\n]+\]\([^\s()]+\)|\*\*[^*]+\*\*)/g);
   return parts.map((part, index) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^\s()]+)\)$/);
+    if (match) {
+      const [,label,href] = match;
+      if (/^\/(?!\/)[^\\]*$/.test(href) || /^https?:\/\/[^\\]+$/i.test(href)) {
+        return <a key={index} href={href} rel={href.startsWith("/") ? undefined : "noopener noreferrer"}>{label.replaceAll("**","")}</a>;
+      }
+      return label;
+    }
     if (part.startsWith("**") && part.endsWith("**")) {
-      return <strong key={`${part}-${index}`}>{part.slice(2, -2)}</strong>;
+      return <strong key={index}>{renderInline(part.slice(2, -2))}</strong>;
     }
 
     return part;

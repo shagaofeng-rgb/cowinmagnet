@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { newsCategories } from "@/data/contentHub";
-import { cmsStorageMode, getCmsItems } from "@/lib/cmsStore";
+import { adminReadOptions, cmsStorageMode, getCmsItems } from "@/lib/cmsStore";
 import AdminDateRangeFilter from "@/components/admin/AdminDateRangeFilter";
 import AdminEditorDrawer from "@/components/admin/AdminEditorDrawer";
 import { getAdminDateRange } from "@/lib/adminDateRange";
@@ -11,6 +11,8 @@ export const metadata = {
 };
 
 function statusMessage(searchParams) {
+  if (searchParams?.status==="review") return "请核对技术或认证依据并修订稿件后再发布。";
+  if (searchParams?.status==="scheduled") return "已保存为定时草稿，请在审核中心查看计划。";
   if (searchParams?.saved === "news") return "新闻已保存。已发布内容会同步到前台新闻页面，草稿仅在后台保留。";
   if (searchParams?.status === "draft" || searchParams?.status === "offline") return "新闻已设为草稿，前台不再显示。";
   if (searchParams?.status === "publish") return "新闻已发布，前台 News 页面会自动读取。";
@@ -113,7 +115,7 @@ function formatDate(value) {
 export default async function AdminNewsPage({ searchParams }) {
   const params = await searchParams;
   const range = getAdminDateRange(params, { allowAll: true, defaultPreset: "all" });
-  const uploadedNews = await getCmsItems("news", { includeInactive: true, requireDatabase: true });
+  const uploadedNews = await getCmsItems("news", adminReadOptions());
   const query = String(params?.q || "").trim().toLowerCase();
   const status = String(params?.status || "all");
   const category = String(params?.category || "all");

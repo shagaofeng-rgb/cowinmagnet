@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>COWIN MAGNET · 首页与内页验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#0c2436;font:15px/1.6 system-ui,sans-serif}header{background:#071827;color:#f6fbff}header>div,main{max-width:1700px;margin:auto;padding:24px 4vw}strong{font-weight:850;font-style:italic;letter-spacing:-.02em}header strong{display:block;font-size:20px}header small{color:#73e9f2}h1{margin:12px 0 0;font-size:clamp(24px,3vw,40px)}p{margin:7px 0 12px}header p{color:#b9cfdd}.bar,.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px}button,select,a{font:inherit;color:inherit}button,select{border:1px solid #b3c6d1;border-radius:6px;padding:9px 14px;background:white;cursor:pointer}button[aria-pressed=true]{background:#07384c;color:#f6fbff;border-color:#07384c}a{color:#05697a;text-underline-offset:4px}.filters{margin:14px 0 20px;gap:12px}.filters span{flex:1}select{min-width:185px}.pair{display:flex;align-items:flex-start;gap:18px;justify-content:center;flex-wrap:wrap}
+figure{flex:1;margin:0;min-width:min(100%,420px);overflow:hidden;border-radius:8px;background:white;border:1px solid #cedde5}figure[hidden]{display:none}.mobile figure{max-width:392px;min-width:min(100%,320px)}figcaption{padding:12px 16px;font-weight:650}img{width:100%;display:block}summary{cursor:pointer}.foot{margin:24px 0 10px;display:flex;flex-wrap:wrap;gap:18px}#note{min-height:32px;color:#324f60}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #00a7bc;outline-offset:3px}
+</style>
+<header><div><strong>COWIN MAGNET</strong><small>2026.12.16　·　仅限本地验收</small><h1>电脑与手机页面对照</h1>
+<p>基线版本 9137500 与本地候选版，均取自实际运行页面。点击图片可以查看原始尺寸。</p></div></header>
+<main>
+<div class="bar" id="bar"></div>
+<div class="filters"><label>视口　<select id="size"><option value="1440">电脑　1440 × 960</option><option value="390">手机　390 × 844</option><option value="1280">博客专项　1280 × 960</option></select></label><span></span><button id="prev">← 上一页</button><button id="next">下一页 →</button></div>
+<p id="note" aria-live="polite"></p>
+<section class="pair" id="pair">
+<figure id="baseline"><figcaption>修改前 · 本地运行的原版</figcaption><a target="_blank" rel="noopener"><img alt="修改前"></a></figure>
+<figure id="candidate"><figcaption>修改后 · 本地预览</figcaption><a target="_blank" rel="noopener"><img alt="修改后"></a></figure>
+</section>
+<div class="foot"><a href="01-project-audit.md">检查说明</a><a href="13-testing-report.md">测试记录</a><a href="16-pending-human-review.md">待确认项</a><a href="seo-errors.csv">问题明细</a><a href="product-parameters-missing.csv">产品待确认表</a><a href="http://localhost:8921/en">本机预览 ↗</a></div>
+<small>电脑与手机指 Chrome 的指定视口。旧版管理界面未连接生产数据库。预览中的公开内容副本仅供核对，未使用实际客户数据。</small>
+</main>
+<script>
+const panels=[
+["home","首页","先按目标选择设备，再把带宽、料层厚度及产量等条件带入询价。"],
+["catalog","产品总览","保留目录和分页，主推设备与询价入口联动。"],
+["category","产品分类","目录共 5 类，核对当前分类及产品详情入口。"],
+["product","主推产品","通用永磁悬挂机没有确定型号，保留品名，撤下有冲突的预填值。"],
+["rcdd","RCDD 参数","390 px 下，原表宽约 1253 px。改为 301 px 宽的分型号卡片，保留列名和单位。"],
+["dls","DLS 参数","资料未证实的检测能力、窗口尺寸及试件条件需另行确认。"],
+["table","规格对照","检查长表、多列、可用空间和底部询价入口。"],
+["industry","行业方案","按矿山工况检查设备选择、安装和流程说明。"],
+["blog","博客列表","1280 px 下原推荐图片向右覆盖约 101 px，修改后重叠为 0。"],
+["article","博客文章","标题、开篇和工况重写。正文通往设备、工程指南和询价。"],
+["news","新闻","复核新闻展示与语言标记，保留来源和发布日期。"],
+["about","关于我们","沿用现有企业资料。未增加虚构项目或资质。"],
+["contact","联系方式","核对地图和联系入口。法语联系页现在有独立标题。"],
+["quote","询价","可填写邮箱或电话，图纸采用 HTTPS 链接。"],
+["arabic","阿拉伯语","服务器直接输出阿拉伯语及从右到左的书写方向。"],
+["spanish","西班牙语","检查西语 RCYD 产品页、型号及本地化路径。"],
+["admin","后台","使用本地测试账号，检查页面状态和内容入口。"],
+["quality","内容审核","新增后台页面，显示技术参数、文章审核、修订记录与转化分析。"],
+["knowledge","工程选型","新增英文指南，提供设备对照、工况采集和试验记录模板。"]];
+const el=s=>document.getElementById(s),bar=el('bar'),size=el('size');
+let index=0;
+function show(i){
+ index=(i+panels.length)%panels.length;
+ const [key,label,note]=panels[index];
+ if(key!=='blog'&&size.value==='1280') size.value='1440';
+ el("note").textContent=note;
+ el("pair").classList.toggle("mobile",size.value==="390");
+ [...bar.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));
+ for(const [side,id] of [["before","baseline"],["after","candidate"]]){
+  const fig=el(id);fig.hidden=side==='before'&&["quality","knowledge"].includes(key);
+  if(fig.hidden)continue;
+  const path="screens/"+side+"/"+key+"-"+size.value+".jpg";
+  fig.querySelector("a").href=path;fig.querySelector("img").src=path;
+  fig.querySelector("img").alt=label+(side==="before"?"修改前":"修改后");
+ }
+}
+panels.forEach((p,i)=>{const button=document.createElement("button");button.textContent=p[1];button.onclick=()=>show(i);bar.append(button)});
+size.onchange=()=>show(size.value==='1280'?panels.findIndex(p=>p[0]==="blog"):index);
+el("prev").onclick=()=>show(index-1);el("next").onclick=()=>show(index+1);show(0);
+</script>
+</html>

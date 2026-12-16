@@ -1,3 +1,8 @@
+import editions from "@/data/fieldEditions.json";
+import { getPublicCmsItems } from "@/lib/cmsStore";
+import { isIndexableBlog } from "@/lib/blogContentPolicy";
+import { PRODUCTS_PER_PAGE } from "@/components/PaginatedProductCatalog";
+import { catalogMetadata } from "@/lib/catalogMetadata";
 import { connection } from "next/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -23,27 +28,18 @@ export function generateStaticParams() {
   return locales.flatMap((locale) => [...products.map((product) => ({ locale, slug: product.slug })), ...productCategoryPages.map((category) => ({ locale, slug: category.slug }))]);
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   await connection();
   const { locale, slug } = await params;
   const product = await getProductBySlugWithCms(slug);
   const current = isLocale(locale) ? locale : "en";
   const category = getProductCategoryPage(slug);
   if (category) {
-    const categoryPath = `/${current}/products/${category.slug}`;
     const categoryIndex = productCategories.indexOf(category.category);
     const title = current === "en" ? category.category : getPublicUi(current).productCategories[categoryIndex] || category.category;
     const description = current === "en" ? category.description : getDictionary(current).products.description;
-    return {
-      title,
-      description,
-      alternates: localizedPageAlternates(current, `/products/${category.slug}`),
-      openGraph: {
-        title: `${title} | COWIN MAGNET`,
-        description,
-        url: absoluteUrl(categoryPath)
-      }
-    };
+    const count = (await getProductsWithCms()).filter(item => item.category === category.category).length;
+    return catalogMetadata(current, "/products/" + category.slug, title, description, await searchParams, count, PRODUCTS_PER_PAGE);
   }
   if (!product) return {};
   const landing = getProductSearchLanding(product.slug, current);
@@ -76,5 +72,8 @@ export default async function Page({ params, searchParams }: PageProps) {
     return <ProductCategoryPage locale={locale as Locale} category={category} products={catalogue.filter((item) => item.category === category.category)} requestedPage={query?.page} requestedFamily={query?.family} />;
   }
   if (!product) notFound();
-  return <ProductDetailExperience locale={locale as Locale} product={product} initialSection={getProductSection(query?.section)} />;
+  const candidates = locale === "en" ? Object.entries(editions).filter(([,entry])=>entry.product === slug) : [];
+  const active = candidates.length ? await getPublicCmsItems("blog").catch(()=>[]) : [];
+  const notes = candidates.flatMap(([key,entry]) => active.some((post:{slug:string;title:string})=>post.slug===key && post.title===entry.original && isIndexableBlog(post)) ? [{slug:key,title:entry.title}] : []).slice(0,2);
+  return <ProductDetailExperience notes={notes} locale={locale as Locale} product={product} initialSection={getProductSection(query?.section)} />;
 }

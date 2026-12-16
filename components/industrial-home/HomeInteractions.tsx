@@ -40,7 +40,7 @@ export function HomeSectionNavigation({ sections, label }: { sections: Section[]
     };
     const onClick = (event: Event) => {
       const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-home-event]") : null;
-      if (target) tracks(target);
+      if (target && !(target instanceof HTMLFormElement)) tracks(target);
     };
     const onSubmit = (event: Event) => {
       if (event.target instanceof HTMLFormElement) tracks(event.target);

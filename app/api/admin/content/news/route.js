@@ -1,7 +1,8 @@
+import { editorialReview } from "@/lib/editorialReview";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdminApi } from "@/lib/adminApi";
-import { fileToDataUrl, saveCmsItem, slugify, textToSections } from "@/lib/cmsStore";
+import { fileToDataUrl, getCmsItemBySlug, saveCmsItem, slugify, textToSections } from "@/lib/cmsStore";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,6 +36,14 @@ export async function POST(request) {
     .map((tag) => tag.trim())
     .filter(Boolean);
 
+  const review = editorialReview({ title, content, excerpt:value(formData,"excerpt") });
+  const scheduled = Date.parse(publishedAt + "T00:00:00+08:00") > Date.now() && status === "published";
+  const held = review.blocking.length > 0;
+  const prior = await getCmsItemBySlug("news", slug, { includeInactive: true });
+  if (prior) {
+    await saveCmsItem({type:"quality-review",slug:crypto.randomUUID(), title, status:"draft", kind:"修订稿", target:slug, content, source:value(formData,"source"), notes:review.issues});
+    redirect("/admin/quality?tab=history");
+  }
   await saveCmsItem({
     type: "news",
     slug,
@@ -56,7 +65,8 @@ export async function POST(request) {
     seoDescription: value(formData, "seoDescription") || value(formData, "excerpt") || content.slice(0, 160),
     views: 0,
     publishedAt,
-    status: ["draft", "published"].includes(status) ? status : "published",
+    status: held || scheduled || status!=="published" ? "draft" : "published",
+    scheduledFor: scheduled && !held ? publishedAt : "",
     href: `/news/${slug}`
   });
 
@@ -64,5 +74,6 @@ export async function POST(request) {
   revalidatePath(`/news/${slug}`);
   revalidatePath("/en/news");
   revalidatePath(`/en/news/${slug}`);
+  if (held || scheduled) redirect("/admin/news?status="+(held?"review":"scheduled"));
   redirect("/admin/news?saved=news");
 }

@@ -50,6 +50,7 @@ export function cleanProductSpecs(specs: Product["specs"]) {
 export function getProductInquiryModel(product: Pick<Product, "specs" | "inquiryModel">) {
   const confirmedModels = cleanProductSpecs(product.specs)
     .filter(({ label }) => /^(model(?: (?:number|no\.?))?|型号)$/i.test(label.trim()))
-    .map(({ value }) => value.trim());
+    .map(({ value }) => value.trim())
+    .filter((value) => !/^(?:available on request|unknown|tbd|n\/a|s[u]?s?\s?30[46]|ip\d+|haccp|ifs|lcd|rs-?232)$/i.test(value));
   return [...new Set(confirmedModels)].join(" / ") || cleanProductText(product.inquiryModel);
 }

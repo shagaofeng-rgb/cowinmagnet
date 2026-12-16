@@ -1,3 +1,5 @@
+import { ProcessChoice } from "./ProcessChoice";
+import { selectionCopy } from "@/lib/selectionCopy";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Crosshair, Cylinder, Layers, Magnet, Mail, Mountain, Phone, Radar, Recycle, Settings, Truck, Wheat } from "lucide-react";
@@ -42,7 +44,7 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
   const featured = equipment[0];
   const featuredPath = path(`/products/${featured.slug}`);
   const selectionPath = path("/request-quote");
-  const featuredQuotePath = `${selectionPath}?product=${encodeURIComponent(featured.slug)}`;
+  const labels = selectionCopy[locale];
   const industryItems = industryOrder.flatMap(({ slug, icon }, order) => {
     const index = applications.findIndex((item) => item.industrySlug === slug);
     const application = applications[index];
@@ -70,7 +72,7 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
         <picture className="cowin-home-hall">
           <source media="(max-width: 767px)" srcSet={`${asset}/conveyor-hall-mobile.webp`} />
           {/* The responsive background variants are pre-compressed and art-directed as a picture. */}
-          <img src={`${asset}/conveyor-hall.webp`} width={1730} height={666} alt="" fetchPriority="high" />
+          <img src={`${asset}/conveyor-hall.webp`} width={1730} height={666} alt="" aria-hidden="true" fetchPriority="high" />
         </picture>
         <div className="cowin-home-container cowin-home-hero-layout">
           <div className="cowin-home-hero-copy">
@@ -85,11 +87,11 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
               <span>{copy.intro}</span>
             </p>
             <div className="cowin-home-actions">
-              <a className="cowin-home-button cowin-home-button-glow" href="#home-technology" data-home-event="hero_cta_click" data-home-value="technology">
+              <a className="cowin-home-button cowin-home-button-solid" href="#home-engineering" data-home-event="hero_cta_click" data-home-value="selection">
                 {copy.explore} <ArrowRight size={18} aria-hidden="true" />
               </a>
-              <Link className="cowin-home-button cowin-home-button-solid" href={featuredQuotePath} aria-label={`${common.getQuote} — ${copy.equipmentNames[0]}`} data-home-event="hero_cta_click" data-home-value={featured.slug}>
-                {common.getQuote} <ArrowRight size={16} aria-hidden="true" />
+              <Link className="cowin-home-button cowin-home-button-glow" href={selectionPath} data-home-event="hero_cta_click" data-home-value="quote">
+                {locale === "en" ? "Request a Quote" : common.getQuote} <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -144,7 +146,7 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
               {technologies.map(({ role, slug, icon: Icon }, index) => catalogue.has(slug) && (
                 <Link className="cowin-home-tech-panel" key={role} href={path(`/products/${slug}`)} data-home-event="technology_select" data-home-value={role}>
                   <div className={`cowin-home-tech-image cowin-home-tech-image-${role}`}>
-                    <Image src={`${asset}/${role}.webp`} alt="" fill sizes="(max-width: 900px) 45vw, (max-width: 1199px) 22vw, 17vw" loading="lazy" />
+                    <Image src={`${asset}/${role}.webp`} alt={copy.techNames[index]} fill sizes="(max-width: 900px) 45vw, (max-width: 1199px) 22vw, 17vw" loading="lazy" />
                   </div>
                   <div className="cowin-home-tech-caption">
                     <Icon size={26} strokeWidth={1.55} aria-hidden="true" />
@@ -172,7 +174,7 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
               <li className={`cowin-home-stage-item cowin-home-stage-${role}`} key={slug}>
                 <Link href={path(`/products/${slug}`)} data-home-event="product_click" data-home-value={slug}>
                   <div className="cowin-home-stage-image">
-                    <Image src={`${asset}/${role}.webp`} alt="" fill sizes={index === 0 ? "(max-width: 767px) 91vw, (max-width: 1199px) 42vw, 29vw" : "(max-width: 767px) 45vw, 23vw"} loading="lazy" />
+                    <Image src={`${asset}/${role}.webp`} alt={copy.equipmentNames[index]} fill sizes={index === 0 ? "(max-width: 767px) 91vw, (max-width: 1199px) 42vw, 29vw" : "(max-width: 767px) 45vw, 23vw"} loading="lazy" />
                   </div>
                   <span>{copy.equipmentNames[index]}{"\u00a0"}<ArrowUpRight size={17} aria-hidden="true" /></span>
                 </Link>
@@ -201,7 +203,7 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
                 <li key={id}>
                   <Link href={href} className="cowin-home-industry" data-home-event="industry_select" data-home-value={id}>
                     {/* The wide originals fill tall scenes. Size them for the covered height as well. */}
-                    <Image src={image} alt="" fill sizes="(max-width: 580px) 680px, 900px" loading="lazy" />
+                    <Image src={image} alt={name} fill sizes="(max-width: 580px) 680px, 900px" loading="lazy" />
                     <div className="cowin-home-industry-info">
                       <Icon size={32} strokeWidth={1.5} aria-hidden="true" />
                       <h3>{name}</h3>
@@ -222,7 +224,7 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
           <div className="cowin-home-section-copy">
             <h2 id="cowin-home-engineering-title" className="cowin-home-heading">{copy.engineering[0]}</h2>
             <p>{copy.engineering[1]}</p>
-            <Link className="cowin-home-button cowin-home-button-glow" href={path("/factory")}>{copy.engineering[2]} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link className="cowin-home-button cowin-home-button-glow" href={path("/factory")}>{locale==="en" ? "Review OEM options" : copy.engineering[2]} <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <figure className="cowin-home-blueprint">
             <Image src={`${asset}/${featured.role}-principle.webp`} alt={copy.equipmentNames[0]} fill sizes="(max-width: 767px) 92vw, (max-width: 1199px) 44vw, 35vw" loading="lazy" />
@@ -231,6 +233,8 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
           <form className="cowin-home-selector" method="get" action={selectionPath} aria-labelledby="cowin-home-selector-title"
             data-home-event="selector_submit" data-home-value="engineering-selector">
             <h3 id="cowin-home-selector-title"><Settings size={23} strokeWidth={1.55} aria-hidden="true" />{copy.selector}</h3>
+            <ProcessChoice locale={locale} choices={[copy.equipmentNames[0],copy.techNames[2],copy.techNames[3],copy.techNames[1],labels[12]]} />
+            <label>{ui.industry}<select name="sector" defaultValue=""><option value="">{copy.unknown}</option>{copy.industryNames.map((v,i)=><option value={i} key={v}>{v}</option>)}</select></label>
             <label>{copy.material}
               <select name="selectionMaterial" defaultValue="">
                 <option value="">{copy.unknown}</option>
@@ -243,6 +247,9 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
             <label>{copy.height}
               <input name="heightMm" type="number" min="1" max="10000" step="1" placeholder={copy.unknown} inputMode="numeric" />
             </label>
+            <label>{labels[6]}<input name="depthMm" type="number" min="0.1" max="10000" step="any" inputMode="decimal" placeholder={copy.unknown}/></label>
+            <label>{labels[7]}<input name="rate" type="number" min="0.01" max="999999" step="any" inputMode="decimal" placeholder={copy.unknown}/></label>
+            <label>{labels[8]}<select name="feed" defaultValue=""><option value="">{copy.unknown}</option><option value="dry">{labels[9]}</option><option value="wet">{labels[10]}</option></select></label>
             <label>{copy.target}
               <select name="selectionTarget" defaultValue="">
                 <option value="">{copy.unknown}</option>
@@ -255,6 +262,16 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <section className="cowin-home-container engineering-links" aria-label={labels[11]}>
+        <h2 className="cowin-home-heading">{labels[11]}{locale !== "en" && " (EN)"}</h2>
+        <nav>
+          <Link href="/en/engineering#compare" hrefLang="en">{labels[12]} ↗</Link>
+          <Link href="/en/engineering#overband" hrefLang="en">{copy.equipmentNames[0]} ↗</Link>
+          <Link href="/en/engineering#detection" hrefLang="en">{copy.techNames[2]} ↗</Link>
+          <Link href={path("/blog")}>{nav.blog} ↗</Link>
+          <a href="/engineering/site-survey.csv" download>{labels[13]} ↓</a>
+        </nav>
+      </section>
       <section id="home-contact" className="cowin-home-contact" aria-labelledby="cowin-home-contact-title" data-home-section>
         <div className="cowin-home-contact-banner">
           <div className="cowin-home-container cowin-home-contact-layout">
@@ -276,7 +293,7 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
             <h2 className="cowin-home-heading">{copy.inlineQuote}</h2>
             <p>{home.quoteText}</p>
             <QuoteForm compact variant="home" />
-            <Link className="cowin-home-text-link" href={path("/privacy-policy")}>{ui.privacy}</Link>
+
           </div>
         </div>
       </section>

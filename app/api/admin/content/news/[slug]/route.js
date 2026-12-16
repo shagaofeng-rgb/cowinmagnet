@@ -1,3 +1,4 @@
+import { editorialReview } from "@/lib/editorialReview";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdminApi } from "@/lib/adminApi";
@@ -30,7 +31,12 @@ export async function POST(request, { params }) {
   }
 
   if (action === "offline" || action === "draft" || action === "publish") {
-    await updateCmsItemStatus("news", slug, action === "publish" ? "published" : "draft");
+    const item = (await getCmsItems("news", {includeInactive:true,requireDatabase:!!process.env.DATABASE_URL})).find(record=>record.slug===slug);
+    if (!item) redirect("/admin/news?error=news-not-found");
+    if (action === "publish" && editorialReview(item).blocking.length) redirect("/admin/news?status=review");
+    const status = action === "publish" ? "published" : "draft";
+    if (item.scheduledFor) await saveCmsItem({...item, status, scheduledFor:""});
+    else await updateCmsItemStatus("news", slug, status);
     revalidateNews(slug);
     redirect(`/admin/news?status=${action}`);
   }

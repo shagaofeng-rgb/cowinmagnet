@@ -1,3 +1,4 @@
+import { getDirection, type Locale } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Header } from "@/components/Header";
@@ -11,6 +12,7 @@ import { site } from "@/data/site";
 import "./globals.css";
 import "./interiors.css";
 import "./industrial-home.css";
+import "./field-guide.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -38,9 +40,9 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest"
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function SiteDocument({ children, locale = "en" }: Readonly<{ children: React.ReactNode; locale?: Locale }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} dir={getDirection(locale)}>
       <body>
         <JsonLd data={organizationSchema()} />
         <Suspense fallback={null}>

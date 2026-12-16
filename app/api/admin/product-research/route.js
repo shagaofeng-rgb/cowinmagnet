@@ -18,12 +18,14 @@ export async function POST(request) {
   if (!slug) redirect("/admin/products/research?error=product-slug-required");
   const supplierConfirmed = value(formData, "supplierConfirmed") === "true";
   const requestedStatus = value(formData, "publicContentStatus") || "review";
+  if (supplierConfirmed && requestedStatus === "published" && (!value(formData,"approvedBy") || !value(formData,"documentVersion") || !/^https:\/\//i.test(value(formData,"approvedDatasheetUrl") || value(formData,"approvedDrawingUrl")))) redirect("/admin/products/research?error=evidence");
   const confirmedFacts = supplierConfirmed ? parseSpecifications(value(formData, "confirmedSpecifications")).map(([label, specValue]) => ({ label, value: specValue })) : [];
   await saveProductResearchReview(slug, {
     supplierConfirmed,
     publicContentStatus: supplierConfirmed && requestedStatus === "published" ? "published" : "review",
     confirmedFacts,
     approvedBy: value(formData, "approvedBy"),
+    documentVersion: value(formData, "documentVersion"),
     approvedDatasheetUrl: value(formData, "approvedDatasheetUrl"),
     approvedDrawingUrl: value(formData, "approvedDrawingUrl")
   });

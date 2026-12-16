@@ -11,6 +11,7 @@ const links = [
   { href: "/admin", label: "数据总览", icon: LayoutDashboard },
   { href: "/admin/analytics", label: "流量分析", icon: Activity },
   { href: "/admin/search-console", label: "SEO 数据", icon: Search },
+  { href: "/admin/quality", label: "内容与参数审核", icon: FileText },
   { href: "/admin/products", label: "产品管理", icon: Box },
   { href: "/admin/news", label: "新闻管理", icon: Newspaper },
   { href: "/admin/inquiries", label: "客户表单", icon: Mail },

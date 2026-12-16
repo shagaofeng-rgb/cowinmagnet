@@ -1,0 +1,785 @@
+{
+  "cross-belt-magnetic-separator-selection-and-installation-guidelines-for-optimal-performanc": {
+    "original": "Cross Belt Magnetic Separator: Selection and Installation Guidelines for Optimal Performance",
+    "title": "Cross-belt clearance at the steel discharge",
+    "summary": "Where will the steel land after it leaves the cleaning belt? Mark the chute and both edges of the loaded conveyor on the same plan.",
+    "opening": "Draw the path of the longest expected piece of steel. Check where its trailing end passes the skirt and whether a full collection bin would put it back into the feed.",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "name": "RCYD Self-Dumping Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "custom-conveyor-magnetic-separator-selection-and-application-guidelines-for-industrial-pro": {
+    "original": "Custom Conveyor Magnetic Separator: Selection and Application Guidelines for Industrial Processes",
+    "title": "A conveyor magnet that fits an existing transfer",
+    "summary": "Photograph the structure from the side and from above. A belt width alone leaves the hangers and service route out of the quotation.",
+    "opening": "Mark the loaded profile on a cross-section. Add the nearest fixed steelwork and the direction in which a cleaning belt could discharge without crossing a walkway.",
+    "product": "rcdd-type-self-cooling-self-dumping-electromagnetic-iron-remover",
+    "name": "RCDD Self-Cooling Self-Dumping Electromagnetic Iron Remover",
+    "topic": "overband"
+  },
+  "custom-magnetic-separator-oem-solutions-for-precise-material-processing": {
+    "original": "Custom Magnetic Separator OEM Solutions for Precise Material Processing",
+    "title": "What belongs in a custom separator drawing",
+    "summary": "Use the drawing to assign responsibility for each interface between the separator and the plant.",
+    "opening": "Give the equipment supplier and the fabricator the same revision. Ask each to mark what they supply, including the frame, chute, guards and electrical connection.",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "name": "RCYD Self-Dumping Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "custom-manufacturing-considerations-for-inline-magnetic-separators": {
+    "original": "Custom Manufacturing Considerations for Inline Magnetic Separators",
+    "title": "Specifying an inline magnet over a head pulley",
+    "summary": "The stream changes shape as it leaves the pulley. A plan view of a straight conveyor misses that change.",
+    "opening": "Send a side elevation with the head pulley diameter, belt direction and discharge trajectory. Include the position of any steel lip between the stream and the magnet.",
+    "product": "permanent-overband-magnetic-separator",
+    "name": "Permanent Overband Magnetic Separator",
+    "topic": "overband"
+  },
+  "custom-manufacturing-insights-for-heavy-duty-high-intensity-magnetic-separators": {
+    "original": "Custom Manufacturing Insights for Heavy Duty High Intensity Magnetic Separators",
+    "title": "Defining heavy duty for high-gradient separation",
+    "summary": "Abrasive feed and a long operating shift impose different requirements. Describe them separately in the specification.",
+    "opening": "Keep a sample of the coarsest feed alongside the sample used for separation testing. Ask how the proposed matrix accommodates both the particles and the cleaning cycle.",
+    "product": "hjlh-wet-vertical-ring-high-gradient-magnetic-separator",
+    "name": "HJLH wet vertical ring high gradient magnetic separator",
+    "topic": "minerals"
+  },
+  "custom-manufacturing-insights-for-permanent-magnetic-separators-in-industrial-applications": {
+    "original": "Custom Manufacturing Insights for Permanent Magnetic Separators in Industrial Applications",
+    "title": "Permanent magnets and the cost of stopping the belt",
+    "summary": "A permanent magnet still needs a way to discharge trapped metal. Estimate how quickly steel accumulates during a normal shift.",
+    "opening": "Record each collection and the safe access time it requires. Compare a manually cleaned installation with a separate discharge belt using that record.",
+    "product": "suspended-permanent-magnetic-separator",
+    "name": "Suspended Permanent Magnetic Separator",
+    "topic": "overband"
+  },
+  "custom-manufacturing-insights-for-rare-earth-magnetic-separators": {
+    "original": "Custom Manufacturing Insights for Rare Earth Magnetic Separators",
+    "title": "Checks before ordering a rare-earth magnetic element",
+    "summary": "A material name gives no indication of how far the particles pass from a magnetic surface.",
+    "opening": "Show the passage around each element and the thickness of any protective sleeve. Ask for the measurement location on any field record that accompanies a quotation.",
+    "product": "magnetic-rod",
+    "name": "Magnetic Rod",
+    "topic": "engineering"
+  },
+  "custom-manufacturing-insights-for-self-cleaning-magnetic-separators": {
+    "original": "Custom Manufacturing Insights for Self-Cleaning Magnetic Separators",
+    "title": "Designing access around a self-cleaning magnet",
+    "summary": "The discharge belt moves captured steel away. It also needs room for inspection and replacement.",
+    "opening": "Identify the side used to withdraw the belt and the location of the drive. Add the collection bin to the layout so its normal removal route remains clear.",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "name": "RCYD Self-Dumping Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "custom-manufacturing-of-advanced-conveyor-magnetic-separators-for-industrial-applications": {
+    "original": "Custom Manufacturing of Advanced Conveyor Magnetic Separators for Industrial Applications",
+    "title": "A retrofit specification for an overhead conveyor magnet",
+    "summary": "Existing conveyors leave little freedom to reposition supports. Start with the dimensions that cannot change.",
+    "opening": "Locate the nearest transfer, the highest burden and the underside of the existing beam. A dimensioned photo can reveal an obstruction that a nominal conveyor drawing misses.",
+    "product": "rcdd-type-self-cooling-self-dumping-electromagnetic-iron-remover",
+    "name": "RCDD Self-Cooling Self-Dumping Electromagnetic Iron Remover",
+    "topic": "overband"
+  },
+  "electromagnetic-magnetic-separator-key-considerations-for-industrial-material-processing": {
+    "original": "Electromagnetic Magnetic Separator: Key Considerations for Industrial Material Processing",
+    "title": "An electromagnet specification for intermittent duty",
+    "summary": "A short peak and a sustained load can look identical in a single process photograph.",
+    "opening": "Send a shift schedule alongside the feed profile. Ask the supplier to identify the applicable excitation, cooling conditions and controls for the longest operating period.",
+    "product": "rcdb-type-self-cooling-plate-electromagnetic-iron-remover",
+    "name": "RCDB Self-Cooling Plate Electromagnetic Iron Remover",
+    "topic": "overband"
+  },
+  "electromagnetic-separator-selection-criteria-for-industrial-applications": {
+    "original": "Electromagnetic Separator Selection Criteria for Industrial Applications",
+    "title": "Comparing electromagnetic separator quotations",
+    "summary": "Compare proposals at the same suspension height and burden depth. Otherwise a field measurement has little value for the decision.",
+    "opening": "Ask both suppliers to draw the reference plane used in their figures and describe the test piece. Record the supply and control equipment included in each price.",
+    "product": "rcdd-type-self-cooling-self-dumping-electromagnetic-iron-remover",
+    "name": "RCDD Self-Cooling Self-Dumping Electromagnetic Iron Remover",
+    "topic": "overband"
+  },
+  "evaluating-commercial-permanent-magnetic-separator-equipment-for-industrial-applications": {
+    "original": "Evaluating Commercial Permanent Magnetic Separator Equipment for Industrial Applications",
+    "title": "Permanent magnet purchases beyond the equipment price",
+    "summary": "Manual cleaning can account for a substantial part of the work on a lightly staffed line.",
+    "opening": "Note how often staff can safely access the collection area. Include the support frame, cleaning provisions and installation work when comparing offers.",
+    "product": "rcyb-type-permanent-magnet-manual-iron-remover",
+    "name": "RCYB Suspended Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "evaluating-key-features-and-performance-of-inline-magnetic-separators-for-industrial-appli": {
+    "original": "Evaluating Key Features and Performance of Inline Magnetic Separators for Industrial Applications",
+    "title": "Evaluating inline capture at a transfer point",
+    "summary": "A missed piece beneath a deep bed presents a different problem from metal dropping back into the stream.",
+    "opening": "Separate misses at pickup from losses at discharge in the trial log. Photograph both locations and record whether the material was moving steadily or in surges.",
+    "product": "permanent-overband-magnetic-separator",
+    "name": "Permanent Overband Magnetic Separator",
+    "topic": "overband"
+  },
+  "heavy-duty-electromagnetic-separator-design-and-application-in-industrial-processes": {
+    "original": "Heavy Duty Electromagnetic Separator: Design and Application in Industrial Processes",
+    "title": "Duty and cooling on a large electromagnetic separator",
+    "summary": "A suitable cooling arrangement depends on where the equipment spends its working day.",
+    "opening": "Send the ambient range, dust exposure and expected operating hours with a drawing of the service space. Confirm access for inspection before agreeing on the drive side.",
+    "product": "rcdf-oil-cooled-self-dumping-electromagnetic-iron-remover",
+    "name": "RCDF Oil-Cooled Self-Dumping Electromagnetic Iron Remover",
+    "topic": "overband"
+  },
+  "heavy-duty-magnetic-separator-selection-criteria-for-industrial-applications": {
+    "original": "Heavy Duty Magnetic Separator: Selection Criteria for Industrial Applications",
+    "title": "Sizing a separator for irregular feed",
+    "summary": "Averages conceal the short, deep surges that often determine the useful size of a separator.",
+    "opening": "Record the maximum lump, bed shape and feed rate at the same moment. Describe the downstream opening that a missed object could obstruct.",
+    "product": "ctdg-type-permanent-magnet-bulk-dry-magnetic-separator",
+    "name": "CTDG type permanent magnet bulk dry magnetic separator",
+    "topic": "minerals"
+  },
+  "high-intensity-magnetic-separator-selection-and-application-criteria": {
+    "original": "High Intensity Magnetic Separator: Selection and Application Criteria",
+    "title": "Testing a high-intensity separator on weakly magnetic feed",
+    "summary": "Keep separate samples of the mineral you want to recover and the fraction you want to reject.",
+    "opening": "Provide a size distribution for each stream. Compare the valuable mineral in both outputs before drawing conclusions from the mass of concentrate alone.",
+    "product": "hjlh-wet-vertical-ring-high-gradient-magnetic-separator",
+    "name": "HJLH wet vertical ring high gradient magnetic separator",
+    "topic": "minerals"
+  },
+  "high-intensity-magnetic-separator-selection-and-application-guidelines": {
+    "original": "High Intensity Magnetic Separator: Selection and Application Guidelines",
+    "title": "High-gradient separation on a moving belt",
+    "summary": "A narrow test stream can behave differently once the full belt is loaded.",
+    "opening": "Look for uneven spreading at the feed point. In a trial, compare the centre and edges of the belt before changing the separation setting.",
+    "product": "belt-high-gradient-magnetic-separator",
+    "name": "Belt High Gradient Magnetic Separator",
+    "topic": "minerals"
+  },
+  "high-intensity-magnetic-separator-selection-criteria-and-material-conditions": {
+    "original": "High Intensity Magnetic Separator: Selection Criteria and Material Conditions",
+    "title": "How feed preparation changes a high-gradient trial",
+    "summary": "Moisture and clumping change which particles reach the separation surface.",
+    "opening": "Label each sample with its preparation history. Run a representative untreated sample alongside the prepared material and record any change in the rejected fraction.",
+    "product": "hjlh-wet-vertical-ring-high-gradient-magnetic-separator",
+    "name": "HJLH wet vertical ring high gradient magnetic separator",
+    "topic": "minerals"
+  },
+  "low-intensity-magnetic-separator-selection-and-application-for-industrial-processes": {
+    "original": "Low Intensity Magnetic Separator: Selection and Application for Industrial Processes",
+    "title": "Where low-intensity separation fits a mineral circuit",
+    "summary": "Establish how much of the target mineral responds to a magnet before comparing equipment sizes.",
+    "opening": "Ask the laboratory to describe the mineral phases and liberation by size. Use this information to decide which fractions warrant a wet drum trial.",
+    "product": "wet-drum-magnetic-separator",
+    "name": "Wet Drum Magnetic Separator",
+    "topic": "minerals"
+  },
+  "magnetic-separator-design-and-selection-for-efficient-mineral-processing": {
+    "original": "Magnetic Separator Design and Selection for Efficient Mineral Processing",
+    "title": "Locating a magnetic stage in a mineral circuit",
+    "summary": "A separator placed before grinding receives a different feed from one treating the ground slurry.",
+    "opening": "Draw the return streams on the process flow sheet. Include the circulating load in the feed description so the equipment review covers the actual stream.",
+    "product": "ctb-wet-semi-countercurrent-magnetic-separator",
+    "name": "CTB wet semi countercurrent magnetic separator",
+    "topic": "minerals"
+  },
+  "magnetic-separator-durability-key-factors-for-industrial-applications": {
+    "original": "Magnetic Separator Durability: Key Factors for Industrial Applications",
+    "title": "Tracking wear on a magnetic separator",
+    "summary": "Repeated wear at one point can reveal an uneven feed long before it appears in the production figures.",
+    "opening": "Use dated photographs from the same viewpoint. Compare the wear pattern against feed distribution and the size of the largest lumps arriving at each side.",
+    "product": "cgt-type-super-strong-full-magnetic-drum",
+    "name": "CGT type super strong full magnetic drum",
+    "topic": "engineering"
+  },
+  "magnetic-separator-equipment-for-industrial-metal-extraction-processes": {
+    "original": "Magnetic Separator Equipment for Industrial Metal Extraction Processes",
+    "title": "Separating steel and conductive non-ferrous scrap",
+    "summary": "Identify the target metal in each output bin. Ferrous removal and aluminium recovery require separate checks.",
+    "opening": "Sample the material after the iron-removal stage. A downstream non-ferrous trial is difficult to interpret when stray steel is still arriving in the test feed.",
+    "product": "hecp-eddy-current-metal-sorting-machine",
+    "name": "HECP eddy current metal sorting machine",
+    "topic": "recycling"
+  },
+  "magnetic-separator-for-conveyor-systems-selection-and-application-guidelines": {
+    "original": "Magnetic Separator for Conveyor Systems: Selection and Application Guidelines",
+    "title": "Head pulley or overhead magnet on a conveyor",
+    "summary": "The position of the unwanted steel within the load matters when deciding where to collect it.",
+    "opening": "Sketch the path of metal riding on the surface and metal resting against the belt. Check whether a second discharge can be accommodated beneath the head pulley.",
+    "product": "magnetic-head-pulley",
+    "name": "Magnetic Head Pulley",
+    "topic": "overband"
+  },
+  "magnetic-separator-for-recycling-selection-and-application-guidelines": {
+    "original": "Magnetic Separator for Recycling: Selection and Application Guidelines",
+    "title": "Preparing a mixed recycling stream for separation",
+    "summary": "A bale label tells little about the spread of sizes reaching the sorting belt.",
+    "opening": "Take samples after opening and screening. Record films, tangled wire and flat pieces separately because they can travel together even when made of different materials.",
+    "product": "eccentric-eddy-current-separator",
+    "name": "Eccentric Eddy Current Separator",
+    "topic": "recycling"
+  },
+  "magnetic-separator-oem-manufacturing-for-enhanced-mining-efficiency": {
+    "original": "Magnetic Separator OEM Manufacturing for Enhanced Mining Efficiency",
+    "title": "OEM interfaces for a mining separator",
+    "summary": "The equipment drawing needs to identify the boundary between the mine installation and the supplied package.",
+    "opening": "List the existing chute, electrical supply and support structure beside the proposed components. Assign the inspection and acceptance records to named parties in the purchase specification.",
+    "product": "ljk-type-magnetic-ore-special-iron-remover",
+    "name": "LJK type magnetic ore special iron remover",
+    "topic": "minerals"
+  },
+  "magnetic-separator-selection-criteria-for-conveyor-systems": {
+    "original": "Magnetic Separator Selection Criteria for Conveyor Systems",
+    "title": "Conveyor surveys for an overband quotation",
+    "summary": "Measure the loaded width as well as the nominal width stamped on the belt.",
+    "opening": "Include the trough and the deepest recurring pile. Show where the pile moves off centre when the upstream feeder starts or stops.",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "name": "RCYD Self-Dumping Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "magnetic-separator-selection-criteria-for-efficient-material-processing": {
+    "original": "Magnetic Separator Selection Criteria for Efficient Material Processing",
+    "title": "Selecting equipment for intermittent powder flow",
+    "summary": "A powder that flows in a sample bag may bridge across a closely spaced grid in a hopper.",
+    "opening": "Record the flow during start-up and after a pause. Send a photo of any build-up and the dimensions of the opening available for cleaning.",
+    "product": "cbs-drawer-type-magnetic-filter",
+    "name": "CBS drawer type magnetic filter",
+    "topic": "engineering"
+  },
+  "magnetic-separator-selection-criteria-for-efficient-mineral-processing": {
+    "original": "Magnetic Separator Selection Criteria for Efficient Mineral Processing",
+    "title": "Choosing a wet drum arrangement for mineral feed",
+    "summary": "Compare drum arrangements using the same feed sample and the same definition of acceptable loss.",
+    "opening": "Label feed, concentrate and tailings from each run. Keep water additions in the record so dilution cannot be mistaken for an improvement in grade.",
+    "product": "ctn-wet-full-countercurrent-magnetic-separator",
+    "name": "CTN wet full countercurrent magnetic separator",
+    "topic": "minerals"
+  },
+  "magnetic-separator-selection-criteria-for-efficient-ore-processing": {
+    "original": "Magnetic Separator Selection Criteria for Efficient Ore Processing",
+    "title": "Checking an ore rejection stage before grinding",
+    "summary": "The value of rejecting coarse waste depends on what leaves with the waste.",
+    "opening": "Weigh the rejected stream and assay it by size class. Ask how changes in ore source alter the fraction of valuable material lost at this step.",
+    "product": "ctdg-type-permanent-magnet-bulk-dry-magnetic-separator",
+    "name": "CTDG type permanent magnet bulk dry magnetic separator",
+    "topic": "minerals"
+  },
+  "magnetic-separator-selection-criteria-for-efficient-recycling-processes": {
+    "original": "Magnetic Separator Selection Criteria for Efficient Recycling Processes",
+    "title": "Separating aluminium from screened recyclables",
+    "summary": "An overall recovery figure can hide poor recovery of fine aluminium.",
+    "opening": "Split the sample into practical screen sizes and weigh the metal in both outputs. Retain the screen boundaries when comparing supplier trials.",
+    "product": "hecs-type-eddy-current-metal-sorting-machine",
+    "name": "HECS type eddy current metal sorting machine",
+    "topic": "recycling"
+  },
+  "magnetic-separator-selection-criteria-for-industrial-applications": {
+    "original": "Magnetic Separator Selection Criteria for Industrial Applications",
+    "title": "Planning an industrial tramp-metal removal point",
+    "summary": "Identify the protected machine and the largest object that can reach it.",
+    "opening": "Use maintenance records to describe previous contamination. A piece of wire, a bolt and a flat plate present different orientations to the separator.",
+    "product": "rcdb-type-self-cooling-plate-electromagnetic-iron-remover",
+    "name": "RCDB Self-Cooling Plate Electromagnetic Iron Remover",
+    "topic": "overband"
+  },
+  "magnetic-separator-selection-criteria-for-optimal-material-purification": {
+    "original": "Magnetic Separator Selection Criteria for Optimal Material Purification",
+    "title": "Defining purity at a magnetic grid",
+    "summary": "Specify the contaminant the buyer checks for and the point at which a sample is taken.",
+    "opening": "Agree on the sampling mass and inspection method. Label retained material from each cleaning cycle so it can be compared with the outgoing product.",
+    "product": "magnetic-grid",
+    "name": "Magnetic Grid",
+    "topic": "engineering"
+  },
+  "optimizing-conveyor-magnetic-separator-performance-in-material-recovery-processes": {
+    "original": "Optimizing Conveyor Magnetic Separator Performance in Material Recovery Processes",
+    "title": "Tracking steel losses on a materials recovery conveyor",
+    "summary": "Count pieces returning to the conveyor separately from pieces the magnet never picked up.",
+    "opening": "Check the stream beneath the discharge chute as well as the cleaned material. A poorly positioned bin can undo a successful pickup.",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "name": "RCYD Self-Dumping Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "optimizing-cross-belt-magnetic-separator-performance-for-industrial-applications": {
+    "original": "Optimizing Cross Belt Magnetic Separator Performance for Industrial Applications",
+    "title": "Cross-belt alignment and off-centre loading",
+    "summary": "A magnet centred on the conveyor structure may sit to one side of the loaded stream.",
+    "opening": "Compare photographs at low and peak feed. Mark the outer edge of the bed relative to the centre line on the proposed installation drawing.",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "name": "RCYD Self-Dumping Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "optimizing-dry-magnetic-separator-performance-in-industrial-applications": {
+    "original": "Optimizing Dry Magnetic Separator Performance in Industrial Applications",
+    "title": "Dry drum trials with damp feed",
+    "summary": "A change in moisture can bind fines to larger particles and alter both output streams.",
+    "opening": "Prepare samples at the moisture levels the line actually sees. Record visible agglomeration and compare the amount of non-magnetic material carried into the magnetic fraction.",
+    "product": "dry-drum-magnetic-separator",
+    "name": "Dry Drum Magnetic Separator",
+    "topic": "minerals"
+  },
+  "optimizing-inline-magnetic-separator-performance-for-industrial-processes": {
+    "original": "Optimizing Inline Magnetic Separator Performance for Industrial Processes",
+    "title": "Reading an inline magnet trial log",
+    "summary": "An inline installation needs separate observations at pickup, carry and discharge.",
+    "opening": "Mark the stage at which each test piece was lost. Report belt loading and speed with those observations so a later trial can be compared on equal terms.",
+    "product": "permanent-overband-magnetic-separator",
+    "name": "Permanent Overband Magnetic Separator",
+    "topic": "overband"
+  },
+  "optimizing-magnetic-separator-performance-in-mineral-processing-applications": {
+    "original": "Optimizing Magnetic Separator Performance in Mineral Processing Applications",
+    "title": "Checking a change in mineral recovery",
+    "summary": "A heavier concentrate can contain more waste. Check its composition before treating the change as a gain.",
+    "opening": "Record the dry mass and assay of both products over the same sampling period. Reconcile the feed and output records before comparing runs.",
+    "product": "wet-drum-magnetic-separator",
+    "name": "Wet Drum Magnetic Separator",
+    "topic": "minerals"
+  },
+  "optimizing-material-processing-with-industrial-wet-magnetic-separators": {
+    "original": "Optimizing Material Processing with Industrial Wet Magnetic Separators",
+    "title": "Water balance in a wet separator trial",
+    "summary": "An increase in slurry flow can come from added water or additional solids.",
+    "opening": "Keep dry solids throughput and volume flow in separate columns. Note all dilution points between the feed sampler and the separator inlet.",
+    "product": "dcx-wet-fully-automatic-magnetic-separator",
+    "name": "DCX wet fully automatic magnetic separator",
+    "topic": "minerals"
+  },
+  "optimizing-material-purity-cross-belt-magnetic-separator-selection-criteria": {
+    "original": "Optimizing Material Purity: Cross Belt Magnetic Separator Selection Criteria",
+    "title": "Cross-belt removal of buried steel",
+    "summary": "A test piece placed on the surface answers only part of the question for a loaded belt.",
+    "opening": "Request a controlled trial that represents the normal range of burial depths. Document the piece dimensions, orientation and the reference used for the suspension gap.",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "name": "RCYD Self-Dumping Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "optimizing-material-purity-heavy-duty-magnetic-separator-selection-criteria": {
+    "original": "Optimizing Material Purity: Heavy Duty Magnetic Separator Selection Criteria",
+    "title": "Protecting product purity during long shifts",
+    "summary": "A separator can face different conditions at the start and end of a production run.",
+    "opening": "Compare samples from both periods. Record feed temperature, visible loading and the last cleaning time before attributing a change to the magnet.",
+    "product": "rcdf-oil-cooled-self-dumping-electromagnetic-iron-remover",
+    "name": "RCDF Oil-Cooled Self-Dumping Electromagnetic Iron Remover",
+    "topic": "overband"
+  },
+  "optimizing-material-purity-industrial-conveyor-magnetic-separator-selection-criteria": {
+    "original": "Optimizing Material Purity: Industrial Conveyor Magnetic Separator Selection Criteria",
+    "title": "Choosing a cleaning interval on a conveyor",
+    "summary": "The captured metal load depends on the upstream operation as well as the tonnage.",
+    "opening": "Keep separate records for normal production and maintenance restarts. Use the heaviest recurring collection to discuss access and discharge options.",
+    "product": "suspended-permanent-magnetic-separator",
+    "name": "Suspended Permanent Magnetic Separator",
+    "topic": "overband"
+  },
+  "optimizing-material-purity-key-considerations-for-commercial-conveyor-magnetic-separators": {
+    "original": "Optimizing Material Purity: Key Considerations for Commercial Conveyor Magnetic Separators",
+    "title": "A fair comparison of conveyor magnet offers",
+    "summary": "Two quotations can use the same nominal belt width and assume different clearances.",
+    "opening": "Attach one dimensioned section to every request. Ask each supplier to mark the reference for the magnet face, burden peak and belt surface.",
+    "product": "rcdd-type-self-cooling-self-dumping-electromagnetic-iron-remover",
+    "name": "RCDD Self-Cooling Self-Dumping Electromagnetic Iron Remover",
+    "topic": "overband"
+  },
+  "optimizing-material-purity-selection-and-application-of-automatic-magnetic-separators": {
+    "original": "Optimizing Material Purity: Selection and Application of Automatic Magnetic Separators",
+    "title": "Automatic cleaning for a continuous feed",
+    "summary": "Find out where the product goes while the magnetic element is being cleaned.",
+    "opening": "Request a sequence drawing covering both the collection and discharge periods. Check the destination of material that passes during each step.",
+    "product": "cqz-type-fully-automatic-online-magnetic-separator",
+    "name": "CQZ type fully automatic online magnetic separator",
+    "topic": "engineering"
+  },
+  "optimizing-material-purity-selection-and-application-of-custom-magnetic-separators": {
+    "original": "Optimizing Material Purity: Selection and Application of Custom Magnetic Separators",
+    "title": "Fitting a drawer magnet into an existing chute",
+    "summary": "The clear space outside a chute determines whether a drawer can be removed for inspection.",
+    "opening": "Mark the full withdrawal distance and the nearest obstruction. Include access to seals and the location of the collection container.",
+    "product": "drawer-magnet",
+    "name": "Drawer Magnet",
+    "topic": "engineering"
+  },
+  "optimizing-material-purity-selection-and-application-of-magnetic-separators-in-mining-oper": {
+    "original": "Optimizing Material Purity: Selection and Application of Magnetic Separators in Mining Operations",
+    "title": "Magnetic separation at a mine conveyor discharge",
+    "summary": "A discharge installation needs distinct paths for the retained fraction and the material that falls away.",
+    "opening": "Provide the geometry below the pulley including the splitter and both chutes. Show how a change in belt speed shifts the natural discharge path.",
+    "product": "rct-type-fully-magnetic-drum",
+    "name": "RCT type fully magnetic drum",
+    "topic": "minerals"
+  },
+  "optimizing-material-purity-with-cross-belt-magnetic-separators": {
+    "original": "Optimizing Material Purity with Cross Belt Magnetic Separators",
+    "title": "Checking carryover at a cross-belt discharge",
+    "summary": "Product trapped among captured metal can leave a useful stream with the scrap.",
+    "opening": "Collect and inspect the discharge separately. Record the shape of the steel and whether damp fines or stringy material account for the carryover.",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "name": "RCYD Self-Dumping Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "optimizing-material-purity-with-heavy-duty-magnetic-separators": {
+    "original": "Optimizing Material Purity with Heavy Duty Magnetic Separators",
+    "title": "Defining the largest tramp piece for a heavy line",
+    "summary": "The longest piece can govern clearance even when it weighs less than the heaviest piece.",
+    "opening": "Give the supplier dimensions and photographs of both examples. Include the space needed to discharge them without striking the side structure.",
+    "product": "rcdd-type-self-cooling-self-dumping-electromagnetic-iron-remover",
+    "name": "RCDD Self-Cooling Self-Dumping Electromagnetic Iron Remover",
+    "topic": "overband"
+  },
+  "optimizing-material-purity-with-high-intensity-magnetic-separators": {
+    "original": "Optimizing Material Purity with High Intensity Magnetic Separators",
+    "title": "What a high-intensity trial should measure",
+    "summary": "Purity targets need a named impurity and an agreed test method.",
+    "opening": "Send a feed analysis and describe the acceptable residual content. Ask for separate results by particle size where the fines have a different composition.",
+    "product": "hjlh-wet-vertical-ring-high-gradient-magnetic-separator",
+    "name": "HJLH wet vertical ring high gradient magnetic separator",
+    "topic": "minerals"
+  },
+  "optimizing-material-purity-with-inline-magnetic-separators": {
+    "original": "Optimizing Material Purity with Inline Magnetic Separators",
+    "title": "Evaluating an inline pipe magnet",
+    "summary": "Product condition at the pipe inlet determines whether the flow can reach the magnetic elements.",
+    "opening": "Describe the pipe orientation and any bridging or deposits after a pause. Include the accessible length for opening and cleaning the assembly.",
+    "product": "rotary-pipe-magnet",
+    "name": "Rotary Pipe Magnet",
+    "topic": "engineering"
+  },
+  "optimizing-material-purity-with-rare-earth-magnetic-separators": {
+    "original": "Optimizing Material Purity with Rare Earth Magnetic Separators",
+    "title": "Rare-earth magnetic elements in abrasive material",
+    "summary": "A protective sleeve changes both wear resistance and the distance to the magnetic element.",
+    "opening": "Request the sleeve material, thickness and inspection method together. Compare readings taken at the same surface and measurement position.",
+    "product": "magnetic-rod",
+    "name": "Magnetic Rod",
+    "topic": "engineering"
+  },
+  "optimizing-material-recovery-with-magnetic-separators-in-modern-mining-operations": {
+    "original": "Optimizing Material Recovery with Magnetic Separators in Modern Mining Operations",
+    "title": "Following valuable mineral through a wet circuit",
+    "summary": "Losses can move between streams as the ore blend changes.",
+    "opening": "Take paired samples of feed and tailings with the blend recorded. Compare their mineral content before deciding which stage needs a second test.",
+    "product": "ctb-wet-semi-countercurrent-magnetic-separator",
+    "name": "CTB wet semi countercurrent magnetic separator",
+    "topic": "minerals"
+  },
+  "optimizing-material-recovery-with-overband-magnetic-separators": {
+    "original": "Optimizing Material Recovery with Overband Magnetic Separators",
+    "title": "Overband magnets in a recovery line",
+    "summary": "The destination of recovered steel matters as much as its removal from the belt.",
+    "opening": "Describe acceptable carryover in the scrap bin and acceptable steel in the remaining stream. Keep separate samples for the two checks.",
+    "product": "permanent-overband-magnetic-separator",
+    "name": "Permanent Overband Magnetic Separator",
+    "topic": "overband"
+  },
+  "optimizing-recycling-processes-with-magnetic-separators-selection-and-application-insights": {
+    "original": "Optimizing Recycling Processes with Magnetic Separators: Selection and Application Insights",
+    "title": "Planning a recycling line around the feed fractions",
+    "summary": "Start with the actual streams leaving the screen and shredder.",
+    "opening": "Follow a sample of each size fraction through iron removal and sorting. Note the pieces that remain attached to plastic, rubber or other metals.",
+    "product": "eccentric-eddy-current-separator",
+    "name": "Eccentric Eddy Current Separator",
+    "topic": "recycling"
+  },
+  "optimizing-wet-magnetic-separator-performance-for-mineral-processing-applications": {
+    "original": "Optimizing Wet Magnetic Separator Performance for Mineral Processing Applications",
+    "title": "Diagnosing wet separator losses across a shift",
+    "summary": "Sample the slurry when the loss occurs. A shift-average sample can hide a brief surge in flow.",
+    "opening": "Match the time of each sample to pump and dilution records. Compare the solids concentration and the fraction of coarse particles at the inlet.",
+    "product": "ctn-wet-full-countercurrent-magnetic-separator",
+    "name": "CTN wet full countercurrent magnetic separator",
+    "topic": "minerals"
+  },
+  "overband-magnetic-separator-selection-criteria-for-industrial-applications": {
+    "original": "Overband Magnetic Separator Selection Criteria for Industrial Applications",
+    "title": "Setting the pickup gap for an overband review",
+    "summary": "A suspension figure is ambiguous unless the drawing shows the two surfaces it connects.",
+    "opening": "Mark the unloaded belt, the loaded peak and the magnet face. Provide the clearance at the highest load as well as the normal running position.",
+    "product": "permanent-overband-magnetic-separator",
+    "name": "Permanent Overband Magnetic Separator",
+    "topic": "overband"
+  },
+  "selection-criteria-for-automatic-magnetic-separators-in-industrial-processes": {
+    "original": "Selection Criteria for Automatic Magnetic Separators in Industrial Processes",
+    "title": "Specifying cleaning controls on an automatic separator",
+    "summary": "The plant controls need to know when collection stops and cleaning starts.",
+    "opening": "List each permitted state of the upstream feeder and the downstream equipment. Ask for a timing diagram and a description of how interrupted cycles are reported.",
+    "product": "cqz-type-fully-automatic-online-magnetic-separator",
+    "name": "CQZ type fully automatic online magnetic separator",
+    "topic": "engineering"
+  },
+  "selection-criteria-for-cross-belt-magnetic-separators-in-industrial-applications": {
+    "original": "Selection Criteria for Cross Belt Magnetic Separators in Industrial Applications",
+    "title": "Cross-belt discharge to the left or right",
+    "summary": "A chute that works in plan view can conflict with a motor or an access platform in elevation.",
+    "opening": "Mark the conveyor direction on both views. Agree which side is left when looking along the material flow before specifying the discharge side.",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "name": "RCYD Self-Dumping Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "selection-criteria-for-durable-mining-magnetic-separators": {
+    "original": "Selection Criteria for Durable Mining Magnetic Separators",
+    "title": "Mining separator wear records for purchasing",
+    "summary": "A service interval has little meaning without the material and throughput behind it.",
+    "opening": "Attach wear histories for liners or chutes in the same stream. Include a representative feed sample and a description of impact at the loading point.",
+    "product": "ctdg-type-permanent-magnet-bulk-dry-magnetic-separator",
+    "name": "CTDG type permanent magnet bulk dry magnetic separator",
+    "topic": "minerals"
+  },
+  "selection-criteria-for-durable-rare-earth-magnetic-separators-in-industrial-processes": {
+    "original": "Selection Criteria for Durable Rare Earth Magnetic Separators in Industrial Processes",
+    "title": "Checking the condition of a magnetic bar",
+    "summary": "A surface reading is useful for comparison only when the measurement method is repeatable.",
+    "opening": "Ask for a record of instrument, location, temperature and protective covering. Use the same reference points when reviewing a later inspection.",
+    "product": "magnetic-rod",
+    "name": "Magnetic Rod",
+    "topic": "engineering"
+  },
+  "selection-criteria-for-durable-self-cleaning-magnetic-separators-in-industrial-processes": {
+    "original": "Selection Criteria for Durable Self-Cleaning Magnetic Separators in Industrial Processes",
+    "title": "Belt service access on a self-cleaning magnet",
+    "summary": "A self-cleaning belt still needs an inspection and replacement route.",
+    "opening": "Mark the drive side, guarded areas and clear floor space on the installation plan. Confirm which components can be removed without disturbing the conveyor.",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "name": "RCYD Self-Dumping Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "selection-criteria-for-durable-suspended-magnetic-separators-in-industrial-applications": {
+    "original": "Selection Criteria for Durable Suspended Magnetic Separators in Industrial Applications",
+    "title": "Suspended magnet supports and access",
+    "summary": "The operating position is only one of the positions a support arrangement may need to accommodate.",
+    "opening": "Show where a manually cleaned magnet can be serviced. Request the equipment load data and have the support arrangement checked by the responsible structural engineer.",
+    "product": "suspended-permanent-magnetic-separator",
+    "name": "Suspended Permanent Magnetic Separator",
+    "topic": "overband"
+  },
+  "selection-criteria-for-heavy-duty-permanent-magnetic-separators-in-industrial-applications": {
+    "original": "Selection Criteria for Heavy Duty Permanent Magnetic Separators in Industrial Applications",
+    "title": "Choosing permanent magnetic equipment for long duty",
+    "summary": "A permanent magnetic system can operate without an excitation supply, while discharge equipment may still need power.",
+    "opening": "List every driven component and the available site services. Compare the labour involved in cleaning at peak contamination with the space needed for a powered discharge.",
+    "product": "rcyb-type-permanent-magnet-manual-iron-remover",
+    "name": "RCYB Suspended Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "selection-criteria-for-heavy-duty-rare-earth-magnetic-separators-in-industrial-application": {
+    "original": "Selection Criteria for Heavy Duty Rare Earth Magnetic Separators in Industrial Applications",
+    "title": "Reviewing rare-earth elements for difficult conditions",
+    "summary": "Heat and contact wear deserve separate questions in a purchase specification.",
+    "opening": "Describe the temperature at the element during production and cleaning. Ask for a compatible material record and a documented inspection procedure.",
+    "product": "permanent-filter-bar-magnetic-neodymium-rod",
+    "name": "Strong 6000-16000 Gauss Iron Absorbing Permanent Filter Bar Magnetic Neodymium Rod",
+    "topic": "engineering"
+  },
+  "selection-criteria-for-industrial-automatic-magnetic-separators-in-material-processing-pla": {
+    "original": "Selection Criteria for Industrial Automatic Magnetic Separators in Material Processing Plants",
+    "title": "Handling surges in an automatic magnetic separator",
+    "summary": "A short surge can arrive during the cleaning cycle. Show the supplier how the feeder behaves during that interval.",
+    "opening": "Record the duration and size of the surge. Check whether the proposed discharge arrangement keeps collected contamination separate from good product.",
+    "product": "cbz-type-rotary-automatic-magnetic-separator",
+    "name": "CBZ type rotary automatic magnetic separator",
+    "topic": "engineering"
+  },
+  "selection-criteria-for-industrial-magnetic-separators-in-challenging-environments": {
+    "original": "Selection Criteria for Industrial Magnetic Separators in Challenging Environments",
+    "title": "Specifying a separator for a demanding environment",
+    "summary": "Dust, washdown and ambient heat affect different parts of the proposed installation.",
+    "opening": "Map exposure at the equipment, drive and control locations. Request documented suitability for each location before approving the configuration.",
+    "product": "rcde-type-oil-cooled-electromagnetic-iron-remover",
+    "name": "RCDE Oil-Cooled Electromagnetic Iron Remover",
+    "topic": "overband"
+  },
+  "selection-criteria-for-industrial-suspended-magnetic-separators": {
+    "original": "Selection Criteria for Industrial Suspended Magnetic Separators",
+    "title": "When a suspended magnet can be cleaned manually",
+    "summary": "A low average metal load can still include a large collection after a maintenance shutdown.",
+    "opening": "Record the heaviest collection and the time available for safe cleaning. Compare that interval with the production schedule and the location of the nearest access point.",
+    "product": "rcyb-type-permanent-magnet-manual-iron-remover",
+    "name": "RCYB Suspended Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "selection-criteria-for-low-intensity-magnetic-separators-in-mineral-processing": {
+    "original": "Selection Criteria for Low Intensity Magnetic Separators in Mineral Processing",
+    "title": "Low-intensity separation and mineral liberation",
+    "summary": "Some valuable mineral can remain locked in a particle that responds poorly to a magnet.",
+    "opening": "Ask for mineralogical observations on the rejected material. Compare size fractions before deciding whether another separation stage warrants a trial.",
+    "product": "wet-drum-magnetic-separator",
+    "name": "Wet Drum Magnetic Separator",
+    "topic": "minerals"
+  },
+  "selection-criteria-for-overband-magnetic-separators-in-industrial-applications": {
+    "original": "Selection Criteria for Overband Magnetic Separators in Industrial Applications",
+    "title": "Overband placement on an existing conveyor",
+    "summary": "The best available mounting point depends on where the bed is shallow, steady and accessible.",
+    "opening": "Mark each possible position on a conveyor elevation. Compare overhead clearance, nearby steelwork and discharge access at those positions.",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "name": "RCYD Self-Dumping Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "selection-criteria-for-permanent-magnetic-separators-in-industrial-applications": {
+    "original": "Selection Criteria for Permanent Magnetic Separators in Industrial Applications",
+    "title": "Permanent magnet selection by contamination pattern",
+    "summary": "A few large pieces and a continuous stream of small steel fragments require different collection arrangements.",
+    "opening": "Describe the frequency and dimensions of each type. Include a photo of the captured material beside a scale when discussing cleaning options.",
+    "product": "suspended-permanent-magnetic-separator",
+    "name": "Suspended Permanent Magnetic Separator",
+    "topic": "overband"
+  },
+  "selection-criteria-for-permanent-magnetic-separators-in-industrial-processes": {
+    "original": "Selection Criteria for Permanent Magnetic Separators in Industrial Processes",
+    "title": "Comparing permanent separator installations",
+    "summary": "A site that permits regular stops can consider a different cleaning method from a continuous line.",
+    "opening": "Map the path from the pickup face to the collection bin. Ask which part of that path requires the main conveyor to stop.",
+    "product": "rcyb-type-permanent-magnet-manual-iron-remover",
+    "name": "RCYB Suspended Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "selection-criteria-for-rare-earth-magnetic-separators-in-industrial-applications": {
+    "original": "Selection Criteria for Rare Earth Magnetic Separators in Industrial Applications",
+    "title": "Choosing magnetic element spacing for granular feed",
+    "summary": "Tight spacing brings more material near a magnetic surface but can restrict flow.",
+    "opening": "Describe particle size and the tendency to bridge. Ask for a flow trial with the actual material and the proposed grid arrangement.",
+    "product": "magnetic-grid",
+    "name": "Magnetic Grid",
+    "topic": "engineering"
+  },
+  "selection-criteria-for-reliable-rare-earth-magnetic-separators-in-industrial-processes": {
+    "original": "Selection Criteria for Reliable Rare Earth Magnetic Separators in Industrial Processes",
+    "title": "What to request with a rare-earth magnet quotation",
+    "summary": "A single peak field reading cannot describe the entire working surface.",
+    "opening": "Ask the supplier to identify the measurement positions and the distance from the surface. Keep the inspection record with the specific element or assembly.",
+    "product": "magnetic-rod",
+    "name": "Magnetic Rod",
+    "topic": "engineering"
+  },
+  "selection-criteria-for-reliable-recycling-magnetic-separator-odm-manufacturers": {
+    "original": "Selection Criteria for Reliable Recycling Magnetic Separator ODM Manufacturers",
+    "title": "Comparing recycling equipment design partners",
+    "summary": "A useful proposal identifies who owns the test plan and who supplies the interfaces to the surrounding line.",
+    "opening": "Provide the same feed sample description to every bidder. Compare the proposed acceptance method, drawing revisions, exclusions and service responsibilities.",
+    "product": "hecs-type-eddy-current-metal-sorting-machine",
+    "name": "HECS type eddy current metal sorting machine",
+    "topic": "recycling"
+  },
+  "understanding-cross-belt-magnetic-separator-performance-in-mineral-processing-applications": {
+    "original": "Understanding Cross Belt Magnetic Separator Performance in Mineral Processing Applications",
+    "title": "Cross-belt collection on a mineral conveyor",
+    "summary": "Dense mineral feed can conceal the tramp steel a cross-belt magnet is meant to capture.",
+    "opening": "Send a cross-section at normal and peak tonnage. Identify any magnetic mineral that could enter the steel bin with the unwanted pieces.",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "name": "RCYD Self-Dumping Permanent Magnetic Iron Remover",
+    "topic": "overband"
+  },
+  "understanding-electromagnetic-magnetic-separators-for-industrial-applications": {
+    "original": "Understanding Electromagnetic Magnetic Separators for Industrial Applications",
+    "title": "Understanding electromagnetic pickup distance",
+    "summary": "A field reading taken at the pole face describes a different location from the steel buried in the feed.",
+    "opening": "Ask for the test position and target geometry alongside any field figure. Match these to a section through the loaded conveyor.",
+    "product": "rcdb-type-self-cooling-plate-electromagnetic-iron-remover",
+    "name": "RCDB Self-Cooling Plate Electromagnetic Iron Remover",
+    "topic": "overband"
+  },
+  "understanding-electromagnetic-separator-machinery-for-industrial-metal-removal-processes": {
+    "original": "Understanding Electromagnetic Separator Machinery for Industrial Metal Removal Processes",
+    "title": "Electromagnetic iron removal through a full shift",
+    "summary": "An electromagnetic installation includes the supply and controls as well as the suspended unit.",
+    "opening": "Request a list of equipment included in the offer. Ask what operating conditions apply to the published data and how the collection belt is driven.",
+    "product": "rcdd-type-self-cooling-self-dumping-electromagnetic-iron-remover",
+    "name": "RCDD Self-Cooling Self-Dumping Electromagnetic Iron Remover",
+    "topic": "overband"
+  },
+  "understanding-industrial-magnetic-separator-machinery-selection-and-application-criteria": {
+    "original": "Understanding Industrial Magnetic Separator Machinery: Selection and Application Criteria",
+    "title": "Matching industrial separators to a process flow",
+    "summary": "First identify which output stream has value. The same captured material may be product in one plant and waste in another.",
+    "opening": "Draw the inlet and both outlets. Label each with the material to keep, the unwanted fraction and the sampling point used for acceptance.",
+    "product": "dry-drum-magnetic-separator",
+    "name": "Dry Drum Magnetic Separator",
+    "topic": "minerals"
+  },
+  "understanding-low-intensity-magnetic-separators-selection-and-application-guidelines": {
+    "original": "Understanding Low Intensity Magnetic Separators: Selection and Application Guidelines",
+    "title": "Low-intensity drum selection for variable feed",
+    "summary": "A useful wet drum comparison keeps the magnetic fraction of the feed visible in the results.",
+    "opening": "Ask the laboratory to report the solids balance and magnetic content of the tailings. Shifts in feed composition can explain changes in recovered mass.",
+    "product": "ctb-wet-semi-countercurrent-magnetic-separator",
+    "name": "CTB wet semi countercurrent magnetic separator",
+    "topic": "minerals"
+  },
+  "understanding-magnetic-separator-selection-for-efficient-material-processing": {
+    "original": "Understanding Magnetic Separator Selection for Efficient Material Processing",
+    "title": "How to prepare a representative separator sample",
+    "summary": "A sample from the top of a pile can miss dense particles that settle toward the bottom.",
+    "opening": "Describe the sampling point and period. Keep normal production and unusual feed separate so their effects can be compared in the trial.",
+    "product": "belt-high-gradient-magnetic-separator",
+    "name": "Belt High Gradient Magnetic Separator",
+    "topic": "minerals"
+  },
+  "understanding-rare-earth-magnetic-separator-specifications-for-industrial-applications": {
+    "original": "Understanding Rare Earth Magnetic Separator Specifications for Industrial Applications",
+    "title": "Reading specifications for a rare-earth magnet",
+    "summary": "Ask what the stated field measures and where it was measured.",
+    "opening": "Record the instrument position, protective sleeve and measurement gap. Pair the reading with an application test using the target contaminant.",
+    "product": "permanent-filter-bar-magnetic-neodymium-rod",
+    "name": "Strong 6000-16000 Gauss Iron Absorbing Permanent Filter Bar Magnetic Neodymium Rod",
+    "topic": "engineering"
+  },
+  "understanding-the-operating-principles-of-suspended-magnetic-separators-in-industrial-appl": {
+    "original": "Understanding the Operating Principles of Suspended Magnetic Separators in Industrial Applications",
+    "title": "How suspended magnets collect steel",
+    "summary": "Steel lifts from a moving bed only while it passes through the pickup zone.",
+    "opening": "Describe both the time available for pickup and the distance through the feed. A side view with belt speed and load depth helps interpret a missed piece.",
+    "product": "suspended-permanent-magnetic-separator",
+    "name": "Suspended Permanent Magnetic Separator",
+    "topic": "overband"
+  },
+  "understanding-the-operational-principles-and-maintenance-of-inline-magnetic-separators": {
+    "original": "Understanding the Operational Principles and Maintenance of Inline Magnetic Separators",
+    "title": "Inline separator inspection records",
+    "summary": "Separate observations at the magnet face from observations at the discharge point.",
+    "opening": "Use the equipment manual to define the inspection procedure. Record belt condition, trapped material and access issues against the equipment identifier.",
+    "product": "permanent-overband-magnetic-separator",
+    "name": "Permanent Overband Magnetic Separator",
+    "topic": "overband"
+  },
+  "understanding-the-operational-principles-of-industrial-mining-magnetic-separators": {
+    "original": "Understanding the Operational Principles of Industrial Mining Magnetic Separators",
+    "title": "Reading a mining separator flow sheet",
+    "summary": "A correct flow sheet distinguishes equipment protection from upgrading ore.",
+    "opening": "Label each magnetic stage with the material it is intended to remove or recover. Mark the sampling points needed to check each result independently.",
+    "product": "ctdg-type-permanent-magnet-bulk-dry-magnetic-separator",
+    "name": "CTDG type permanent magnet bulk dry magnetic separator",
+    "topic": "minerals"
+  },
+  "understanding-the-operational-principles-of-industrial-wet-magnetic-separators": {
+    "original": "Understanding the Operational Principles of Industrial Wet Magnetic Separators",
+    "title": "How slurry travels through a wet drum separator",
+    "summary": "The direction of slurry flow relative to the drum helps explain the different tank arrangements.",
+    "opening": "Ask for a section drawing that identifies the feed box, collection zone and discharge points. Compare it with the available elevations and water returns.",
+    "product": "wet-drum-magnetic-separator",
+    "name": "Wet Drum Magnetic Separator",
+    "topic": "minerals"
+  },
+  "understanding-the-operational-principles-of-inline-magnetic-separators-in-industrial-proce": {
+    "original": "Understanding the Operational Principles of Inline Magnetic Separators in Industrial Processes",
+    "title": "Following the stream under an inline magnet",
+    "summary": "Inline pickup often takes place as the burden opens at a transfer.",
+    "opening": "Mark the path of material leaving the head pulley and the route of captured steel on the same elevation. Check where either stream could strike a chute wall.",
+    "product": "permanent-overband-magnetic-separator",
+    "name": "Permanent Overband Magnetic Separator",
+    "topic": "overband"
+  },
+  "wet-magnetic-separator-selection-criteria-for-mineral-processing-plants": {
+    "original": "Wet Magnetic Separator Selection Criteria for Mineral Processing Plants",
+    "title": "Wet separator selection for mineral processing plants",
+    "summary": "A pump duty alone does not specify the solids passing through a separator.",
+    "opening": "Record slurry flow, solids by weight and the size distribution on the same shift. Include the upstream screen and any recirculating stream in the process sketch.",
+    "product": "ctn-wet-full-countercurrent-magnetic-separator",
+    "name": "CTN wet full countercurrent magnetic separator",
+    "topic": "minerals"
+  },
+  "wet-magnetic-separator-selection-criteria-for-optimal-material-processing": {
+    "original": "Wet Magnetic Separator Selection Criteria for Optimal Material Processing",
+    "title": "Choosing a wet magnetic separation trial",
+    "summary": "Decide whether the test should measure recovery of a mineral or removal of an impurity.",
+    "opening": "Set a sampling plan for feed and both outlets. Specify how dry mass and composition will be checked so water content cannot distort the comparison.",
+    "product": "wet-drum-magnetic-separator",
+    "name": "Wet Drum Magnetic Separator",
+    "topic": "minerals"
+  }
+}

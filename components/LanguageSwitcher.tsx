@@ -58,7 +58,7 @@ export function LanguageSwitcher({ onSelect }: { onSelect?: () => void }) {
         className="language-trigger"
         ref={trigger}
         type="button"
-        aria-label={ui.chooseLanguage}
+        aria-label={currentLocale.toUpperCase()+" · "+ui.chooseLanguage}
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}

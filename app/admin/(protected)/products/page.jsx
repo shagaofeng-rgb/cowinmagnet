@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { productCategories } from "@/data/productCatalog";
-import { cmsStorageMode, getCmsItems } from "@/lib/cmsStore";
+import { adminReadOptions, cmsStorageMode, getCmsItems } from "@/lib/cmsStore";
 import AdminDateRangeFilter from "@/components/admin/AdminDateRangeFilter";
 import AdminEditorDrawer from "@/components/admin/AdminEditorDrawer";
 import { getAdminDateRange } from "@/lib/adminDateRange";
@@ -66,7 +66,7 @@ function Pagination({ params, page, totalPages, total, pageSize }) {
 export default async function AdminProductsPage({ searchParams }) {
   const params = await searchParams;
   const range = getAdminDateRange(params, { allowAll: true, defaultPreset: "all" });
-  const uploadedProducts = await getCmsItems("product", { includeInactive: true, requireDatabase: true });
+  const uploadedProducts = await getCmsItems("product", adminReadOptions());
   const query = String(params?.q || "").trim().toLowerCase();
   const status = String(params?.status || "all");
   const pageSize = pageSizeValue(params?.pageSize);

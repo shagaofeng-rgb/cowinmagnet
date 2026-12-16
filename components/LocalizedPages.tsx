@@ -22,7 +22,7 @@ import type { BlogPost } from "@/data/blogs";
 import { productCategories, products, type Product } from "@/data/products";
 import { categoryAnchor } from "@/lib/anchors";
 import { site } from "@/data/site";
-import { absoluteUrl, breadcrumbSchema, faqSchema, organizationSchema } from "@/lib/seo";
+import { absoluteUrl, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import type { Locale } from "@/lib/i18n";
 import { getDictionary, localizeHref } from "@/lib/i18n";
 import { getPublicUi } from "@/lib/publicUi";
@@ -281,13 +281,17 @@ export function LocalizedApplicationDetailPage({ locale, application }: { locale
         <section className="inner-guide-grid inner-industry-points" aria-label={t.applications.painPoints}>
           {application.solutionPairs.slice(0, 3).map((item, index) => {
             const Icon = [Magnet, Settings, ShieldCheck][index];
-            return <article key={item.issue}><div className="inner-icon"><Icon size={23} aria-hidden /></div><div><h3>{item.issue}</h3><p>{item.solution}</p></div></article>;
+            return <article key={item.issue}><div className="inner-icon"><Icon size={23} aria-hidden /></div><div><h2>{item.issue}</h2><p>{item.solution}</p></div></article>;
           })}
         </section>
         <section className="inner-process-band"><h2>{labels.process}</h2>{application.secondaryDescription ? <p>{application.secondaryDescription}</p> : null}
           <IndustryEquipmentGrid items={application.equipment.slice(0, 4)} />
         </section>
       </> : null}
+      {english && <nav className="product-reading">
+        <Link href={"/en/engineering#" + ({mining:"minerals",recycling:"recycling",food:"detection"}[application.industrySlug] || "overband")}>Review selection questions →</Link>
+        <a href="/engineering/site-survey.csv" download>Download the site survey · CSV</a>
+      </nav>}
       <ProductSearchEntry locale={locale} path={`/industries/${application.industrySlug}`} />
       <section><h2>{t.applications.recommended}</h2><div className="product-grid inner-category-grid">{related.map((product) => <LocalizedProductCard key={product.slug} product={product} locale={locale} />)}</div></section>
       {english ? <>
@@ -308,7 +312,6 @@ export function LocalizedAboutPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   return (
     <>
-      <JsonLd data={organizationSchema()} />
       <PageHero eyebrow={t.about.eyebrow} title={t.about.h1} description={t.about.description} image="/images/generated/contact-support-cowinmagnet-clean-20261001-cowin-brand-20261001.webp" imageAlt={t.about.heroAlt} primaryHref={localizeHref("/request-quote", locale)} primaryLabel={t.common.getQuote} secondaryHref={localizeHref("/products", locale)} secondaryLabel={t.common.viewProducts} />
       <section className="section section-split">
         <div><span className="eyebrow">{t.about.profileEyebrow}</span><h2>{site.legalName}</h2><p>{t.about.profileText1}</p><p>{t.about.profileText2}</p></div>
@@ -377,7 +380,7 @@ export function LocalizedBlogListPage({ locale, posts, categories = [], selected
     if (page > 1) params.set("page", String(page));
     return `${localizeHref("/blog", locale)}${params.size ? `?${params}` : ""}`;
   };
-  const card = (post: BlogPost, lead = false) => <InnerArticleCard key={post.slug} href={localizeHref(`/blog/${post.slug}`, locale)} title={post.title} category={post.category} excerpt={post.excerpt} image={post.image} date={post.publishedAt} action={t.common.readArticle} featured={lead} />;
+  const card = (post: BlogPost, lead = false) => <InnerArticleCard key={post.slug} href={localizeHref(`/blog/${post.slug}`, locale)} title={post.title} category={post.category} excerpt={post.excerpt} image={post.image} date={post.publishedAt} action={t.common.readArticle} featured={lead} priority={lead} />;
   return <InnerPage locale={locale} title={t.nav.blog} variant="blog">
     <PageHero eyebrow={labels.technicalGuides} title={locale === "en" ? "Practical insights for better separation" : t.blog.h1} description={t.blog.description} image={products.find((item) => item.slug === "suspended-permanent-magnetic-separator")?.image} imageAlt={t.products.heroAlt} mediaStyle="equipment" primaryHref="" compact />
     <div className="inner-container inner-stack">
@@ -401,20 +404,16 @@ export function LocalizedBlogDetailPage({ locale, post }: { locale: Locale; post
   const relatedInternalLinks = indexable ? getStaticInternalLinkSuggestions({ type: "blog", slug: post.slug, limit: 5 }) : [];
   const publicContent = stripLegacyEditorialSections(post.content);
   const headings = markdownHeadings(publicContent);
-  // A few imported excerpts stop mid-word. Use the complete opening paragraph
-  // only when its prefix matches the excerpt exactly.
-  const lead = publicContent.split(/\n\s*\n/).find(paragraph =>
-    post.excerpt && paragraph.startsWith(post.excerpt) && /^\p{L}/u.test(paragraph.slice(post.excerpt.length))
-  );
-  const intro = lead && lead.length < 500 ? lead : post.excerpt;
+  const first = publicContent.split(/\n\s*\n/)[0];
+  const intro = first.startsWith(post.excerpt?.slice(0,60)) ? post.metaDescription !== post.excerpt && !first.startsWith(post.metaDescription?.slice(0,60)) ? post.metaDescription : "" : post.excerpt;
   const entryPath = `/blog/${post.slug}`;
   const hasSearchEntry = Boolean(getProductSearchEntry(entryPath, locale));
   const article = <article className="blog-article" lang="en"><MarkdownContent content={publicContent} /></article>;
   return (
     <InnerPage locale={locale} title={post.title} parent={{ label: t.nav.blog, href: "/blog" }} variant="blog-detail">
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: post.title, description: post.metaDescription, image: absoluteUrl(post.image), datePublished: post.publishedAt, dateModified: post.updatedAt, author: { "@type": "Organization", name: site.name }, publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: absoluteUrl("/images/cowin-logo.png") } } }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: post.title, mainEntityOfPage: absoluteUrl(localizeHref(entryPath, locale)), inLanguage: "en", description: post.metaDescription, image: absoluteUrl(post.image), datePublished: post.publishedAt, dateModified: post.updatedAt, author: { "@type": "Organization", name: site.name }, publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: absoluteUrl("/images/cowin-logo.png") } } }} />
       {locale !== "en" ? <p className="inner-container inner-original-note">{ui.news[8]}</p> : null}
-      <section className="blog-hero"><div className="blog-hero-copy"><span className="eyebrow" lang="en">{post.category}</span><h1 lang="en">{post.h1}</h1><p lang="en">{intro}</p><div className="blog-meta"><span>{t.common.updated} {new Intl.DateTimeFormat(locale, { month: "short", day: "2-digit", year: "numeric" }).format(new Date(`${post.updatedAt}T00:00:00Z`))}</span><span>{post.readingTime} {t.common.minRead}</span></div></div><div className="blog-hero-image"><BlogImage src={post.image} width={980} height={620} alt={post.title} priority /></div></section>
+      <section className="blog-hero"><div className="blog-hero-copy"><span className="eyebrow" lang="en">{post.category}</span><h1 lang="en">{post.h1}</h1>{intro && <p lang="en">{intro}</p>}<div className="blog-meta"><span>{t.common.updated} {new Intl.DateTimeFormat(locale, { month: "short", day: "2-digit", year: "numeric" }).format(new Date(`${post.updatedAt}T00:00:00Z`))}</span><span>{post.readingTime} {t.common.minRead}</span></div></div><div className="blog-hero-image"><BlogImage src={post.image} width={980} height={620} alt={post.title} priority /></div></section>
       <div className="inner-container inner-article-layout">
         <aside className="inner-article-rail">
           {headings.length ? <nav aria-label={articleLabels.contents}><strong>{articleLabels.contents}</strong><ol>{headings.map((heading) => <li key={heading.id} lang="en"><a href={`#${heading.id}`}>{heading.label}</a></li>)}</ol></nav> : null}

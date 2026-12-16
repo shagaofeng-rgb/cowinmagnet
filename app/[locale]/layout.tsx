@@ -1,7 +1,8 @@
+import SiteDocument, { metadata as siteMetadata } from "@/app/SiteDocument";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { defaultLocale, getDirection, isLocale, locales, type Locale } from "@/lib/i18n";
+import { defaultLocale, getDirection, isLocale, locales } from "@/lib/i18n";
 
 type LocaleLayoutProps = {
   children: ReactNode;
@@ -17,8 +18,8 @@ export function generateStaticParams() {
 // when an intermediary does not preserve that response header.
 export async function generateMetadata({ params }: LocaleLayoutProps): Promise<Metadata> {
   const { locale } = await params;
-  if (!isLocale(locale) || locale === defaultLocale) return {};
-  return { robots: { index: false, follow: true } };
+  if (!isLocale(locale) || locale === defaultLocale) return siteMetadata;
+  return { ...siteMetadata, robots: { index: false, follow: true } };
 }
 
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
@@ -28,16 +29,5 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     notFound();
   }
 
-  const direction = getDirection(locale as Locale);
-  // Keep the document language accurate for assistive technology. Direction is
-  // intentionally scoped to the locale shell: applying RTL to <html> causes
-  // an oversized scroll coordinate space in Chromium on this layout.
-  const documentAttributesScript = `document.documentElement.lang=${JSON.stringify(locale)};`;
-
-  return (
-    <>
-      <script dangerouslySetInnerHTML={{ __html: documentAttributesScript }} />
-      <div className="locale-shell" lang={locale} dir={direction}>{children}</div>
-    </>
-  );
+  return <SiteDocument locale={locale}><div className="locale-shell" lang={locale} dir={getDirection(locale)}>{children}</div></SiteDocument>;
 }

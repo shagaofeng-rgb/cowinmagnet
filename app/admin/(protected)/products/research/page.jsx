@@ -35,6 +35,7 @@ export default async function ProductResearchPage({ searchParams }) {
         </div>
         <Link className="admin-submit-button" href="/admin/products">返回产品管理</Link>
       </header>
+      {params?.error === "evidence" && <p role="alert">发布需填写确认人、资料版本与 HTTPS 参数表或图纸链接。</p>}
       {params?.saved ? <div className="admin-alert success">产品资料已保存。完成供应商确认和发布审核后，相关参数才会在前台展示。</div> : null}
       {params?.error ? <div className="admin-alert warning">请选择有效的产品并填写必要信息。</div> : null}
       <section className="admin-panel">
@@ -65,6 +66,7 @@ export default async function ProductResearchPage({ searchParams }) {
         <p>请依据供应商确认的参数表或图纸填写。未完成供应商确认及发布审核前，所填参数不会在前台展示。</p>
         <form className="admin-cms-form admin-cms-form-wide" method="post" action="/api/admin/product-research">
           <label>产品链接标识（Slug）<input name="productSlug" required placeholder="填写资料列表中的产品链接标识" /></label>
+          <label>技术资料版本<input name="documentVersion" /></label>
           <label>确认人<input name="approvedBy" placeholder="填写审核人或供应商联系人" /></label>
           <label>已确认参数表链接（仅后台）<input name="approvedDatasheetUrl" type="url" placeholder="https://..." /></label>
           <label>已确认图纸链接（仅后台）<input name="approvedDrawingUrl" type="url" placeholder="https://..." /></label>

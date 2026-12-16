@@ -6,7 +6,7 @@ import { getNewsPosts } from "@/data/contentHub";
 import { getProductsWithCms } from "@/lib/productCms";
 import { getAdminDateRange } from "@/lib/adminDateRange";
 import { getAnalyticsSnapshot } from "@/lib/analyticsStore";
-import { cmsStorageMode, getCmsItems } from "@/lib/cmsStore";
+import { adminReadOptions, cmsStorageMode, getCmsItems } from "@/lib/cmsStore";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -20,8 +20,8 @@ export default async function AdminOverviewPage({ searchParams }) {
     getAnalyticsSnapshot(range),
     getProductsWithCms(),
     getNewsPosts(),
-    getCmsItems("product", { includeInactive: true, requireDatabase: true }),
-    getCmsItems("news", { includeInactive: true, requireDatabase: true })
+    getCmsItems("product", adminReadOptions()),
+    getCmsItems("news", adminReadOptions())
   ]);
   const data = analyticsResult.status === "fulfilled"
     ? analyticsResult.value

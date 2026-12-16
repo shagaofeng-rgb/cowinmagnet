@@ -1,3 +1,5 @@
+
+import { technicalRecords } from "@/lib/technicalRecords";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MessageCircle, Settings2, Workflow, ClipboardList } from "lucide-react";
@@ -27,6 +29,7 @@ type ProductDetailExperienceProps = {
   product: Product;
   locale?: Locale;
   initialSection?: ProductSection;
+  notes?: {slug:string;title:string}[];
 };
 
 const industryLabels: Record<string, string> = {
@@ -42,27 +45,6 @@ function routeFor(locale: Locale | undefined, path: string) {
 
 function industryRoute(slug: string) {
   return `/industries/${slug === "food-processing" ? "food" : slug}`;
-}
-
-function modelDesignations(product: Product) {
-  const models = cleanProductSpecs(product.specs)
-    .filter((spec) => spec.label.trim().toLowerCase() === "model")
-    .map((spec) => spec.value.trim());
-  return [...new Set(models)];
-}
-
-function technicalRows(product: Product, technicalFields: string[]) {
-  const publishedModels = cleanProductSpecs(product.specs)
-    .filter((spec) => spec.label.trim().toLowerCase() === "model" && spec.value.trim());
-  const rows = technicalFields.map((field) => ({ label: field, value: "Available on request", confirmed: false }));
-  const modelIndex = rows.findIndex((row) => row.label.trim().toLowerCase() === "model");
-  if (modelIndex >= 0 && publishedModels.length) rows[modelIndex] = { label: rows[modelIndex].label, value: publishedModels.map((item) => item.value.trim()).join(" / "), confirmed: true };
-  return rows;
-}
-
-function hasModelSpecificationTable(product: Product) {
-  const table = product.specificationTable;
-  return Boolean(table && table.columns.length && table.rows.length && table.rows.every((row) => row.length === table.columns.length));
 }
 
 function relatedProducts(product: Product) {
@@ -112,7 +94,7 @@ function ProductLandingSeries({ model, label }: { model: string; label: string }
   ) : null;
 }
 
-export function ProductDetailExperience({ product, locale, initialSection = "overview" }: ProductDetailExperienceProps) {
+export function ProductDetailExperience({ product, locale, notes = [], initialSection = "overview" }: ProductDetailExperienceProps) {
   const profile = getProductDetailProfile(product);
   const defaultCopy = getDictionary(locale || "en");
   const landing = getProductSearchLanding(product.slug, locale || "en");
@@ -120,14 +102,11 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
   const displayName = getLocalizedProductTitle(product, locale || "en");
   const pagePath = routeFor(locale, `/products/${product.slug}`);
   const quotePath = `${routeFor(locale, "/request-quote")}?product=${encodeURIComponent(product.slug)}&family=${encodeURIComponent(profile.family)}`;
-  const models = modelDesignations(product);
   const inquiryModel = getProductInquiryModel(product);
-  const specs = technicalRows(product, profile.technicalFields);
-  // The two legacy conveyor tables contain shifted values. Publish the
-  // verified series and collect operating data until model-level values are verified.
-  const hasSpecificationTable = !landing && hasModelSpecificationTable(product);
+  const { rows, table, pending }: { rows: {label:string;value:string}[]; table: {columns:string[];rows:string[][]}|null; pending:string[] } =
+    technicalRecords(product, inquiryModel, cleanProductSpecs(product.specs), profile.technicalFields);
   const quoteLabel = landing ? `${landing.labels.quote} ${displayName}` : defaultCopy.common.getQuote;
-  const inquiryContext = { name: displayName, slug: product.slug, model: inquiryModel, family: profile.family, applicationFields: landing?.applicationFields };
+  const inquiryContext = { name: displayName, slug: product.slug, model: inquiryModel, category: product.category, family: profile.family, applicationFields: landing?.applicationFields };
   const mobileQuote = <Link className={landing ? "product-mobile-rfq" : undefined} aria-label={landing ? quoteLabel : undefined} href={quotePath}>
     {landing ? <><span>{landing.labels.quoteShort}</span><small>{landing.shortName}</small></> : quoteLabel}
   </Link>;
@@ -136,6 +115,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
   const gallery = [product.image];
   const cutout = equipmentCutout(product.image);
   const related = relatedProducts(product);
+  const guide = ({"mineral-processing":"minerals","metal-detection":"detection","recycling-sorting":"recycling",suspended:"overband"} as Record<string,string>)[profile.family] || "engineering";
   const productCategories = productCategoryPages.map((category) => ({
     ...category,
     count: products.filter((item) => item.category === category.category).length
@@ -183,7 +163,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
         <section className="product-detail-hero">
           <ProductImageViewer src={product.image} cutout={cutout} title={displayName} openLabel={ui.openImage} closeLabel={ui.closeMenu} />
           <div className="product-hero-copy">
-            <div className="product-hero-meta"><span>{localizedCategory}</span>{models.length ? <span>{ui.productModel}: {models.join(" / ")}</span> : null}</div>
+            <div className="product-hero-meta"><span>{localizedCategory}</span>{inquiryModel ? <span>{ui.productModel}: {inquiryModel}</span> : null}</div>
             <h1>{displayName}</h1>
             <p>{summary}</p>
             <a className="text-link product-spec-link" href={`${pagePath}?section=technical#product-sections`}>{ui.productTabs[3]} <ArrowRight size={16} aria-hidden /></a>
@@ -216,7 +196,8 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
                 <h2>{landing?.labels.specs || t.productDetail.specifications}</h2>
                 <p>{landing?.labels.specsNote || ui.technicalNotice}</p>
               </div>
-              {landing ? <ProductLandingSeries model={inquiryModel} label={ui.productModel} /> : models.length ? <div className="product-specification-table" role="table" aria-label={t.productDetail.specifications}><div role="row"><span>{ui.productModel}</span><strong>{models.join(" / ")}</strong></div></div> : null}
+              <ProductLandingSeries model={inquiryModel} label={ui.productModel} />
+              <Link className="text-link" href={"/en/products/" + product.slug + "?section=technical"} hrefLang="en">{original.link} (EN)</Link>
             </section>
           </div>
         </div>
@@ -234,7 +215,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
           </div>
         </section>
       </div>
-      <div className="product-mobile-actions" aria-label={t.common.contactSales}>{mobileQuote}<a href={`https://wa.me/${site.whatsapp}?text=${localizedShareMessage}`} target="_blank" rel="noopener noreferrer nofollow" data-whatsapp-placement="product-final-cta" data-whatsapp-component="product-detail" data-whatsapp-product-slug={product.slug} data-whatsapp-product-name={displayName}>WhatsApp</a></div>
+      <div className="product-mobile-actions" aria-label={t.common.contactSales}>{mobileQuote}</div>
     </>;
   }
 
@@ -260,7 +241,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
           <div className="product-hero-copy">
             <div className="product-hero-meta">
               <Link href={routeFor(locale, `/products/${productCategories.find((category) => category.category === product.category)?.slug || ""}`)}>{product.category}</Link>
-              {models.length ? <span>Model: {models.join(" / ")}</span> : null}
+              {inquiryModel ? <span>Model: {inquiryModel}</span> : null}
             </div>
             <h1>{displayName}</h1>
             <p>{landing?.summary || profile.overview[0].split(/(?<=\.)\s+/)[0]}</p>
@@ -362,20 +343,23 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
             <h2>{landing?.labels.specs || "Technical specifications and confirmation basis"}</h2>
             <p>{landing?.labels.specsNote || "Published model references are shown where available. Final technical details are confirmed from current product records, material and site conditions."}</p>
           </div>
-          {landing ? <ProductLandingSeries model={inquiryModel} label={productUi.productModel} /> : hasSpecificationTable ? (
-            <div className="product-model-table-scroll">
-              <table className="product-model-specification-table">
-                <caption>{product.specificationTable?.sourceLabel}</caption>
-                <thead><tr>{product.specificationTable?.columns.map((column, index) => <th scope="col" key={`${column}-${index}`}>{column}</th>)}</tr></thead>
-                <tbody>{product.specificationTable?.rows.map((row, rowIndex) => <tr key={`${row[0]}-${rowIndex}`}>{row.map((value, valueIndex) => <td key={`${value}-${valueIndex}`}>{value}</td>)}</tr>)}</tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="product-specification-table" role="table" aria-label={`${product.name} technical specifications`}>
-              <div className="product-specification-head" role="row"><span>Parameter</span><span>Published record</span><span>Selection confirmation</span></div>
-              {specs.map((spec) => <div role="row" key={`${spec.label}-${spec.value}`}><span>{spec.label === "Model" ? "Model designation" : spec.label}</span><strong>{spec.value}</strong><span>{spec.confirmed ? "Published model reference. Final configuration is confirmed for the project." : "To be confirmed based on material and site conditions."}</span></div>)}
-            </div>
-          )}
+          {rows.length > 0 && <dl className="product-quick-facts">
+            {rows.map(({ label, value }) => <div key={label+value}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>}
+          {table && <div className="product-model-table-scroll">
+            <table className="product-model-specification-table">
+              <caption>Catalogue reference for {displayName}. Confirm the exact variant and installation drawing before ordering. A dash indicates an unspecified value.</caption>
+              <thead><tr>{table.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+              <tbody>{table.rows.map((row,i) => <tr key={row[0]+i}>{row.map((value,j) =>
+                <td data-label={table.columns[j]} key={table.columns[j]}>{value}</td>)}</tr>)}</tbody>
+            </table>
+          </div>}
+          {pending.length > 0 && <div className="engineering-review">
+            <h3>Confirm before ordering</h3>
+            <p>{profile.selectionNotes[0]}</p>
+            <ul>{pending.map(field => <li key={field}>{field}</li>)}</ul>
+            <a href="#product-inquiry" className="text-link">Send operating conditions for {displayName}<ArrowRight size={16} aria-hidden /></a>
+          </div>}
         </section>
 
         <section data-product-panel="selection" hidden={initialSection !== "selection"} className="product-detail-section product-options-section">
@@ -409,6 +393,14 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
             <span className="eyebrow">Product FAQ</span>
             <h2>Questions to resolve before ordering</h2>
           </div>
+          <nav className="product-reading">
+            <a href="/engineering/site-survey.csv" download>Download site survey · CSV</a>
+            <a href="/engineering/trial-record.csv" download>Download test record · CSV</a>
+            <Link href={"/en/engineering#"+guide}>Equipment selection guide</Link>
+            <Link href="/en/engineering#compare">Compare separation methods</Link>
+          </nav>
+          <h3>Service planning</h3>
+          <p>Ask for the maintenance manual and parts list for the exact configuration. Confirm the space needed for inspection and component removal against the installation drawing.</p>
           <div className="product-faq-list">
             {profile.faqs.map((faq, index) => <details key={faq.question} open={index === 0}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
           </div>
@@ -426,7 +418,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
             </div>
           </div>
           <div className="product-final-form">
-            <QuoteForm compact productContext={{ ...inquiryContext, name: landing ? displayName : product.name, selectionFields: profile.selectionFields }} />
+            <QuoteForm compact productContext={{ ...inquiryContext, name: displayName, selectionFields: profile.selectionFields }} />
           </div>
         </section>
 
@@ -435,6 +427,10 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
             <span className="eyebrow">Process equipment</span>
             <h2>Related products for the same process line</h2>
           </div>
+          <nav className="product-reading" aria-label="Application notes">
+            {notes.map(({slug,title})=><Link key={slug} href={"/en/blog/"+slug}>{title} →</Link>)}
+            <Link href={"/en/engineering#"+guide}>Selection questions for this process →</Link>
+          </nav>
           <div className="product-related-grid">
             {related.map((item) => (
               <Link href={routeFor(locale, `/products/${item.slug}`)} key={item.slug}>
@@ -449,7 +445,7 @@ export function ProductDetailExperience({ product, locale, initialSection = "ove
       </div>
       <div className="product-mobile-actions" aria-label="Product contact actions">
         {landing ? mobileQuote : <Link href={quotePath}>Request a Quote</Link>}
-        <a href={`https://wa.me/${site.whatsapp}?text=${shareMessage}`} target="_blank" rel="noopener noreferrer nofollow" data-whatsapp-placement="product-final-cta" data-whatsapp-component="product-detail" data-whatsapp-product-slug={product.slug} data-whatsapp-product-name={displayName}>WhatsApp</a>
+
       </div>
     </>
   );

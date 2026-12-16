@@ -1,8 +1,9 @@
+import { catalogMetadata } from "@/lib/catalogMetadata";
 import { connection } from "next/server";
 import type { Metadata } from "next";
 import { LocalizedBlogListPage } from "@/components/LocalizedPages";
 import { getPublicBlogPostsWithCms } from "@/lib/blogCms";
-import { getDictionary, isLocale, localizedPageAlternates, type Locale } from "@/lib/i18n";
+import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 
 type PageProps = { params: Promise<{ locale: string }>; searchParams?: Promise<{ page?: string; category?: string }> };
 const POSTS_PER_PAGE = 9;
@@ -13,18 +14,13 @@ function safePage(value?: string) {
 }
 
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   await connection();
   const { locale } = await params;
   const current = isLocale(locale) ? locale : "en";
   const t = getDictionary(current);
   const posts = await getPublicBlogPostsWithCms();
-  return {
-    title: t.blog.seoTitle,
-    description: t.blog.metaDescription,
-    robots: posts.length ? undefined : { index: false, follow: true },
-    alternates: localizedPageAlternates(current, "/blog")
-  };
+  return catalogMetadata(current, "/blog", t.blog.seoTitle, t.blog.metaDescription, await searchParams, posts.length, POSTS_PER_PAGE);
 }
 
 export default async function Page({ params, searchParams }: PageProps) {

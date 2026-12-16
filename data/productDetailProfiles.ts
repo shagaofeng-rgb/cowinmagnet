@@ -1,3 +1,5 @@
+import equipmentAnswers from "./equipmentAnswers.json";
+import equipmentQuestions from "./equipmentQuestions.json";
 import type { Product } from "@/data/products";
 import { productMetaDescription } from "@/lib/productMetaDescription";
 
@@ -439,6 +441,7 @@ const sampleOverrides: Record<string, Partial<ProductDetailProfile>> = {
 };
 
 const displayNames: Record<string, string> = {
+  "permanent-filter-bar-magnetic-neodymium-rod": "Neodymium Magnetic Filter Bar",
   "rcyd-type-permanent-magnet-self-dumping-iron-remover": "RCYD Permanent Self-Cleaning Iron Remover",
   "rcdd-type-self-cooling-self-dumping-electromagnetic-iron-remover": "RCDD Self-Cooling Electromagnetic Iron Remover",
   "rcyb-type-permanent-magnet-manual-iron-remover": "RCYB Permanent Magnetic Iron Remover",
@@ -473,6 +476,8 @@ function normalizedName(product: ProductDisplayInput) {
 
 export function getProductFamily(product: ProductDisplayInput): ProductFamily {
   const text = normalizedName(product);
+  if (product.slug === "high-frequency-screen") return "mineral-processing";
+  if (product.slug === "magnetic-head-pulley") return "suspended";
   if (/(metal detector|window metal|channel metal)/.test(text)) return "metal-detection";
   if (/(eddy current|stainless steel separation)/.test(text)) return "recycling-sorting";
   if (/(control box|rectifier|explosion-proof|explosion proof|rbcdb|rbcdd|rbcyd|kgla|kxb|qjz)/.test(text)) return "explosion-control";
@@ -486,15 +491,16 @@ export function getProductDetailProfile(product: ProductDisplayInput): ProductDe
   const family = getProductFamily(product);
   const base = familyProfiles[family];
   const override = sampleOverrides[product.slug] || {};
-  const defaultOverview = [
-    `${productName(product)} is presented as a ${base.primaryKeyword} option for ${base.primaryIndustry}. Its final configuration should be based on the actual material, process position, operating conditions and the technical information available for the requested project.`,
-    `COWIN MAGNET supports selection discussions, OEM/ODM configuration, sourcing coordination, inspection communication and export follow-up for industrial buyers. Product-specific values are confirmed from the selected configuration rather than assumed from a generic catalog description.`
-  ];
-
+  const prompt = (equipmentQuestions as Record<string,string>)[product.slug];
+  const answer = (equipmentAnswers as Record<string,string>)[product.slug];
+  const defaultOverview = [prompt || getProductDisplayName(product), base.selectionNotes[0]];
+  const faqs = override.faqs || base.faqs;
   return {
     ...base,
     ...override,
     overview: override.overview || defaultOverview,
+    faqs: prompt && answer ? [{question:prompt, answer}, ...faqs] : faqs,
+    selectionNotes: prompt ? [prompt, ...base.selectionNotes] : base.selectionNotes,
     contentStatus: override.contentStatus || "template-ready"
   };
 }
@@ -525,5 +531,6 @@ export function productSeoTitle(product: Product) {
 
 export function productSeoDescription(product: Product) {
   const profile = getProductDetailProfile(product);
-  return productMetaDescription(getProductDisplayName(product), profile.primaryIndustry);
+  const question = (equipmentQuestions as Record<string,string>)[product.slug];
+  return question ? getProductDisplayName(product) + ". " + question : productMetaDescription(getProductDisplayName(product), profile.primaryIndustry);
 }
