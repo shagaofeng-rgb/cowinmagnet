@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "steel-clips-bumper-plastic-recycling",
+    "title": "How much bumper plastic leaves with the steel clips?",
+    "excerpt": "A steel clip can pull a piece of bumper into the metal bin. Weigh the plastic that goes with the clips to see what a cleaner plastics stream is costing you.",
+    "seoTitle": "How much bumper plastic leaves with the steel clips?",
+    "seoDescription": "A steel clip can pull a piece of bumper into the metal bin. Weigh the plastic that goes with the clips to see what a cleaner plastics stream is costing you.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-16T09:53:01+08:00",
+    "updatedAt": "2026-12-16T09:53:01+08:00",
+    "id": "editorial-steel-clips-bumper-plastic-recycling",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "A steel clip can pull a piece of bumper into the metal bin. Weigh the plastic that goes with the clips to see what a cleaner plastics stream is costing you.",
+    "createdAt": "2026-12-16T09:53:01+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/steel-clips-bumper-plastic-recycling",
+    "sourceUrl": "https://cehub.jp/en/news-en/turning-bumpers-and-interior-parts-from-end-of-life-vehicles-into-recycled-raw-materials-river-opens-plastic-material-recovery-facility-in-sodegaura/",
+    "sourcePublisher": "Circular Economy Hub Japan",
+    "sourceTitle": "River opens a facility for recycled vehicle plastics in Sodegaura",
+    "sourcePublishedAt": "2026-12-15T12:00:00Z",
+    "sourceFetchedAt": "2026-12-16T09:53:01+08:00",
+    "image": "/editorial/steel-clips-bumper-plastic-recycling.webp",
+    "coverImageAlt": "Steel clip fixed to a bumper fragment beside shredded plastic and an orange conveyor head pulley",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "How much bumper plastic leaves with the steel clips?",
+      "summary": "A steel clip can pull a piece of bumper into the metal bin. Weigh the plastic that goes with the clips to see what a cleaner plastics stream is costing you.",
+      "primaryTopic": "Ferrous clips in automotive plastics",
+      "sections": [
+        {
+          "heading": "Bumpers back into production",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Circular Economy Hub Japan reports that River opened a sorting facility in Sodegaura, Chiba Prefecture, on 1 December. It handles hard plastics from end-of-life vehicles, including bumpers and interior trim."
+            }
+          ]
+        },
+        {
+          "heading": "Why the metal bin deserves a second look",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Two steel clips land in the bin. One is loose. The other still holds a palm-sized piece of bumper that the recycler might have sold."
+            }
+          ]
+        },
+        {
+          "heading": "Follow the attached plastic",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Our first check would be a sample from the metal bin taken over a known interval. Record the weight of the assemblies, then have the sample assessed for the plastic still attached. Keep loose flakes in a separate line on the worksheet."
+            }
+          ]
+        },
+        {
+          "heading": "Check the plastic bin over the same interval",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "During a magnetic head pulley trial, take a matching sample from the plastics stream and check it for steel. Use the same feed batch and time window for both samples."
+            },
+            {
+              "type": "paragraph",
+              "text": "If the plastic meets the buyer’s metal limit but too much polymer ends up with the clips, look at how the bumper breaks up before it reaches the pulley. Changing the separation setting alone may leave the clip and plastic joined."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "Circular Economy Hub Japan",
+          "title": "River opens a facility for recycled vehicle plastics in Sodegaura",
+          "url": "https://cehub.jp/en/news-en/turning-bumpers-and-interior-parts-from-end-of-life-vehicles-into-recycled-raw-materials-river-opens-plastic-material-recovery-facility-in-sodegaura/",
+          "publishedAt": "2026-12-15",
+          "accessedAt": "2026-12-16",
+          "relevanceNote": "Automotive plastics recycling facility in Japan",
+          "editorialSummary": "Circular Economy Hub Japan reports that River opened a sorting facility in Sodegaura, Chiba Prefecture, on 1 December. It handles hard plastics from end-of-life vehicles, including bumpers and interior trim."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the magnetic head pulley",
+        "href": "/en/products/magnetic-head-pulley",
+        "text": "Show us how much plastic remains attached to the recovered steel.",
+        "heading": "Review your conveyor discharge"
+      },
+      "seo": {
+        "metaTitle": "How much bumper plastic leaves with the steel clips?",
+        "metaDescription": "A steel clip can pull a piece of bumper into the metal bin. Weigh the plastic that goes with the clips to see what a cleaner plastics stream is costing you.",
+        "canonicalPath": "/en/news/steel-clips-bumper-plastic-recycling"
+      },
+      "publishedAt": "2026-12-16T09:53:01+08:00",
+      "modifiedAt": "2026-12-16T09:53:01+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Automotive plastics recyclers",
+      "heroImage": {
+        "assetId": "/editorial/steel-clips-bumper-plastic-recycling.webp",
+        "alt": "Steel clip fixed to a bumper fragment beside shredded plastic and an orange conveyor head pulley",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/steel-clips-bumper-plastic-recycling.webp",
+    "coverAlt": "Steel clip fixed to a bumper fragment beside shredded plastic and an orange conveyor head pulley",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/steel-clips-bumper-plastic-recycling",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>Circular Economy Hub Japan reports that River opened a sorting facility in Sodegaura, Chiba Prefecture, on 1 December. It handles hard plastics from end-of-life vehicles, including bumpers and interior trim.</p><h2>Why the metal bin deserves a second look</h2><p>Two steel clips land in the bin. One is loose. The other still holds a palm-sized piece of bumper that the recycler might have sold.</p><p>Our first check would be a sample from the metal bin taken over a known interval. Record the weight of the assemblies, then have the sample assessed for the plastic still attached. Keep loose flakes in a separate line on the worksheet.</p><h2>Check the plastic bin over the same interval</h2><p>During a <a href=\"/en/products/magnetic-head-pulley\"><strong>magnetic head pulley</strong></a> trial, take a matching sample from the plastics stream and check it for steel. Use the same feed batch and time window for both samples.</p><p>If the plastic meets the buyer’s metal limit but too much polymer ends up with the clips, look at how the bumper breaks up before it reaches the pulley. Changing the separation setting alone may leave the clip and plastic joined.</p>"
+  },
+  {
     "slug": "aluminium-bale-contamination-eddy-current",
     "title": "Where did the plastic in the aluminium bale come from?",
     "excerpt": "Compare the aluminium stream at the separator discharge and the baler inlet. The distance between them can explain contamination in the final bale.",
