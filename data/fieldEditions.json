@@ -359,6 +359,25 @@
     "name": "RCDF Oil-Cooled Self-Dumping Electromagnetic Iron Remover",
     "topic": "overband"
   },
+  "optimizing-material-purity-high-intensity-magnetic-separator-design-and-application-criter": {
+    "original": "Optimizing Material Purity: High Intensity Magnetic Separator Design and Application Criteria",
+    "title": "How to test a high-intensity magnetic separator for product purity",
+    "summary": "Check whether a cleaner product comes at the cost of losing saleable material. A useful trial accounts for both discharge streams.",
+    "opening": "A cleaner product sample can look convincing even when the reject bin contains valuable mineral. Before you compare separators, agree on two limits with the buyer. How much contamination can remain in the product? How much useful material can the plant afford to lose?",
+    "product": "hjlh-wet-vertical-ring-high-gradient-magnetic-separator",
+    "name": "HJLH wet vertical ring high gradient magnetic separator",
+    "topic": "minerals",
+    "body": [
+      "## Which stream are you trying to clean?",
+      "For a wet mineral circuit, mark the sampling point on the flowsheet and identify the material you want to recover. In one plant, the magnetic fraction may be the saleable concentrate. In another, it may carry the iron-bearing impurity that lowers the value of the finished product.",
+      "If the feed is dry, tell the supplier whether adding water and drying the product again are practical. For a recycling line with loose steel on a conveyor, first check whether a [self-cleaning overband magnet](/en/products/rcyd-type-permanent-magnet-self-dumping-iron-remover) fits the removal task.",
+      "## What to record during the trial",
+      "Split a representative feed sample into comparable portions. Label each run with the particle-size range, feed rate and, for a slurry, solids concentration. Keep the feed conditions steady while you change one machine setting at a time.",
+      "Collect the feed and both discharge streams over the same interval. Weigh the dry solids and use the same assay method on each sample. If the discharge masses do not account for the feed, check for retained solids or sampling losses before comparing the results.",
+      "## How to compare two supplier reports",
+      "Ask each supplier to show the residual impurity in the saleable fraction and the mass of useful mineral in the reject stream. Compare those results at the required throughput. A report that lists only magnetic field strength leaves both purchasing questions unanswered."
+    ]
+  },
   "optimizing-material-purity-industrial-conveyor-magnetic-separator-selection-criteria": {
     "original": "Optimizing Material Purity: Industrial Conveyor Magnetic Separator Selection Criteria",
     "title": "Choosing a cleaning interval on a conveyor",

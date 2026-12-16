@@ -39,6 +39,16 @@ test("editorial substitutions are scoped to matching imported revisions",()=>{
     }
   }
 });
+test("the purity trial guide replaces unverified case studies only on the imported revision",()=>{
+  const slug="optimizing-material-purity-high-intensity-magnetic-separator-design-and-application-criter";
+  const source={slug,title:editions[slug].original,status:"published",updatedAt:"2026-12-16",content:"This article explains separation.\n\n## Case study\n\nA fictional customer reported excellent results."};
+  const guide=fieldEdition(source);
+  assert.match(guide.content,/both discharge streams/);
+  assert.doesNotMatch(guide.content,/fictional customer|This article/i);
+  assert.match(guide.content,/request-quote\?product=hjlh-wet-vertical-ring-high-gradient-magnetic-separator/);
+  assert.match(guide.content,/products\/rcyd-type-permanent-magnet-self-dumping-iron-remover/);
+  assert.equal(fieldEdition({...source,updatedAt:"2026-12-18"}).content,source.content);
+});
 test("contact and drawing hygiene",()=>{
   for(const v of ["1234","......  ","+44-abc-234","1234567890123456"])assert.equal(validPhone(v),false);
   assert.equal(validPhone("+1 202 555 0105"),true);
