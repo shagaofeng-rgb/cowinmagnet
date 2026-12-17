@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "eddy-current-separator-aluminium-copper-grade",
+    "title": "Does an eddy current separator produce a clean aluminium grade?",
+    "excerpt": "An eddy current separator can recover copper alongside aluminium. A buyer asking for an aluminium grade needs a breakdown of the recovered stream.",
+    "seoTitle": "Does an eddy current separator produce a clean aluminium grade?",
+    "seoDescription": "An eddy current separator can recover copper alongside aluminium. A buyer asking for an aluminium grade needs a breakdown of the recovered stream.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-17T09:17:41+08:00",
+    "updatedAt": "2026-12-17T09:17:41+08:00",
+    "id": "editorial-eddy-current-separator-aluminium-copper-grade",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "An eddy current separator can recover copper alongside aluminium. A buyer asking for an aluminium grade needs a breakdown of the recovered stream.",
+    "createdAt": "2026-12-17T09:17:41+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/eddy-current-separator-aluminium-copper-grade",
+    "sourceUrl": "https://environment.ec.europa.eu/news/commission-adopts-first-non-oecd-non-hazardous-waste-list-2026-12-16_en",
+    "sourcePublisher": "European Commission, Directorate-General for Environment",
+    "sourceTitle": "Commission adopts first list of non-OECD countries that can receive certain non-hazardous waste from the EU under Waste Shipment Regulation",
+    "sourcePublishedAt": "2026-12-16",
+    "sourceFetchedAt": "2026-12-17T09:17:41+08:00",
+    "image": "/editorial/eddy-current-separator-aluminium-copper-grade.webp",
+    "coverImageAlt": "Sorting belt with separate trays of silver-coloured metal pieces and copper samples",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "Does an eddy current separator produce a clean aluminium grade?",
+      "summary": "An eddy current separator can recover copper alongside aluminium. A buyer asking for an aluminium grade needs a breakdown of the recovered stream.",
+      "primaryTopic": "Aluminium grade in mixed non-ferrous metal",
+      "sections": [
+        {
+          "heading": "The European Commission announcement",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On 16 December the European Commission announced its first list of non-OECD countries that can receive certain non-hazardous waste from the EU. For recyclers preparing a sale, the separate commercial question is what their buyer will accept in each load."
+            }
+          ]
+        },
+        {
+          "heading": "What the metal bin contains",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A recycler may label a bin “aluminium” because that is the material the plant wants to sell. A buyer opening the bin might also find pieces of copper. Both metals conduct electricity and both can reach the recovered side of an eddy current separator."
+            }
+          ]
+        },
+        {
+          "heading": "Two percentages from one sample",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Suppose a 100 kg sample from that bin contains 91 kg of aluminium, 6 kg of copper and 3 kg of plastic. The two metals together account for 97% of the sample by mass. The aluminium share is 91%. Those figures answer different questions."
+            }
+          ]
+        },
+        {
+          "heading": "Which figure belongs on the trial sheet?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "For a trial of our Eccentric Eddy Current Separator, we would agree on the buyer’s grade definition first. Then weigh the separated materials in a representative sample and list any pieces that could not be identified."
+            },
+            {
+              "type": "paragraph",
+              "text": "The buyer can compare those weights with the grade in the contract. It cannot establish whether a particular consignment may be shipped. That requires a separate check of the applicable rules for the material and destination."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "European Commission, Directorate-General for Environment",
+          "title": "Commission adopts first list of non-OECD countries that can receive certain non-hazardous waste from the EU under Waste Shipment Regulation",
+          "url": "https://environment.ec.europa.eu/news/commission-adopts-first-non-oecd-non-hazardous-waste-list-2026-12-16_en",
+          "publishedAt": "2026-12-16",
+          "accessedAt": "2026-12-17",
+          "relevanceNote": "Non-OECD destinations for certain EU waste streams",
+          "editorialSummary": "On 16 December the European Commission announced its first list of non-OECD countries that can receive certain non-hazardous waste from the EU. For recyclers preparing a sale, the separate commercial question is what their buyer will accept in each load."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the Eccentric Eddy Current Separator",
+        "href": "/en/products/eccentric-eddy-current-separator",
+        "text": "Which metals count towards the grade in your sales contract?",
+        "heading": "Review the recovered grade"
+      },
+      "seo": {
+        "metaTitle": "Does an eddy current separator produce a clean aluminium grade?",
+        "metaDescription": "An eddy current separator can recover copper alongside aluminium. A buyer asking for an aluminium grade needs a breakdown of the recovered stream.",
+        "canonicalPath": "/en/news/eddy-current-separator-aluminium-copper-grade"
+      },
+      "publishedAt": "2026-12-17T09:17:41+08:00",
+      "modifiedAt": "2026-12-17T09:17:41+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Non-ferrous metals recyclers",
+      "heroImage": {
+        "assetId": "/editorial/eddy-current-separator-aluminium-copper-grade.webp",
+        "alt": "Sorting belt with separate trays of silver-coloured metal pieces and copper samples",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/eddy-current-separator-aluminium-copper-grade.webp",
+    "coverAlt": "Sorting belt with separate trays of silver-coloured metal pieces and copper samples",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/eddy-current-separator-aluminium-copper-grade",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>On 16 December the European Commission announced its first list of non-OECD countries that can receive certain non-hazardous waste from the EU. For recyclers preparing a sale, the separate commercial question is what their buyer will accept in each load.</p><h2>What the metal bin contains</h2><p>A recycler may label a bin “aluminium” because that is the material the plant wants to sell. A buyer opening the bin might also find pieces of copper. Both metals conduct electricity and both can reach the recovered side of an eddy current separator.</p><p>Suppose a 100 kg sample from that bin contains 91 kg of aluminium, 6 kg of copper and 3 kg of plastic. The two metals together account for 97% of the sample by mass. The aluminium share is 91%. Those figures answer different questions.</p><h2>Which figure belongs on the trial sheet?</h2><p>For a trial of our <a href=\"/en/products/eccentric-eddy-current-separator\"><strong>Eccentric Eddy Current Separator</strong></a>, we would agree on the buyer’s grade definition first. Then weigh the separated materials in a representative sample and list any pieces that could not be identified.</p><p>The buyer can compare those weights with the grade in the contract. It cannot establish whether a particular consignment may be shipped. That requires a separate check of the applicable rules for the material and destination.</p>"
+  },
+  {
     "slug": "steel-clips-bumper-plastic-recycling",
     "title": "How much bumper plastic leaves with the steel clips?",
     "excerpt": "A steel clip can pull a piece of bumper into the metal bin. Weigh the plastic that goes with the clips to see what a cleaner plastics stream is costing you.",
