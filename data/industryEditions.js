@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "overband-magnet-steel-check-aluminium-billets",
+    "title": "Where should a recycler sample steel in aluminium scrap?",
+    "excerpt": "A bin of captured steel shows what the magnet collected. Sample the aluminium continuing down the belt to find out what escaped.",
+    "seoTitle": "Where should a recycler sample steel in aluminium scrap?",
+    "seoDescription": "A bin of captured steel shows what the magnet collected. Sample the aluminium continuing down the belt to find out what escaped.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-20T12:37:04+08:00",
+    "updatedAt": "2026-12-20T12:37:04+08:00",
+    "id": "editorial-overband-magnet-steel-check-aluminium-billets",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "A bin of captured steel shows what the magnet collected. Sample the aluminium continuing down the belt to find out what escaped.",
+    "createdAt": "2026-12-20T12:37:04+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/overband-magnet-steel-check-aluminium-billets",
+    "sourceUrl": "https://www.hydro.com/en/global/media/news/2026/hydro-produces-first-aluminium-at-new-recycling-plant-in-spain/",
+    "sourcePublisher": "Hydro",
+    "sourceTitle": "Hydro produces first aluminium at new recycling plant in Spain",
+    "sourcePublishedAt": "2026-12-17",
+    "sourceFetchedAt": "2026-12-20T12:37:04+08:00",
+    "image": "/editorial/overband-magnet-steel-check-aluminium-billets.webp",
+    "coverImageAlt": "A suspended magnet above silver aluminium offcuts with steel fasteners in a separate bin",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "Where should a recycler sample steel in aluminium scrap?",
+      "summary": "A bin of captured steel shows what the magnet collected. Sample the aluminium continuing down the belt to find out what escaped.",
+      "primaryTopic": "Residual steel in aluminium scrap",
+      "sections": [
+        {
+          "heading": "First metal at Torija",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Hydro announced on 17 December that it had produced the first metal at its Torija recycling plant in Spain. The company puts annual capacity at 120,000 tonnes of aluminium extrusion billets."
+            }
+          ]
+        },
+        {
+          "heading": "Look inside the used profiles",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Consider a load of used aluminium profiles with screws still attached. At the end of a shift, the magnet bin may hold plenty of loose screws. A fastener lodged inside a hollow profile can still travel with the aluminium."
+            }
+          ]
+        },
+        {
+          "heading": "The screws that stay attached",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We would have the test team distinguish loose steel from steel still fixed to aluminium. An attached screw presents a different problem because pulling it out of the stream may move the whole profile with it. Weighing only the magnet bin misses both effects."
+            }
+          ]
+        },
+        {
+          "heading": "How to compare two loads",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "For a Permanent Overband Magnetic Separator trial, take matched samples of the incoming material and the aluminium leaving the separation point. Keep the inspection interval and feed source with each sample."
+            },
+            {
+              "type": "paragraph",
+              "text": "A useful report gives the residual steel per tonne of outgoing aluminium and records how much aluminium accompanied the captured steel. These measurements help the recycler judge whether a change in feed preparation is worth a second trial."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "Hydro",
+          "title": "Hydro produces first aluminium at new recycling plant in Spain",
+          "url": "https://www.hydro.com/en/global/media/news/2026/hydro-produces-first-aluminium-at-new-recycling-plant-in-spain/",
+          "publishedAt": "2026-12-17",
+          "accessedAt": "2026-12-20",
+          "relevanceNote": "Torija start of production and annual billet capacity",
+          "editorialSummary": "Hydro announced on 17 December that it had produced the first metal at its Torija recycling plant in Spain. The company puts annual capacity at 120,000 tonnes of aluminium extrusion billets."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the Permanent Overband Magnetic Separator",
+        "href": "/en/products/permanent-overband-magnetic-separator",
+        "text": "Which steel pieces remain attached to your aluminium?",
+        "heading": "Check residual steel"
+      },
+      "seo": {
+        "metaTitle": "Where should a recycler sample steel in aluminium scrap?",
+        "metaDescription": "A bin of captured steel shows what the magnet collected. Sample the aluminium continuing down the belt to find out what escaped.",
+        "canonicalPath": "/en/news/overband-magnet-steel-check-aluminium-billets"
+      },
+      "publishedAt": "2026-12-20T12:37:04+08:00",
+      "modifiedAt": "2026-12-20T12:37:04+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Non-ferrous metals recyclers",
+      "heroImage": {
+        "assetId": "/editorial/overband-magnet-steel-check-aluminium-billets.webp",
+        "alt": "A suspended magnet above silver aluminium offcuts with steel fasteners in a separate bin",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/overband-magnet-steel-check-aluminium-billets.webp",
+    "coverAlt": "A suspended magnet above silver aluminium offcuts with steel fasteners in a separate bin",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/overband-magnet-steel-check-aluminium-billets",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>Hydro announced on 17 December that it had produced the first metal at its Torija recycling plant in Spain. The company puts annual capacity at 120,000 tonnes of aluminium extrusion billets.</p><h2>Look inside the used profiles</h2><p>Consider a load of used aluminium profiles with screws still attached. At the end of a shift, the magnet bin may hold plenty of loose screws. A fastener lodged inside a hollow profile can still travel with the aluminium.</p><p>We would have the test team distinguish loose steel from steel still fixed to aluminium. An attached screw presents a different problem because pulling it out of the stream may move the whole profile with it. Weighing only the magnet bin misses both effects.</p><h2>How to compare two loads</h2><p>For a <a href=\"/en/products/permanent-overband-magnetic-separator\"><strong>Permanent Overband Magnetic Separator</strong></a> trial, take matched samples of the incoming material and the aluminium leaving the separation point. Keep the inspection interval and feed source with each sample.</p><p>A useful report gives the residual steel per tonne of outgoing aluminium and records how much aluminium accompanied the captured steel. These measurements help the recycler judge whether a change in feed preparation is worth a second trial.</p>"
+  },
+  {
     "slug": "eddy-current-separator-aluminium-copper-grade",
     "title": "Does an eddy current separator produce a clean aluminium grade?",
     "excerpt": "An eddy current separator can recover copper alongside aluminium. A buyer asking for an aluminium grade needs a breakdown of the recovered stream.",
