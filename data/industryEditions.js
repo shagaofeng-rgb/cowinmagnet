@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "eddy-current-separator-manual-and-machine-returns",
+    "title": "Should a recycling plant mix two return streams before a separator trial?",
+    "excerpt": "Test each route separately first. A mixed sample can hide which load accounts for most of the aluminium lost at the sorting line.",
+    "seoTitle": "Should a recycling plant mix two return streams before a separator trial?",
+    "seoDescription": "Test each route separately first. A mixed sample can hide which load accounts for most of the aluminium lost at the sorting line.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-21T09:27:26+08:00",
+    "updatedAt": "2026-12-21T09:27:26+08:00",
+    "id": "editorial-eddy-current-separator-manual-and-machine-returns",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "Test each route separately first. A mixed sample can hide which load accounts for most of the aluminium lost at the sorting line.",
+    "createdAt": "2026-12-21T09:27:26+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/eddy-current-separator-manual-and-machine-returns",
+    "sourceUrl": "https://exchangeforchange.co.uk/news/new-collection-partnerships-strengthen-uk-recycling-infrastructure-ahead-of-deposit-return-scheme-launch",
+    "sourcePublisher": "Exchange For Change",
+    "sourceTitle": "New collection partnerships strengthen UK recycling infrastructure ahead of Deposit Return Scheme launch",
+    "sourcePublishedAt": "2026-12-18",
+    "sourceFetchedAt": "2026-12-21T09:27:26+08:00",
+    "image": "/editorial/eddy-current-separator-manual-and-machine-returns.webp",
+    "coverImageAlt": "Flattened aluminium cans and a few bottles travelling on a sorting belt near two collection bins",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "Should a recycling plant mix two return streams before a separator trial?",
+      "summary": "Test each route separately first. A mixed sample can hide which load accounts for most of the aluminium lost at the sorting line.",
+      "primaryTopic": "Eddy current trials for returned beverage containers",
+      "sections": [
+        {
+          "heading": "Two collection contracts",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On 18 December, Exchange For Change announced two appointments for the planned UK deposit return scheme. Smiths News will handle logistics for manual returns across the UK. Biffa will collect returns from reverse vending machines in Wales."
+            }
+          ]
+        },
+        {
+          "heading": "What the collection label leaves out",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "That announcement describes who will collect the containers. It does not tell a plant operator how many cans will arrive flat, nested or still holding liquid."
+            }
+          ]
+        },
+        {
+          "heading": "Photograph both loads",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Suppose the first load arrives loose and the second contains mostly flattened cans. Photograph each as received. After the normal preparation stage, take a second photograph of the material reaching the separator. A change upstream may have removed most of the difference."
+            }
+          ]
+        },
+        {
+          "heading": "When a mixed run makes sense",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "In a trial with our Eccentric Eddy Current Separator, weigh the aluminium in the feed and in each output for both routes. Keep the feed preparation and machine settings the same for the comparison."
+            },
+            {
+              "type": "paragraph",
+              "text": "If one route accounts for most of the missed aluminium, reproduce that result before changing the line. A final run with the expected mix can then show what a typical shift might deliver."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "Exchange For Change",
+          "title": "New collection partnerships strengthen UK recycling infrastructure ahead of Deposit Return Scheme launch",
+          "url": "https://exchangeforchange.co.uk/news/new-collection-partnerships-strengthen-uk-recycling-infrastructure-ahead-of-deposit-return-scheme-launch",
+          "publishedAt": "2026-12-18",
+          "accessedAt": "2026-12-21",
+          "relevanceNote": "UK deposit return collection routes",
+          "editorialSummary": "On 18 December, Exchange For Change announced two appointments for the planned UK deposit return scheme. Smiths News will handle logistics for manual returns across the UK. Biffa will collect returns from reverse vending machines in Wales."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the Eccentric Eddy Current Separator",
+        "href": "/en/products/eccentric-eddy-current-separator",
+        "text": "Which containers come from each route?",
+        "heading": "Compare both collection routes"
+      },
+      "seo": {
+        "metaTitle": "Should a recycling plant mix two return streams before a separator trial?",
+        "metaDescription": "Test each route separately first. A mixed sample can hide which load accounts for most of the aluminium lost at the sorting line.",
+        "canonicalPath": "/en/news/eddy-current-separator-manual-and-machine-returns"
+      },
+      "publishedAt": "2026-12-21T09:27:26+08:00",
+      "modifiedAt": "2026-12-21T09:27:26+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Non-ferrous metals recyclers",
+      "heroImage": {
+        "assetId": "/editorial/eddy-current-separator-manual-and-machine-returns.webp",
+        "alt": "Flattened aluminium cans and a few bottles travelling on a sorting belt near two collection bins",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/eddy-current-separator-manual-and-machine-returns.webp",
+    "coverAlt": "Flattened aluminium cans and a few bottles travelling on a sorting belt near two collection bins",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/eddy-current-separator-manual-and-machine-returns",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>On 18 December, Exchange For Change announced two appointments for the planned UK deposit return scheme. Smiths News will handle logistics for manual returns across the UK. Biffa will collect returns from reverse vending machines in Wales.</p><h2>What the collection label leaves out</h2><p>That announcement describes who will collect the containers. It does not tell a plant operator how many cans will arrive flat, nested or still holding liquid.</p><p>Suppose the first load arrives loose and the second contains mostly flattened cans. Photograph each as received. After the normal preparation stage, take a second photograph of the material reaching the separator. A change upstream may have removed most of the difference.</p><h2>When a mixed run makes sense</h2><p>In a trial with our <a href=\"/en/products/eccentric-eddy-current-separator\"><strong>Eccentric Eddy Current Separator</strong></a>, weigh the aluminium in the feed and in each output for both routes. Keep the feed preparation and machine settings the same for the comparison.</p><p>If one route accounts for most of the missed aluminium, reproduce that result before changing the line. A final run with the expected mix can then show what a typical shift might deliver.</p>"
+  },
+  {
     "slug": "overband-magnet-steel-check-aluminium-billets",
     "title": "Where should a recycler sample steel in aluminium scrap?",
     "excerpt": "A bin of captured steel shows what the magnet collected. Sample the aluminium continuing down the belt to find out what escaped.",
