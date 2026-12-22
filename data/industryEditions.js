@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "wet-magnetic-filter-coolant-sampling-time",
+    "title": "When should a shop sample coolant for a magnetic filter trial?",
+    "excerpt": "A jar skimmed from a quiet sump after an overnight stop can miss the fine metal that circulates during a grinding shift.",
+    "seoTitle": "When should a shop sample coolant for a magnetic filter trial?",
+    "seoDescription": "A jar skimmed from a quiet sump after an overnight stop can miss the fine metal that circulates during a grinding shift.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-22T09:16:35+08:00",
+    "updatedAt": "2026-12-22T09:16:35+08:00",
+    "id": "editorial-wet-magnetic-filter-coolant-sampling-time",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "A jar skimmed from a quiet sump after an overnight stop can miss the fine metal that circulates during a grinding shift.",
+    "createdAt": "2026-12-22T09:16:35+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/wet-magnetic-filter-coolant-sampling-time",
+    "sourceUrl": "https://www.olympiajournal.com/news/story/630845/prab-helps-manufacturers-turn-scrap-coolant-and-wastewater-into-a-2027-profit-line.html",
+    "sourcePublisher": "PRAB via Olympia Journal",
+    "sourceTitle": "PRAB Helps Manufacturers Turn Scrap, Coolant and Wastewater Into a 2027 Profit Line",
+    "sourcePublishedAt": "2026-12-21",
+    "sourceFetchedAt": "2026-12-22T09:16:35+08:00",
+    "image": "/editorial/wet-magnetic-filter-coolant-sampling-time.webp",
+    "coverImageAlt": "Curled metal chips and three coolant samples with different amounts of settled solids",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "When should a shop sample coolant for a magnetic filter trial?",
+      "summary": "A jar skimmed from a quiet sump after an overnight stop can miss the fine metal that circulates during a grinding shift.",
+      "primaryTopic": "Representative coolant samples for wet magnetic filters",
+      "sections": [
+        {
+          "heading": "Coolant and chips in the 2027 budget",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "In a statement dated December 21, PRAB asked manufacturers to review their metal chips, spent coolant and oily wastewater as they prepare their 2027 budgets."
+            }
+          ]
+        },
+        {
+          "heading": "Two jars from one sump",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Suppose a buyer sends a jar skimmed from the top of a quiet sump. An operator takes a second sample from the circulating return during a grinding run. The two samples can look different even when the machine has produced the same part all week."
+            }
+          ]
+        },
+        {
+          "heading": "Time the settling interval",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Write the sampling point, operation and time on each jar. A photograph immediately after collection and another after the same settling interval can help the shop explain the difference."
+            }
+          ]
+        },
+        {
+          "heading": "What belongs in a filter trial",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Before recommending our CLC wet slot magnetic filter, we would ask which solids respond to a magnet. A wet sample may contain abrasive grains and other material that a magnetic stage will leave in circulation."
+            },
+            {
+              "type": "paragraph",
+              "text": "For a comparison, take paired samples at the proposed inlet and outlet under matching production conditions. Record the amount of magnetic material collected between cleanings. That gives the buyer a way to discuss labour as well as fluid quality."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "PRAB via Olympia Journal",
+          "title": "PRAB Helps Manufacturers Turn Scrap, Coolant and Wastewater Into a 2027 Profit Line",
+          "url": "https://www.olympiajournal.com/news/story/630845/prab-helps-manufacturers-turn-scrap-coolant-and-wastewater-into-a-2027-profit-line.html",
+          "publishedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
+          "relevanceNote": "Manufacturing waste stream reviews",
+          "editorialSummary": "In a statement dated December 21, PRAB asked manufacturers to review their metal chips, spent coolant and oily wastewater as they prepare their 2027 budgets."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the CLC wet slot magnetic filter",
+        "href": "/en/products/clc-type-wet-slot-magnetic-filter",
+        "text": "Where on the return line did you take your sample?",
+        "heading": "Plan a coolant trial"
+      },
+      "seo": {
+        "metaTitle": "When should a shop sample coolant for a magnetic filter trial?",
+        "metaDescription": "A jar skimmed from a quiet sump after an overnight stop can miss the fine metal that circulates during a grinding shift.",
+        "canonicalPath": "/en/news/wet-magnetic-filter-coolant-sampling-time"
+      },
+      "publishedAt": "2026-12-22T09:16:35+08:00",
+      "modifiedAt": "2026-12-22T09:16:35+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Machining shops and coolant system designers",
+      "heroImage": {
+        "assetId": "/editorial/wet-magnetic-filter-coolant-sampling-time.webp",
+        "alt": "Curled metal chips and three coolant samples with different amounts of settled solids",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/wet-magnetic-filter-coolant-sampling-time.webp",
+    "coverAlt": "Curled metal chips and three coolant samples with different amounts of settled solids",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/wet-magnetic-filter-coolant-sampling-time",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>In a statement dated December 21, PRAB asked manufacturers to review their metal chips, spent coolant and oily wastewater as they prepare their 2027 budgets.</p><h2>Two jars from one sump</h2><p>Suppose a buyer sends a jar skimmed from the top of a quiet sump. An operator takes a second sample from the circulating return during a grinding run. The two samples can look different even when the machine has produced the same part all week.</p><p>Write the sampling point, operation and time on each jar. A photograph immediately after collection and another after the same settling interval can help the shop explain the difference.</p><h2>What belongs in a filter trial</h2><p>Before recommending our <a href=\"/en/products/clc-type-wet-slot-magnetic-filter\"><strong>CLC wet slot magnetic filter</strong></a>, we would ask which solids respond to a magnet. A wet sample may contain abrasive grains and other material that a magnetic stage will leave in circulation.</p><p>For a comparison, take paired samples at the proposed inlet and outlet under matching production conditions. Record the amount of magnetic material collected between cleanings. That gives the buyer a way to discuss labour as well as fluid quality.</p>"
+  },
+  {
     "slug": "eddy-current-separator-manual-and-machine-returns",
     "title": "Should a recycling plant mix two return streams before a separator trial?",
     "excerpt": "Test each route separately first. A mixed sample can hide which load accounts for most of the aluminium lost at the sorting line.",
