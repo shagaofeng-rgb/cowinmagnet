@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "eddy-current-separator-foil-can-recovery",
+    "title": "Where did the foil go in an aluminium sorting trial?",
+    "excerpt": "When cans make up most of the aluminium by weight, a good overall recovery figure can conceal substantial foil losses.",
+    "seoTitle": "Where did the foil go in an aluminium sorting trial?",
+    "seoDescription": "When cans make up most of the aluminium by weight, a good overall recovery figure can conceal substantial foil losses.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-26T09:14:17+08:00",
+    "updatedAt": "2026-12-26T09:14:17+08:00",
+    "id": "editorial-eddy-current-separator-foil-can-recovery",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "When cans make up most of the aluminium by weight, a good overall recovery figure can conceal substantial foil losses.",
+    "createdAt": "2026-12-26T09:14:17+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/eddy-current-separator-foil-can-recovery",
+    "sourceUrl": "https://worldaerosols.com/news/alupro-christmas-push-aims-to-boost-aerosol-and-foil-recycling/",
+    "sourcePublisher": "World Aerosols",
+    "sourceTitle": "Alupro Christmas push aims to boost aerosol and foil recycling - World Aerosols",
+    "sourcePublishedAt": "2026-12-23",
+    "sourceFetchedAt": "2026-12-26T09:14:17+08:00",
+    "image": "/editorial/eddy-current-separator-foil-can-recovery.webp",
+    "coverImageAlt": "Dented aluminium cans and crumpled foil on a recycling conveyor",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "Where did the foil go in an aluminium sorting trial?",
+      "summary": "When cans make up most of the aluminium by weight, a good overall recovery figure can conceal substantial foil losses.",
+      "primaryTopic": "Foil recovery in an eddy current trial",
+      "sections": [
+        {
+          "heading": "Holiday packaging collections",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On 23 December, World Aerosols covered Alupro’s Christmas recycling campaign for UK councils. The report discussed household packaging ranging from kitchen foil to drinks cans."
+            }
+          ]
+        },
+        {
+          "heading": "Start with the feed weights",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Consider an illustrative trial with 90 kg of can material and 10 kg of foil in the prepared feed. The recovered product contains 85 kg of the can material and 4 kg of foil."
+            }
+          ]
+        },
+        {
+          "heading": "Two recovery figures for the same run",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Combined recovery is 89 kg out of 100 kg, or 89%. For the foil alone the result is 4 kg out of 10 kg, or 40%. The remaining 6 kg of foil deserves a closer look. These figures are a calculation example."
+            }
+          ]
+        },
+        {
+          "heading": "Sample both sides of the split",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "When testing our Eccentric Eddy Current Separator, record how the team prepared the feed and which particle sizes it included. Collect the recovered material and residue over matching intervals, then weigh each packaging type in both streams."
+            },
+            {
+              "type": "paragraph",
+              "text": "If a contract pays for recovered foil, include its recovery as a separate acceptance figure. A single combined percentage can hide the loss that matters most to the buyer."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "World Aerosols",
+          "title": "Alupro Christmas push aims to boost aerosol and foil recycling - World Aerosols",
+          "url": "https://worldaerosols.com/news/alupro-christmas-push-aims-to-boost-aerosol-and-foil-recycling/",
+          "publishedAt": "2026-12-23",
+          "accessedAt": "2026-12-26",
+          "relevanceNote": "Christmas aluminium packaging collection campaign",
+          "editorialSummary": "On 23 December, World Aerosols covered Alupro’s Christmas recycling campaign for UK councils. The report discussed household packaging ranging from kitchen foil to drinks cans."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the Eccentric Eddy Current Separator",
+        "href": "/en/products/eccentric-eddy-current-separator",
+        "text": "Include the feed split by packaging type.",
+        "heading": "Plan an aluminium recovery trial"
+      },
+      "seo": {
+        "metaTitle": "Where did the foil go in an aluminium sorting trial?",
+        "metaDescription": "When cans make up most of the aluminium by weight, a good overall recovery figure can conceal substantial foil losses.",
+        "canonicalPath": "/en/news/eddy-current-separator-foil-can-recovery"
+      },
+      "publishedAt": "2026-12-26T09:14:17+08:00",
+      "modifiedAt": "2026-12-26T09:14:17+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Packaging recyclers and sorting line operators",
+      "heroImage": {
+        "assetId": "/editorial/eddy-current-separator-foil-can-recovery.webp",
+        "alt": "Dented aluminium cans and crumpled foil on a recycling conveyor",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/eddy-current-separator-foil-can-recovery.webp",
+    "coverAlt": "Dented aluminium cans and crumpled foil on a recycling conveyor",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/eddy-current-separator-foil-can-recovery",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>On 23 December, World Aerosols covered Alupro’s Christmas recycling campaign for UK councils. The report discussed household packaging ranging from kitchen foil to drinks cans.</p><h2>Start with the feed weights</h2><p>Consider an illustrative trial with 90 kg of can material and 10 kg of foil in the prepared feed. The recovered product contains 85 kg of the can material and 4 kg of foil.</p><p>Combined recovery is 89 kg out of 100 kg, or 89%. For the foil alone the result is 4 kg out of 10 kg, or 40%. The remaining 6 kg of foil deserves a closer look. These figures are a calculation example.</p><h2>Sample both sides of the split</h2><p>When testing our <a href=\"/en/products/eccentric-eddy-current-separator\"><strong>Eccentric Eddy Current Separator</strong></a>, record how the team prepared the feed and which particle sizes it included. Collect the recovered material and residue over matching intervals, then weigh each packaging type in both streams.</p><p>If a contract pays for recovered foil, include its recovery as a separate acceptance figure. A single combined percentage can hide the loss that matters most to the buyer.</p>"
+  },
+  {
     "slug": "wet-magnetic-filter-coolant-sampling-time",
     "title": "When should a shop sample coolant for a magnetic filter trial?",
     "excerpt": "A jar skimmed from a quiet sump after an overnight stop can miss the fine metal that circulates during a grinding shift.",
