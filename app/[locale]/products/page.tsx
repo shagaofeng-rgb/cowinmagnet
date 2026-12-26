@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { catalogMetadata } from "@/lib/catalogMetadata";
 import { connection } from "next/server";
 import type { Metadata } from "next";
@@ -10,6 +11,10 @@ import { PaginatedProductCatalog, PRODUCTS_PER_PAGE } from "@/components/Paginat
 import { getProductCategoryNamesWithCms, getProductsWithCms } from "@/lib/productCms";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 
+// Metadata and the page need the same published snapshot for this render.
+// Keep locale, filters and pagination outside the shared data read.
+const getRequestCatalog = cache(() => getProductsWithCms());
+
 type PageProps = { params: Promise<{ locale: string }>; searchParams?: Promise<{ category?: string; page?: string; family?: string; q?: string; application?: string; installation?: string }> };
 
 
@@ -17,14 +22,14 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const { locale } = await params;
   const current = isLocale(locale) ? locale : "en";
   const t = getDictionary(current);
-  return catalogMetadata(current, "/products", t.products.seoTitle, t.products.metaDescription, await searchParams, (await getProductsWithCms()).length, PRODUCTS_PER_PAGE);
+  return catalogMetadata(current, "/products", t.products.seoTitle, t.products.metaDescription, await searchParams, (await getRequestCatalog()).length, PRODUCTS_PER_PAGE);
 }
 
 export default async function Page({ params, searchParams }: PageProps) {
   await connection();
   const { locale } = await params;
   const query = await searchParams;
-  const productList = await getProductsWithCms();
+  const productList = await getRequestCatalog();
   const categoryList = await getProductCategoryNamesWithCms(productList);
   const current = (isLocale(locale) ? locale : "en") as Locale;
   const t = getDictionary(current);
