@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/adminAuth";
 import Link from "next/link";
 import { getProductResearchCards } from "@/lib/productResearch";
 
@@ -20,6 +21,7 @@ function confirmed(card) {
 }
 
 export default async function ProductResearchPage({ searchParams }) {
+  await requireAdminSession();
   const cards = await getProductResearchCards();
   const params = await searchParams;
   const totalPages = Math.max(1, Math.ceil(cards.length / PAGE_SIZE));

@@ -1,0 +1,167 @@
+{
+  "es": [
+    [
+      "Ver el artículo original en inglés",
+      "Nota técnica",
+      "Solicitar presupuesto",
+      "Guía de selección"
+    ],
+    [
+      "¿Por qué se pierde papel de aluminio al clasificar latas?",
+      "Una buena recuperación global puede ocultar pérdidas de lámina cuando las latas concentran casi todo el peso.",
+      "En el ejemplo, la alimentación contiene 90 kg de latas y 10 kg de lámina. El producto recuperado contiene 85 kg de latas y 4 kg de lámina. El total es del 89 %, pero solo se recupera el 40 % de la lámina.",
+      "Tome muestras a ambos lados del divisor. Separe la lámina de las latas y pese cada fracción. Si se paga por la lámina, acuerde su recuperación como criterio de aceptación independiente."
+    ],
+    [
+      "¿Cuándo tomar muestras del refrigerante para probar un filtro magnético?",
+      "Una muestra superficial tras una noche de reposo puede dejar fuera los finos metálicos que circulan durante el rectificado.",
+      "Compare una muestra del depósito en reposo con otra durante la producción. Anote el punto de toma, el tiempo de sedimentación y el estado de la máquina.",
+      "Compare entrada y salida bajo las mismas condiciones de trabajo. Pese el material magnético retirado entre limpiezas y registre el trabajo de mantenimiento."
+    ],
+    [
+      "Limpieza automática y retorno del acero a la cinta",
+      "El imán puede captar el acero y devolverlo al producto durante la descarga.",
+      "Marque en planta el borde de la cinta, el final de la banda de descarga y la entrada de la tolva de rechazo. Busque puntos donde una pieza larga se pueda atascar o volver a la cinta.",
+      "Compare alimentación y producto durante el mismo intervalo. Distinga las piezas no captadas de las que se soltaron después. Envíe un plano para revisar el montaje del RCYD."
+    ],
+    [
+      "Cómo elegir un imán permanente para hierro ocasional",
+      "Un perno ocasional y un flujo continuo de acero requieren sistemas de limpieza distintos.",
+      "Registre la frecuencia y el tamaño máximo de las piezas. Para limpiar un imán suspendido manualmente se necesita acceso seguro durante una parada programada.",
+      "Compruebe que se pueda retirar el hierro sin devolverlo al producto. Si la línea no puede parar, reserve espacio para una banda de descarga, el motor y un recipiente independiente."
+    ],
+    ["Cómo revisar un separador suspendido expuesto al polvo y la lluvia","Tras un turno húmedo, compruebe si los finos acumulados en el retorno de la banda dificultan la descarga de acero.","Marque en el plano las salpicaduras, las zonas de polvo y el punto de lavado más cercano. Indique cómo se limpia la instalación y el intervalo de temperaturas ambiente.","Reserve espacio de mantenimiento para el motor y el retorno. Compare la protección del accionamiento con la exposición real antes de elegir la envolvente."]
+  ],
+  "fr": [
+    [
+      "Lire l’original en anglais",
+      "Note technique",
+      "Demander un devis",
+      "Guide de sélection"
+    ],
+    [
+      "Où passent les feuilles d’aluminium lors du tri des canettes ?",
+      "Quand les canettes représentent l’essentiel du poids, une bonne récupération globale peut masquer des pertes de feuilles.",
+      "Dans cet exemple, l’entrée comprend 90 kg de canettes et 10 kg de feuilles. On récupère 85 kg de canettes et 4 kg de feuilles. Le taux global atteint 89 %, contre 40 % pour les feuilles.",
+      "Prélevez des échantillons des deux côtés du séparateur de flux. Pesez chaque fraction. Si les feuilles sont rémunérées, fixez un critère de réception distinct pour leur récupération."
+    ],
+    [
+      "Quand prélever le liquide de coupe pour tester un filtre magnétique ?",
+      "Un prélèvement en surface après une nuit de repos peut manquer les particules fines qui circulent pendant la rectification.",
+      "Comparez un prélèvement au repos et un autre en production. Notez le point de prélèvement, le temps de décantation et le régime de la machine.",
+      "Comparez entrée et sortie à conditions égales. Pesez les matières magnétiques recueillies entre nettoyages et consignez le temps de maintenance."
+    ],
+    [
+      "Aimant autonettoyant et retour de l’acier sur la bande",
+      "Un aimant peut extraire l’acier puis le laisser retomber dans le produit au déchargement.",
+      "Sur le plan, indiquez le bord de la bande, la fin du tapis d’évacuation et l’entrée de la goulotte. Recherchez les points où une pièce longue risque de se coincer ou de rouler vers le produit.",
+      "Comparez alimentation et produit sur la même période. Distinguez les pièces manquées des pièces retombées. Joignez un plan pour étudier le montage du RCYD."
+    ],
+    [
+      "Choisir un aimant permanent pour des ferrailles occasionnelles",
+      "Un boulon isolé et un flux continu d’acier appellent des modes de nettoyage différents.",
+      "Notez la fréquence et la taille maximale des pièces. Le nettoyage manuel d’un aimant suspendu exige un accès sûr pendant un arrêt planifié.",
+      "Vérifiez que le fer peut être évacué sans retomber sur le produit. Sans arrêt possible, prévoyez le tapis d’évacuation, son moteur et un bac séparé."
+    ],
+    ["Aimant suspendu exposé aux poussières, à la pluie et à l’usure","Après un poste humide, vérifiez si les fines accumulées au retour de la bande gênent l’évacuation de l’acier.","Indiquez les projections, les dépôts de poussière et le poste de lavage le plus proche. Décrivez le nettoyage et les températures ambiantes.","Prévoyez l’accès à la motorisation et au retour de bande. Vérifiez la protection de l’entraînement dans ces conditions avant de choisir l’enveloppe."]
+  ],
+  "pt": [
+    [
+      "Ler o original em inglês",
+      "Nota técnica",
+      "Solicitar cotação",
+      "Guia de seleção"
+    ],
+    [
+      "Para onde vai a folha de alumínio na triagem de latas?",
+      "Quando as latas representam a maior parte do peso, a recuperação global pode ocultar perdas de folhas.",
+      "No exemplo, entram 90 kg de latas e 10 kg de folhas. Recuperam-se 85 kg de latas e 4 kg de folhas. O total chega a 89 %, mas apenas 40 % das folhas são recuperadas.",
+      "Amostre os dois lados do divisor. Pese latas e folhas separadamente. Se o contrato remunerar a folha, estabeleça um critério próprio de aceitação."
+    ],
+    [
+      "Quando coletar o fluido de corte para testar um filtro magnético?",
+      "Uma amostra superficial após uma noite de repouso pode deixar de fora os finos metálicos que circulam durante a retificação.",
+      "Compare uma amostra em repouso com outra durante a produção. Registre o ponto de coleta, o tempo de sedimentação e o regime da máquina.",
+      "Compare entrada e saída em condições equivalentes. Pese o material magnético entre limpezas e registre o tempo de manutenção."
+    ],
+    [
+      "Ímã autolimpante e retorno do aço à correia",
+      "O ímã pode retirar aço da alimentação e devolvê-lo ao produto na descarga.",
+      "Marque na planta a borda da correia, o fim da correia de descarga e a entrada da calha. Verifique onde uma peça comprida pode travar ou rolar de volta ao material.",
+      "Compare alimentação e produto no mesmo intervalo. Separe peças não captadas das que caíram após a captação. Envie o desenho para avaliar a instalação do RCYD."
+    ],
+    [
+      "Como escolher um ímã permanente para ferro ocasional",
+      "Um parafuso isolado e um fluxo contínuo de aço pedem formas diferentes de limpeza.",
+      "Registre a frequência e o tamanho máximo das peças. A limpeza manual exige acesso seguro durante uma parada planejada.",
+      "Verifique se é possível retirar o ferro sem devolvê-lo ao produto. Se a linha não puder parar, reserve espaço para correia de descarga, motor e recipiente separado."
+    ],
+    ["Como avaliar um separador suspenso exposto à poeira e à chuva","Após um turno úmido, verifique se os finos acumulados no retorno da correia dificultam a descarga do aço.","Marque respingos, acúmulos de poeira e o ponto de lavagem mais próximo. Descreva o procedimento de limpeza e as temperaturas ambientes.","Reserve acesso ao acionamento e ao retorno da correia. Compare a proteção do motor com a exposição observada antes de escolher o invólucro."]
+  ],
+  "ru": [
+    [
+      "Открыть оригинал на английском",
+      "Техническая заметка",
+      "Запросить предложение",
+      "Руководство по выбору"
+    ],
+    [
+      "Куда уходит фольга при сортировке алюминиевых банок?",
+      "Если основную массу составляют банки, высокое общее извлечение может скрыть потери фольги.",
+      "В расчётном примере в питание поступают 90 кг банок и 10 кг фольги. Извлечено 85 кг банок и 4 кг фольги. Общий показатель составляет 89 %, для фольги отдельно — 40 %.",
+      "Отберите пробы по обе стороны делителя и взвесьте каждую фракцию. Если оплату определяет фольга, согласуйте отдельный критерий её извлечения."
+    ],
+    [
+      "Когда отбирать СОЖ для испытания магнитного фильтра?",
+      "Проба с поверхности после ночного отстоя может не показать мелкие металлические частицы, циркулирующие при шлифовании.",
+      "Сравните пробы из отстойника при простое и в рабочую смену. Запишите место отбора, время отстаивания и режим станка.",
+      "Сравнивайте вход и выход при одинаковой нагрузке. Взвешивайте магнитный материал между очистками и фиксируйте трудозатраты."
+    ],
+    [
+      "Почему сталь возвращается после захвата самоочищающимся магнитом?",
+      "Захваченная сталь может вернуться в поток при разгрузке.",
+      "Отметьте на плане кромку ленты, конец разгрузочной ленты и вход в лоток. Найдите места, где длинная деталь может застрять или скатиться обратно.",
+      "Сравните питание и продукт за одинаковый период. Разделите пропуски при захвате и потери после захвата. Приложите план установки RCYD."
+    ],
+    [
+      "Как выбрать постоянный магнит для редких стальных включений?",
+      "Для отдельных болтов и непрерывного потока стали нужны разные системы очистки.",
+      "Запишите частоту и максимальный размер включений. Для ручной очистки нужен безопасный доступ во время плановой остановки.",
+      "Проверьте, не упадёт ли сталь обратно при очистке. При непрерывной работе предусмотрите разгрузочную ленту, привод и отдельный сборник."
+    ],
+    ["Как учесть пыль, осадки и износ подвесного сепаратора","После влажной смены проверьте, не мешают ли мелкие частицы на возвратной ветви разгрузке стали.","Отметьте на плане брызги, скопления пыли и ближайшую точку мойки. Опишите способ очистки и диапазон температур воздуха.","Оставьте доступ к приводу и возвратной ветви. Сопоставьте защиту привода с фактическими условиями перед выбором корпуса."]
+  ],
+  "ar": [
+    [
+      "قراءة الأصل بالإنجليزية",
+      "مذكرة فنية",
+      "طلب عرض سعر",
+      "دليل الاختيار"
+    ],
+    [
+      "أين تذهب رقائق الألومنيوم عند فرز العلب؟",
+      "عندما تشكل العلب معظم الوزن، قد تخفي نسبة الاسترداد الإجمالية المرتفعة فقدان الرقائق.",
+      "في مثال توضيحي تدخل 90 كغ من العلب و10 كغ من الرقائق. يُسترد 85 كغ من العلب و4 كغ من الرقائق. يبلغ الاسترداد الإجمالي 89٪ بينما يبلغ استرداد الرقائق 40٪ فقط.",
+      "خذ عينات من جانبي مقسّم التدفق وزِن كل فئة على حدة. إذا ارتبط السعر بالرقائق فحدّد معيار قبول مستقلًا لاستردادها."
+    ],
+    [
+      "متى نأخذ عينة سائل التبريد لاختبار مرشح مغناطيسي؟",
+      "قد لا تظهر الجسيمات المعدنية الدقيقة المتداولة أثناء التجليخ في عينة سطحية بعد توقف ليلي.",
+      "قارن عينة من الحوض الساكن بأخرى أثناء الإنتاج. دوّن موضع السحب وزمن الترسيب وحالة تشغيل الآلة.",
+      "قارن المدخل والمخرج في ظروف تشغيل متماثلة. زِن المادة المغناطيسية المجمعة بين عمليتي تنظيف وسجّل وقت الصيانة."
+    ],
+    [
+      "عودة الفولاذ إلى السير بعد التقاطه بمغناطيس ذاتي التنظيف",
+      "قد يرفع المغناطيس الفولاذ من التغذية ثم يعيده إلى المنتج عند التفريغ.",
+      "حدّد حافة السير ونهاية سير التفريغ ومدخل مزلق الرفض في المخطط. راجع المواضع التي قد تعلق فيها قطعة طويلة أو تتدحرج عائدة إلى المنتج.",
+      "قارن التغذية والمنتج في الفترة نفسها. افصل القطع التي لم تُلتقط عن التي سقطت بعد التقاطها. أرسل المخطط لمراجعة تركيب RCYD."
+    ],
+    [
+      "اختيار مغناطيس دائم عند وجود الحديد بصورة متقطعة",
+      "تختلف طريقة تنظيف مسمار عابر عن طريقة التعامل مع تدفق مستمر من الفولاذ.",
+      "سجّل تكرار القطع وأكبر أبعادها. يتطلب التنظيف اليدوي وصولًا آمنًا أثناء توقف مخطط.",
+      "تأكد من إمكانية إزالة الحديد من دون إعادته إلى المنتج. عند تعذر إيقاف الخط خصص مساحة لسير التفريغ والمحرك وحاوية منفصلة."
+    ],
+    ["فحص الفاصل المعلّق في ظروف الغبار والمطر والتآكل","بعد وردية رطبة تحقّق مما إذا كانت الدقائق المتراكمة عند رجوع السير تعيق تفريغ الفولاذ.","حدّد على الرسم مناطق الرذاذ وتراكم الغبار وأقرب نقطة غسل. اشرح طريقة التنظيف ونطاق درجة حرارة الجو.","اترك مساحة لصيانة المحرك ومسار رجوع السير. قارن حماية وحدة التشغيل بالظروف الفعلية قبل اختيار الغلاف."]
+  ]
+}

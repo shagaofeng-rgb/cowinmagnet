@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/adminAuth";
 import { BarList, MetricCard } from "@/components/admin/AdminWidgets";
 import AdminDateRangeFilter from "@/components/admin/AdminDateRangeFilter";
 import { getAdminDateRange } from "@/lib/adminDateRange";
@@ -10,6 +11,7 @@ export const metadata = {
 };
 
 export default async function SearchConsolePage({ searchParams }) {
+  await requireAdminSession();
   const range = getAdminDateRange(await searchParams);
   const rangeKey = `${range.preset}:${range.startInput}:${range.endInput}`;
   const [data, sitemapResult] = await Promise.all([

@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/adminAuth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { readAnalyticsVisitorJourney } from "@/lib/analyticsStore";
@@ -32,6 +33,7 @@ function eventLabel(event) {
 }
 
 export default async function VisitorDetailPage({ params, searchParams }) {
+  await requireAdminSession();
   const { visitorId } = await params;
   const query = await searchParams;
   const id = String(visitorId || "").trim();

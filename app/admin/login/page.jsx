@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import AdminPasswordField from "@/components/admin/AdminPasswordField";
-import { getConfiguredAdminEmail } from "@/lib/adminAccountStore";
 import { isAdminAuthConfigured } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
@@ -46,7 +45,7 @@ export default async function AdminLoginPage({ searchParams }) {
         <form className="admin-login-form" action="/api/admin/login" method="post">
           <label>
             登录邮箱
-            <input name="email" type="email" defaultValue={getConfiguredAdminEmail()} required />
+            <input name="email" type="email" autoComplete="username" required />
           </label>
           <AdminPasswordField />
           <button type="submit" disabled={!configured}>

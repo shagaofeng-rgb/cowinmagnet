@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/adminAuth";
 import { listInquirySubmissions } from "@/lib/inquiryStore";
 import { safeSitePath } from "@/lib/siteUrlSafety";
 import AdminDateRangeFilter from "@/components/admin/AdminDateRangeFilter";
@@ -77,6 +78,7 @@ function Pagination({ params, page, totalPages, total, pageSize }) {
 }
 
 export default async function AdminInquiriesPage({ searchParams }) {
+  await requireAdminSession();
   const params = await searchParams;
   const range = getAdminDateRange(params, { allowAll: true, defaultPreset: "all" });
   const query = String(params?.q || "");

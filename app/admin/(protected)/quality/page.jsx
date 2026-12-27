@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { qualityRows } from "@/lib/qualityDesk";
-import { readAnalyticsEvents } from "@/lib/analyticsStore";
-import { inquiryMetrics } from "@/lib/inquiryStore";
+import { readConversionTotals } from "@/lib/analyticsDatabase";
+import { inquiryMetrics, readInquiryConversions } from "@/lib/inquiryStore";
 import { getAdminDateRange } from "@/lib/adminDateRange";
 import AdminDateRangeFilter from "@/components/admin/AdminDateRangeFilter";
 import { requireAdminSession } from "@/lib/adminAuth";
@@ -9,19 +9,19 @@ import { requireAdminSession } from "@/lib/adminAuth";
 export const dynamic = "force-dynamic";
 export const metadata = {title:"内容与参数审核 | COWIN MAGNET"};
 const tabs={products:"产品与参数",articles:"文章审核",history:"修订记录",conversion:"转化分析"};
-const labels={view_product:"查看产品",select_product:"选择产品",start_equipment_selection:"开始选型",complete_equipment_selection:"提交选型",click_request_quote:"点击报价",start_form:"开始填表",submit_form_success:"表单保存成功",submit_form_error:"提交失败",download_datasheet:"下载资料",click_whatsapp:"WhatsApp 点击",click_email:"邮件点击"};
+const labels={view_product:"查看产品",select_product:"选择产品",start_equipment_selection:"开始选型",complete_equipment_selection:"提交选型",click_request_quote:"点击报价",start_form:"开始填表",submit_form_attempt:"尝试提交",form_invalid_email:"联系方式校验",form_invalid_phone:"电话格式校验",form_invalid_consent:"未勾选同意",form_invalid_attachmentNote:"图纸链接校验",form_invalid_name:"姓名校验",form_invalid_message:"需求校验",form_invalid_other:"其他校验",submit_form_success:"客户端成功回执",submit_form_error:"提交失败",download_datasheet:"下载资料",click_whatsapp:"WhatsApp 点击",click_email:"邮件点击"};
 async function Conversions({params}){
   const range=getAdminDateRange(params,{defaultPreset:"month"});
-  const [events,stats]=await Promise.all([readAnalyticsEvents({...range,limit:20000}).catch(()=>null),inquiryMetrics(range).catch(()=>null)]);
-  const rows=events?.filter(e=>new Date(e.timestamp)>=range.startDate && new Date(e.timestamp)<=range.endDate);
-  const count=k=>rows?rows.filter(e=>e.type===k).length:null;
+  const [rows,stats]=await Promise.all([
+    readInquiryConversions(range).then(leads => readConversionTotals(range,[...new Set(leads.map(l=>l.sessionId).filter(Boolean))])).catch(()=>null),
+    inquiryMetrics(range).catch(()=>null)
+  ]);
+  const count=k=>rows ? (rows[k]?.n ?? 0) : null;
   const rate=(end,start)=>start&&end!=null?(100*end/start).toFixed(1)+"%":"—";
-  const products=rows?.filter(e=>e.type==="view_product"&&e.sessionId);
-  const sessions=new Set(products?.map(r=>r.sessionId));
-  const leads=new Set(rows?.filter(e=>e.type==="submit_form_success"&&sessions.has(e.sessionId)).map(e=>e.sessionId));
-  const metrics=[["客户询盘",stats?.total],["有效询盘",stats?.qualified],["已报价及成交",stats?.quoted],["独立联系人",stats?.contacts],["AI 搜索来源询盘",stats?.ai],["AI 搜索有效询盘",stats?.aiQualified],["AI 搜索浏览",rows?.filter(e=>e.type==="page_view"&&[e.channel,e.attribution?.sessionTouch?.channel].includes("ai_search")).length],["表单完成率",rate(count("submit_form_success"),count("start_form"))],["产品访问会话转化率",rate(leads.size,sessions.size)],...Object.entries(labels).map(([key,label])=>[label,count(key)])];
-  return <><AdminDateRangeFilter range={range}/><div className="quality-metrics">{metrics.map(([k,v])=><div key={k}>{k}<strong>{v??"未配置"}</strong></div>)}</div>
-    {events?.length>=20000 && <p>已达到本次事件读取上限，请缩小日期范围。</p>}
+  const metrics=[["客户询盘",stats?.total],["有效询盘",stats?.qualified],["已报价及成交",stats?.quoted],["独立联系人",stats?.contacts],["AI 搜索来源询盘",stats?.ai],["AI 搜索有效询盘",stats?.aiQualified],["AI 搜索浏览",rows ? rows.page_view?.ai ?? 0 : null],["表单完成率",rate(rows?.start_form?.converted, rows?.start_form?.sessions)],["产品访问会话转化率",rate(rows?.view_product?.converted,rows?.view_product?.sessions)],...Object.entries(labels).map(([key,label])=>[label,count(key)])];
+  return <><AdminDateRangeFilter range={range}/><div className="quality-metrics">{metrics.map(([k,v])=><div key={k}>{k}<strong>{v??"—"}</strong></div>)}</div>
+    {(!rows || !stats) && <p role="alert">部分统计暂不可用，请刷新重试。</p>}
+    {rows && <details><summary>抓取监测</summary><p>自动抓取页面浏览量 {rows.page_view?.automatic ?? 0}</p></details>}
     <Link href="/admin/search-console">搜索词及页面表现 →</Link></>;
 }
 export default async function QualityPage({searchParams}){

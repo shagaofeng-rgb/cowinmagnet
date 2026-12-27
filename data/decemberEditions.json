@@ -1,0 +1,142 @@
+{
+  "selection-criteria-for-durable-overband-magnetic-separators-in-harsh-environments": {
+    "revision": "2026-12-26T04:00:03.518Z",
+    "original": "Selection Criteria for Durable Overband Magnetic Separators in Harsh Environments",
+    "title": "Checking an overband installation for dust, rain and wear",
+    "product": "permanent-overband-magnetic-separator",
+    "topic": "overband",
+    "opening": "Walk the proposed discharge route after a wet shift. Fine material can collect around the belt return and restrict the space available for rejected steel.",
+    "summary": "Document water exposure, abrasive dust and access around the discharge belt before comparing permanent overband layouts.",
+    "body": [
+      "## Record exposure at the actual mounting point",
+      "Mark splash zones, dust accumulation and the nearest washdown point on the layout. Tell the supplier how the site is cleaned and what the ambient temperature range is.",
+      "Show the maintenance space for the drive and the belt return. Review the specified protection of the drive against the recorded conditions before agreeing on the enclosure."
+    ]
+  },
+  "optimizing-material-purity-with-self-cleaning-magnetic-separators-in-processing-plants": {
+    "revision": "2026-12-25T04:00:03.583Z",
+    "original": "Optimizing Material Purity with Self-Cleaning Magnetic Separators in Processing Plants",
+    "title": "Self-cleaning magnets and the return of captured steel",
+    "product": "rcyd-type-permanent-magnet-self-dumping-iron-remover",
+    "topic": "overband",
+    "opening": "A self-cleaning magnet can lift steel out of the feed and still return it to the product. Trace the discharge path before increasing magnetic strength.",
+    "summary": "A self-cleaning magnet can lift steel out of the feed and still return it to the product. Trace the discharge path before increasing magnetic strength.",
+    "body": [
+      "## Check the discharge side",
+      "On a plan view, mark the belt edge, the end of the discharge belt and the mouth of the reject chute. Look for a path that lets a long piece bridge the chute or roll back onto the feed.",
+      "Compare the incoming feed and the downstream product over the same interval. Keep separate counts for pieces missed at pickup and pieces dropped after pickup."
+    ]
+  },
+  "selection-criteria-for-advanced-permanent-magnetic-separators-in-industrial-applications": {
+    "revision": "2026-12-24T04:00:02.588Z",
+    "original": "Selection Criteria for Advanced Permanent Magnetic Separators in Industrial Applications",
+    "title": "Choosing a permanent magnet for intermittent tramp iron",
+    "product": "rcyb-type-permanent-magnet-manual-iron-remover",
+    "topic": "overband",
+    "opening": "A conveyor with occasional bolts needs a different cleaning arrangement from a stream carrying steel throughout a shift. Record both the frequency and the largest piece.",
+    "summary": "A conveyor with occasional bolts needs a different cleaning arrangement from a stream carrying steel throughout a shift. Record both the frequency and the largest piece.",
+    "body": [
+      "## Decide how to clear collected iron",
+      "A manually cleaned suspended magnet needs safe access during a planned stop. Check whether the collected load can be removed without dropping steel back into the material.",
+      "If production cannot stop for cleaning, compare a discharge belt. Allow space for its drive and a separate collection bin."
+    ]
+  },
+  "heavy-duty-overband-magnetic-separator-selection-and-installation-guidelines": {
+    "revision": "2026-12-23T04:00:02.730Z",
+    "original": "Heavy Duty Overband Magnetic Separator: Selection and Installation Guidelines",
+    "title": "Planning clearance for a heavy-duty overband magnet",
+    "product": "rcdd-type-self-cooling-self-dumping-electromagnetic-iron-remover",
+    "topic": "overband",
+    "opening": "An overband layout needs room above the highest load and beside the belt. A cross-belt unit may fit above the conveyor but leave no clear route for rejected steel.",
+    "summary": "An overband layout needs room above the highest load and beside the belt. A cross-belt unit may fit above the conveyor but leave no clear route for rejected steel.",
+    "body": [
+      "## Check the section and plan together",
+      "Mark the highest recurring load, the belt trough and the proposed distance from the magnet face to the belt. Include nearby steel beams and walkways on the drawing.",
+      "For an electromagnetic unit, include the available power supply, operating schedule and location of the control panel. Confirm supports and service access with the site engineer."
+    ]
+  },
+  "custom-manufacturing-considerations-for-dry-magnetic-separators": {
+    "revision": "2026-12-19T04:02:23.192Z",
+    "original": "Custom Manufacturing Considerations for Dry Magnetic Separators",
+    "title": "Dry drum design for uneven feed",
+    "product": "dry-drum-magnetic-separator",
+    "topic": "minerals",
+    "opening": "A narrow stream at the centre of a wide drum concentrates the load on a small part of the working surface. Check distribution before specifying a larger drum.",
+    "summary": "A narrow stream at the centre of a wide drum concentrates the load on a small part of the working surface. Check distribution before specifying a larger drum.",
+    "body": [
+      "## Describe how the feed spreads",
+      "Measure the feed across the drum face. Identify where damp fines cling to the chute and where coarse particles bounce across the splitter.",
+      "Submit dry and damp samples separately. Compare both discharge streams by size fraction and record misplaced material in each."
+    ]
+  },
+  "optimizing-material-purity-with-custom-magnetic-separators": {
+    "revision": "2026-12-22T04:00:02.322Z",
+    "original": "Optimizing Material Purity with Custom Magnetic Separators",
+    "title": "Custom magnetic grids for powder transfer points",
+    "product": "magnetic-grid",
+    "topic": "engineering",
+    "opening": "A grid at a powder transfer point changes the open area in the chute. A cohesive powder may bridge between the bars even when the nominal chute size appears adequate.",
+    "summary": "A grid at a powder transfer point changes the open area in the chute. A cohesive powder may bridge between the bars even when the nominal chute size appears adequate.",
+    "body": [
+      "## Check flow and cleaning access",
+      "Provide a section through the chute with the normal flow direction and the space for withdrawing the grid. Include any flanges that limit this movement.",
+      "During a trial, record both the iron retained on the bars and any product held back between them. Review the condition of the powder after a full cleaning cycle."
+    ]
+  },
+  "heavy-duty-rare-earth-magnetic-separator-selection-and-application-guidelines": {
+    "revision": "2026-12-21T04:00:04.333Z",
+    "original": "Heavy Duty Rare Earth Magnetic Separator: Selection and Application Guidelines",
+    "title": "Evaluating rare-earth magnetic bars in abrasive material",
+    "product": "permanent-filter-bar-magnetic-neodymium-rod",
+    "topic": "engineering",
+    "opening": "A high surface reading on a rare-earth bar does not describe the distance between a contaminant and the working surface. First map where the material passes the bar.",
+    "summary": "A high surface reading on a rare-earth bar does not describe the distance between a contaminant and the working surface. First map where the material passes the bar.",
+    "body": [
+      "## Separate wear checks from pickup checks",
+      "Describe abrasion, peak product temperature and cleaning chemicals for the sleeve review. Agree where to inspect the sleeve for wear and how to record its condition.",
+      "Use a representative feed sample to compare pickup at different positions. Keep the feed rate and contaminant size consistent across trials."
+    ]
+  },
+  "magnetic-separator-oem-selection-criteria-for-mining-operations": {
+    "revision": "2026-12-18T04:00:25.727Z",
+    "original": "Magnetic Separator OEM Selection Criteria for Mining Operations",
+    "title": "Specifying a wet drum trial for a mining OEM",
+    "product": "wet-drum-magnetic-separator",
+    "topic": "minerals",
+    "opening": "Two wet drum offers can quote the same solids throughput but require different tank layouts. Send each bidder the same slurry conditions and collection targets.",
+    "summary": "Two wet drum offers can quote the same solids throughput but require different tank layouts. Send each bidder the same slurry conditions and collection targets.",
+    "body": [
+      "## Set a common test basis",
+      "Report dry solids in tonnes per hour and slurry flow in cubic metres per hour. Identify the magnetic mineral and give the size distribution of the sample.",
+      "Request separate assays for the feed, concentrate and tailings. Review the mass balance before comparing recovery between suppliers."
+    ]
+  },
+  "magnetic-separator-oem-selection-criteria-and-material-compatibility-guidelines": {
+    "revision": "2026-12-17T04:00:22.888Z",
+    "original": "Magnetic Separator OEM: Selection Criteria and Material Compatibility Guidelines",
+    "title": "Checking material compatibility in magnetic filter orders",
+    "product": "cyg-wet-pipeline-magnetic-filter",
+    "topic": "engineering",
+    "opening": "A liquid filter specification must cover the process fluid and the cleaning cycle. Temperatures and chemical exposure can differ considerably between the two.",
+    "summary": "A liquid filter specification must cover the process fluid and the cleaning cycle. Temperatures and chemical exposure can differ considerably between the two.",
+    "body": [
+      "## List the wetted parts",
+      "Identify the housing, seals, magnetic sleeves and pipe connections on the drawing. Send both operating conditions and cleaning conditions for the materials review.",
+      "Confirm the space for removing the magnetic assembly. Ask for a pressure loss check at the expected flow and viscosity before fixing the pipe layout."
+    ]
+  },
+  "magnetic-separator-selection-criteria-for-industrial-applications": {
+    "revision": "2026-12-20T04:00:18.561Z",
+    "original": "Magnetic Separator Selection Criteria for Industrial Applications",
+    "title": "When a conveyor needs a plate electromagnet",
+    "product": "rcdb-type-self-cooling-plate-electromagnetic-iron-remover",
+    "topic": "overband",
+    "opening": "A suspended plate electromagnet can suit a line with occasional ferrous contamination and planned cleaning stops. The decision depends on the production schedule as well as the working gap.",
+    "summary": "A suspended plate electromagnet can suit a line with occasional ferrous contamination and planned cleaning stops. The decision depends on the production schedule as well as the working gap.",
+    "body": [
+      "## Define the cleaning window",
+      "List the expected steel pieces and how often they arrive. Show where captured metal will be collected during a planned, isolated cleaning stop.",
+      "Compare the downtime of manual cleaning with the space required by a self-discharging belt. Record the excitation supply and duty requirements for either electromagnetic arrangement."
+    ]
+  }
+}

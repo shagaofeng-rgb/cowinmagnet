@@ -1,3 +1,4 @@
+import { reading } from "@/components/ReaderEdition";
 import { connection } from "next/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -24,16 +25,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // Non-English shells are intentionally available to visitors but have not
   // completed editorial review for search. They must never override the
   // locale layout's noindex policy with article-level index metadata.
+  const local = reading(current,post);
   const indexable = current === defaultLocale && isIndexableBlog(post);
   return {
-    title: post.seoTitle,
-    description: post.metaDescription,
+    title: local?.title || post.seoTitle,
+    description: local?.excerpt || post.metaDescription,
     keywords: post.keywords,
     alternates: !indexable ? {canonical:absoluteUrl("/"+current+"/blog/"+post.slug)} : localizedPageAlternates(current, `/blog/${post.slug}`),
     robots: indexable ? undefined : { index: false, follow: true },
     openGraph: {
-      title: post.seoTitle,
-      description: post.metaDescription,
+      title: local?.title || post.seoTitle,
+      description: local?.excerpt || post.metaDescription,
       url: absoluteUrl(`/${current}/blog/${post.slug}`),
       images: [post.image],
       type: "article"

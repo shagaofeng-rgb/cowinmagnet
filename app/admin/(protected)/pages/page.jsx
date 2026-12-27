@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/adminAuth";
 import AdminDateRangeFilter from "@/components/admin/AdminDateRangeFilter";
 import { AdminPagesRealtime } from "@/components/admin/AdminRealtimePanels";
 import { getAdminDateRange } from "@/lib/adminDateRange";
@@ -9,6 +10,7 @@ export const metadata = {
 };
 
 export default async function PagesPerformancePage({ searchParams }) {
+  await requireAdminSession();
   const range = getAdminDateRange(await searchParams);
   const rangeKey = `${range.preset}:${range.startInput}:${range.endInput}`;
   const data = await getAnalyticsSnapshot(range);

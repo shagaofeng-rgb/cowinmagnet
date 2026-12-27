@@ -28,7 +28,7 @@ function isControlledMedia(src: string) {
 function DocumentImage({ src, alt }: { src: string; alt: string }) {
   const imageSrc = brandedImageUrl(src);
   if (!isControlledMedia(imageSrc)) return null;
-  if (/^https?:\/\//i.test(imageSrc) || imageSrc.startsWith("/api/")) return <img src={imageSrc} alt={alt} loading="lazy" />;
+  if (/^https?:\/\//i.test(imageSrc) || imageSrc.startsWith("/api/")) return <Image unoptimized src={imageSrc} width={980} height={620} style={{height:"auto",maxWidth:"100%"}} alt={alt} loading="lazy" />;
   return <Image src={imageSrc} alt={alt} width={920} height={560} />;
 }
 

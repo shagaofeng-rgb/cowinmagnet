@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/adminAuth";
 import Link from "next/link";
 import { getNewsOperationsDashboard } from "@/lib/newsOperations";
 
@@ -18,6 +19,7 @@ function publicationLabel(status) {
 }
 
 export default async function NewsOperationsPage() {
+  await requireAdminSession();
   let dashboard = null;
   try {
     dashboard = await getNewsOperationsDashboard();

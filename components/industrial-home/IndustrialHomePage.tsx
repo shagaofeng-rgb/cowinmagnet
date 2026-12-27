@@ -18,6 +18,15 @@ import { getDictionary, localizeHref, type Locale } from "@/lib/i18n";
 import { getIndustrialHomeCopy, industrialTechnologyLabels } from "@/lib/industrialHomeLocale";
 import { getPublicUi } from "@/lib/publicUi";
 
+const sourceSizes: Record<string,[number,number]> = {
+  overband:[1440,644], drum:[620,367], pulley:[540,383], filter:[445,397], detector:[738,504],
+  "magnetic-principle":[630,394], eddy:[610,407], recycling:[1536,1024], mining:[1672,941],
+  "cement-aggregate":[914,386], food:[914,386]
+};
+function dimensions(key: string) {
+  const size = sourceSizes[key];
+  return {width:size[0],height:size[1],style:{position:"absolute" as const,inset:0,width:"100%",height:"100%"}};
+}
 const technologies = [
   { role: "magnetic-principle", slug: equipment[0].slug, icon: Magnet },
   { role: "drum", slug: equipment[1].slug, icon: Cylinder },
@@ -100,7 +109,7 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
             <div className="cowin-home-device-frame">
               <MagneticFieldVisual />
               <Link className="cowin-home-hero-machine" href={featuredPath} data-home-event="product_click" data-home-value={featured.slug}>
-                <Image src={`${asset}/${featured.role}.webp`} alt={copy.equipmentNames[0]} fill preload sizes="(max-width: 767px) 94vw, (max-width: 1440px) 57vw, 840px" />
+                <Image src={`${asset}/${featured.role}.webp`} alt={copy.equipmentNames[0]} {...dimensions(featured.role)} preload sizes="(max-width: 767px) 94vw, (max-width: 1440px) 57vw, 840px" />
                 <svg className="cowin-home-suspension" viewBox="0 0 1440 644" fill="none" aria-hidden="true" focusable="false">
                   <path id="cowin-home-lift-lines" d="M492 -350L343 96 M748 -350L855 26 M689 -350L476 293 M949 -350L1142 178" />
                   <use href="#cowin-home-lift-lines" stroke="#263f4e" strokeWidth="6" />
@@ -146,7 +155,7 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
               {technologies.map(({ role, slug, icon: Icon }, index) => catalogue.has(slug) && (
                 <Link className="cowin-home-tech-panel" key={role} href={path(`/products/${slug}`)} data-home-event="technology_select" data-home-value={role}>
                   <div className={`cowin-home-tech-image cowin-home-tech-image-${role}`}>
-                    <Image src={`${asset}/${role}.webp`} alt={copy.techNames[index]} fill sizes="(max-width: 900px) 45vw, (max-width: 1199px) 22vw, 17vw" loading="lazy" />
+                    <Image src={`${asset}/${role}.webp`} alt={copy.techNames[index]} {...dimensions(role)} sizes="(max-width: 900px) 45vw, (max-width: 1199px) 22vw, 17vw" loading="lazy" />
                   </div>
                   <div className="cowin-home-tech-caption">
                     <Icon size={26} strokeWidth={1.55} aria-hidden="true" />
@@ -174,7 +183,7 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
               <li className={`cowin-home-stage-item cowin-home-stage-${role}`} key={slug}>
                 <Link href={path(`/products/${slug}`)} data-home-event="product_click" data-home-value={slug}>
                   <div className="cowin-home-stage-image">
-                    <Image src={`${asset}/${role}.webp`} alt={copy.equipmentNames[index]} fill sizes={index === 0 ? "(max-width: 767px) 91vw, (max-width: 1199px) 42vw, 29vw" : "(max-width: 767px) 45vw, 23vw"} loading="lazy" />
+                    <Image src={`${asset}/${role}.webp`} alt={copy.equipmentNames[index]} {...dimensions(role)} sizes={index === 0 ? "(max-width: 767px) 91vw, (max-width: 1199px) 42vw, 29vw" : "(max-width: 767px) 45vw, 23vw"} loading="lazy" />
                   </div>
                   <span>{copy.equipmentNames[index]}{"\u00a0"}<ArrowUpRight size={17} aria-hidden="true" /></span>
                 </Link>
@@ -188,6 +197,14 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
               <span>{ui.homeCategories[index + 1]}</span><small>{familyCounts.get(family)}</small>
             </Link>
           ))}
+        </nav>
+        <nav className="cowin-home-container equipment-shortcuts" aria-label={ui.catalog}>
+          {[
+            ["RCYD", "rcyd-type-permanent-magnet-self-dumping-iron-remover"],
+            ["RCDB", "rcdb-type-self-cooling-plate-electromagnetic-iron-remover"],
+            ["RCDD", "rcdd-type-self-cooling-self-dumping-electromagnetic-iron-remover"],
+            [({en:"Wet drum",es:"Tambor húmedo",fr:"Tambour humide",ru:"Мокрый барабан",pt:"Tambor a úmido",ar:"الأسطوانة الرطبة"})[locale],"wet-drum-magnetic-separator"]
+          ].map(([label, slug]) => <Link key={slug} prefetch={false} href={path("/products/"+slug)}>{label} <ArrowUpRight size={15} aria-hidden /></Link>)}
         </nav>
       </section>
 
@@ -203,7 +220,7 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
                 <li key={id}>
                   <Link href={href} className="cowin-home-industry" data-home-event="industry_select" data-home-value={id}>
                     {/* The wide originals fill tall scenes. Size them for the covered height as well. */}
-                    <Image src={image} alt={name} fill sizes="(max-width: 580px) 680px, 900px" loading="lazy" />
+                    <Image src={image} alt={name} {...dimensions(id)} sizes="(max-width: 580px) 94vw, (max-width: 1024px) 48vw, 25vw" loading="lazy" />
                     <div className="cowin-home-industry-info">
                       <Icon size={32} strokeWidth={1.5} aria-hidden="true" />
                       <h3>{name}</h3>
@@ -227,7 +244,7 @@ export function IndustrialHomePage({ locale }: { locale: Locale }) {
             <Link className="cowin-home-button cowin-home-button-glow" href={path("/factory")}>{locale==="en" ? "Review OEM options" : copy.engineering[2]} <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <figure className="cowin-home-blueprint">
-            <Image src={`${asset}/${featured.role}-principle.webp`} alt={copy.equipmentNames[0]} fill sizes="(max-width: 767px) 92vw, (max-width: 1199px) 44vw, 35vw" loading="lazy" />
+            <Image src={`${asset}/${featured.role}-principle.webp`} alt={copy.equipmentNames[0]} width={820} height={367} style={{position:"absolute",inset:0,width:"100%",height:"100%"}} sizes="(max-width: 767px) 92vw, (max-width: 1199px) 44vw, 35vw" loading="lazy" />
             <figcaption>{copy.illustration}</figcaption>
           </figure>
           <form className="cowin-home-selector" method="get" action={selectionPath} aria-labelledby="cowin-home-selector-title"

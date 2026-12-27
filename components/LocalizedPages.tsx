@@ -1,3 +1,4 @@
+import { ReaderEdition, reading } from "@/components/ReaderEdition";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, CheckCircle2, ClipboardCheck, Factory, Globe2, Magnet, Recycle, Wheat, Workflow, Headphones, Mail, MapPin, MessageCircle, Phone, Settings, ShieldCheck, Truck, Wrench } from "lucide-react";
@@ -209,10 +210,10 @@ export function LocalizedApplicationsPage({ locale }: { locale: Locale }) {
 
 const industryIcons = [Recycle, Magnet, Factory, Wheat];
 const industryHeadlines: Record<string, string> = {
-  recycling: "Recover metal. Protect your recycling line.",
+  recycling: "Magnetic separators for recycling lines",
   mining: "Protect your process. Review mineral separation.",
   "cement-aggregate": "Remove tramp iron before it interrupts your line.",
-  food: "Control ferrous contamination in flowing materials."
+  food: "Magnetic separators for the food industry"
 };
 
 export function LocalizedIndustriesPage({ locale }: { locale: Locale }) {
@@ -292,6 +293,23 @@ export function LocalizedApplicationDetailPage({ locale, application }: { locale
         <Link href={"/en/engineering#" + ({mining:"minerals",recycling:"recycling",food:"detection"}[application.industrySlug] || "overband")}>Review selection questions →</Link>
         <a href="/engineering/site-survey.csv" download>Download the site survey · CSV</a>
       </nav>}
+      {english && application.industrySlug === "food" && <section className="inner-process-band">
+        <h2>Where can metal enter the food line?</h2>
+        <p>For free-flowing grain, inspect the drop before the mill. A <Link href="/en/products/magnetic-grid">magnetic grid</Link> can intercept ferrous fragments. With flour or sticky powders, check whether material builds up between the bars and whether the grid can be withdrawn for cleaning.</p>
+        <p>For a closed liquid line, compare a <Link href="/en/products/cyg-wet-pipeline-magnetic-filter">pipeline filter</Link> against the flow, pressure and cleaning cycle. For other metals, assess a <Link href="/en/products/dls-type-window-metal-detector">detector and reject system</Link> separately. Confirm material contact requirements for your process before ordering.</p>
+        <Link href="/en/request-quote?product=magnetic-grid">Request a grid review with your chute dimensions →</Link>
+      </section>}
+      {english && application.industrySlug === "recycling" && <section className="inner-process-band">
+        <h2>Recover steel first, then assess aluminium</h2>
+        <p>After shredding, check whether the steel is loose or still attached to plastic. Record the maximum burden depth under the overband. A <Link href="/en/products/magnetic-head-pulley">magnetic head pulley</Link> can help assess steel near the belt at discharge.</p>
+        <p>For separated aluminium, compare foil and rigid cans in different size fractions. Weigh the target metal in both the recovered stream and the residue when testing an <Link href="/en/products/eccentric-eddy-current-separator">eddy current separator</Link>.</p>
+        <Link href="/en/engineering#recycling">Plan the sorting trial →</Link>
+      </section>}
+      {application.industrySlug === "mining" && <section id="coal" className="inner-process-band">
+        <h2>{{en:"Coal conveyor protection",es:"Protección de cintas de carbón",fr:"Protection des convoyeurs de charbon",pt:"Proteção de transportadores de carvão",ru:"Защита угольных конвейеров",ar:"حماية سيور نقل الفحم"}[locale]}</h2>
+        <p>{{en:"Before the crusher or a power plant transfer point, measure the loaded belt width, peak bed depth and available overhead clearance. Specify site dust requirements and the route for discharged iron.",es:"Antes de la trituradora o del punto de transferencia en la central, mida el ancho de la cinta, el espesor máximo de la carga y el espacio superior. Indique los requisitos relativos al polvo y la descarga del hierro.",fr:"Avant le concasseur ou le transfert en centrale, relevez la largeur de bande, l’épaisseur maximale du lit et la hauteur libre. Précisez les contraintes liées aux poussières et le trajet du fer extrait.",pt:"Antes do britador ou da transferência na usina, meça a largura da correia, a altura máxima da camada e a folga superior. Informe os requisitos relativos à poeira e à descarga do ferro.",ru:"Перед дробилкой или узлом перегрузки на электростанции измерьте ширину ленты, максимальную толщину слоя и свободную высоту. Укажите требования по пыли и путь отвода железа.",ar:"قبل الكسارة أو نقطة التحويل في محطة الطاقة، قِس عرض السير وأقصى سمك لطبقة الفحم والخلوص العلوي. حدّد متطلبات الغبار ومسار تفريغ الحديد."}[locale]}</p>
+        <Link href={localizeHref("/products/rcdd-type-self-cooling-self-dumping-electromagnetic-iron-remover",locale)}>RCDD →</Link>
+      </section>}
       <ProductSearchEntry locale={locale} path={`/industries/${application.industrySlug}`} />
       <section><h2>{t.applications.recommended}</h2><div className="product-grid inner-category-grid">{related.map((product) => <LocalizedProductCard key={product.slug} product={product} locale={locale} />)}</div></section>
       {english ? <>
@@ -380,7 +398,10 @@ export function LocalizedBlogListPage({ locale, posts, categories = [], selected
     if (page > 1) params.set("page", String(page));
     return `${localizeHref("/blog", locale)}${params.size ? `?${params}` : ""}`;
   };
-  const card = (post: BlogPost, lead = false) => <InnerArticleCard key={post.slug} href={localizeHref(`/blog/${post.slug}`, locale)} title={post.title} category={post.category} excerpt={post.excerpt} image={post.image} date={post.publishedAt} action={t.common.readArticle} featured={lead} priority={lead} />;
+  const card = (post: BlogPost, lead = false) => {
+    const local=reading(locale,post);
+    return <InnerArticleCard key={post.slug} href={localizeHref(`/blog/${post.slug}`, locale)} lang={local?.locale} title={local?.title || post.title} category={local?.category || post.category} excerpt={local?.excerpt || post.excerpt} image={post.image} date={post.publishedAt} action={t.common.readArticle} featured={lead} priority={lead} />;
+  };
   return <InnerPage locale={locale} title={t.nav.blog} variant="blog">
     <PageHero eyebrow={labels.technicalGuides} title={locale === "en" ? "Practical insights for better separation" : t.blog.h1} description={t.blog.description} image={products.find((item) => item.slug === "suspended-permanent-magnetic-separator")?.image} imageAlt={t.products.heroAlt} mediaStyle="equipment" primaryHref="" compact />
     <div className="inner-container inner-stack">
@@ -400,6 +421,8 @@ export function LocalizedBlogDetailPage({ locale, post }: { locale: Locale; post
   const t = getDictionary(locale);
   const ui = getPublicUi(locale);
   const articleLabels = getArticleLabels(locale);
+  const local=reading(locale,post);
+  if(local) return <ReaderEdition entry={local} section="blog" parent={t.nav.blog} image={post.image} date={post.publishedAt}/>;
   const indexable = isIndexableBlog(post);
   const relatedInternalLinks = indexable ? getStaticInternalLinkSuggestions({ type: "blog", slug: post.slug, limit: 5 }) : [];
   const publicContent = stripLegacyEditorialSections(post.content);

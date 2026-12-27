@@ -44,4 +44,34 @@ try{
   assert.equal(original.payload.salesEvents,undefined);
   assert.equal(original.payload.productModel,"RCYD");
   console.log("PASS rollback preserves original inquiry");
+  const analytics=await import("../../lib/analyticsDatabase.js");
+  const range={startDate:new Date("2020-01-01"),endDate:new Date("2040-01-01")};
+  assert.equal((await store.readInquiryConversions(range)).length,1);
+  await analytics.readDatabaseEvents(range);
+  await db.exec(`
+    INSERT INTO analytics_events(id,type,visitor_id,session_id,page,event_time,payload)
+    SELECT 'sample-'||n,'page_view','v'||(n%91),'s'||n,'/en',now()-n*interval '1 second',
+      CASE WHEN n=1 THEN '{"userAgent":"Googlebot"}' WHEN n=2 THEN '{"isTest":true}' WHEN n=3 THEN '{"operatorTraffic":true}' ELSE '{}' END::jsonb
+    FROM generate_series(1,20008) n`);
+  const totalsByType=await analytics.readConversionTotals(range,["s4"]);
+  assert.equal(totalsByType.page_view.n,20005);
+  assert.equal(totalsByType.page_view.automatic,1);
+  assert.equal(totalsByType.page_view.converted,1);
+  const views=await analytics.readDatabaseEvents({...range,report:true});
+  assert.equal(views.length,20005);
+  assert.equal(new Set(views.map(v=>v.visitorId)).size,91);
+  assert.equal((await analytics.readDatabaseVisitorHistory({visitorIds:["v1"]})).length>=1,true);
+  console.log("PASS full range aggregation 20008 events, 20005 eligible page views, 91 visitors, 1 converted session");
+  const cms=await import("../../lib/cmsStore.js");
+  await db.exec("CREATE TABLE cms_items(type text,slug text,published_at timestamptz,created_at timestamptz,payload jsonb)");
+  for(const status of ["published","draft","offline","archived","private","deleted"]){
+    await db.query("INSERT INTO cms_items(type,slug,payload) VALUES ('blog',$1,$2)",[status,JSON.stringify({slug:status,status,content:"Detailed text"})]);
+  }
+  assert.equal((await cms.getPublicCmsCards("blog")).length,1);
+  assert.equal((await cms.getPublicCmsCards("blog","published"))[0].content,"Detailed text");
+  assert.equal((await cms.getPublicCmsCards("blog","draft")).length,0);
+  await db.exec("ALTER TABLE cms_items RENAME TO cms_unavailable");
+  assert.equal((await cms.getPublicCmsCards("blog")).length,1);
+  await assert.rejects(cms.getPublicCmsCards("news"));
+  console.log("PASS CMS projections, draft isolation, last good read and cold outage");
 }finally{await db.close();}

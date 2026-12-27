@@ -1,3 +1,4 @@
+import { reading } from "@/components/ReaderEdition";
 import { connection } from "next/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -22,11 +23,12 @@ export async function generateMetadata({ params }: NewsPageProps): Promise<Metad
   const document: any = getArticleDocument(post);
   const visibility = assessNewsContent(post);
   const indexable = locale === defaultLocale && visibility.indexable;
-  const sourceTitle = document.seo.metaTitle || document.title;
+  const local=reading(locale,post);
+  const sourceTitle = local?.title || document.seo.metaTitle || document.title;
   const title = pageTitleForTemplate(sourceTitle);
-  const description = document.seo.metaDescription || document.summary;
+  const description = local?.excerpt || document.seo.metaDescription || document.summary;
   const image = brandedImageUrl(document.seo.ogImageAssetId || document.heroImage?.assetId || post.coverImage || "");
-  return { title, description, robots: indexable ? { index: true, follow: true } : { index: false, follow: true }, alternates: indexable ? localizedPageAlternates(locale, "/news/" + post.slug) : { canonical: "/" + locale + "/news/" + post.slug }, openGraph: { title: document.seo.ogTitle || sourceTitle, description: document.seo.ogDescription || description, url: absoluteUrl(`/${locale}/news/${post.slug}`), ...(image ? { images: [absoluteUrl(image)] } : {}), type: "article" }, twitter: { title: document.seo.ogTitle || sourceTitle, description: document.seo.ogDescription || description, ...(image ? { images: [absoluteUrl(image)] } : {}) } };
+  return { title, description, robots: indexable ? { index: true, follow: true } : { index: false, follow: true }, alternates: indexable ? localizedPageAlternates(locale, "/news/" + post.slug) : { canonical: "/" + locale + "/news/" + post.slug }, openGraph: { title: local?.title || document.seo.ogTitle || sourceTitle, description: local?.excerpt || document.seo.ogDescription || description, url: absoluteUrl(`/${locale}/news/${post.slug}`), ...(image ? { images: [absoluteUrl(image)] } : {}), type: "article" }, twitter: { title: local?.title || document.seo.ogTitle || sourceTitle, description: local?.excerpt || document.seo.ogDescription || description, ...(image ? { images: [absoluteUrl(image)] } : {}) } };
 }
 
 export default async function LocalizedNewsDetailPage({ params }: NewsPageProps) {
@@ -34,7 +36,7 @@ export default async function LocalizedNewsDetailPage({ params }: NewsPageProps)
   const { locale: rawLocale, slug } = await params;
   if (!isLocale(rawLocale)) notFound();
   const locale: Locale = rawLocale;
-  const [post, posts, categories] = await Promise.all([getNewsPost(slug), getNewsPosts(), getNewsCategories()]);
+  const [post, posts, categories] = await Promise.all([getNewsPost(slug), getNewsPosts({cards:true}), getNewsCategories()]);
   if (!post) notFound();
   return <NewsDetailView post={post} posts={posts} categories={categories} locale={locale} visualVariant="interior" />;
 }

@@ -94,3 +94,22 @@ body:has(.quote-form :is(input,textarea,select):focus) :is(.product-mobile-actio
 
 .inner-page .product-reading { display:flex; flex-wrap:wrap; align-items:center; column-gap:24px; margin-block:14px 24px; }
 .inner-page .product-reading a { font-weight:650; color:#86e9f7; display:flex; align-items:center; min-height:44px; padding:6px 0; text-decoration:underline; text-underline-offset:5px; }
+
+/* Equipment index, field checks and shortcut navigation */
+.mobile-site-nav > .mobile-catalog[open] { grid-column:1/-1; min-width:0; }
+.site-header .mobile-site-nav { align-items:start; align-content:start; }
+.mobile-site-nav .mobile-catalog a { overflow-wrap:anywhere; }
+.equipment-directory { padding-block:clamp(20px,4vw,56px); }
+.equipment-directory details { border-bottom:1px solid #6ecae14d; }
+.equipment-directory summary { padding:17px 4px; font-weight:650; cursor:pointer; }
+.equipment-directory summary span { color:inherit; opacity:.8; }
+.equipment-directory ul { list-style:none; padding:0; margin:6px 0 20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr)); gap:8px; }
+.equipment-directory a, .equipment-shortcuts a { min-height:46px; display:flex; align-items:center; padding:10px 14px; border:1px solid #5da4b55e; border-radius:6px; line-height:1.45; overflow-wrap:anywhere; }
+.equipment-shortcuts { display:grid; grid-template-columns:repeat(4,1fr); padding-block:16px 24px; gap:10px; }
+.equipment-shortcuts a { justify-content:center; gap:10px; color:#a6f7ff; background:#0c2535; font-weight:650; }
+.equipment-directory a:is(:focus-visible,:hover),.equipment-shortcuts a:is(:focus-visible,:hover) { border-color:#18c4de; text-decoration:underline; }
+.selection-evidence { border-inline-start:3px solid #11b4cb; padding:12px clamp(14px,3vw,26px); margin:16px 0 24px; background:#238a9e0e; line-height:1.65; }
+.selection-evidence dt { font-weight:700; margin-top:10px; }
+.selection-evidence dd { margin:0; }
+.selection-evidence a,.inner-process-band p a { text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:720px){ .equipment-shortcuts {grid-template-columns:repeat(2,1fr);} .equipment-shortcuts a{font-size:14px;padding:8px;} }

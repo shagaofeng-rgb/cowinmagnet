@@ -1,4 +1,4 @@
-import { getPublicCmsItems } from "../lib/cmsStore.js";
+import { getPublicCmsItems, getPublicCmsCards } from "../lib/cmsStore.js";
 import { generatedNewsPosts as legacyNewsPosts } from "./generatedNews.js";
 import { isNewsVisibleInListings } from "../lib/newsContentPolicy.js";
 
@@ -357,8 +357,8 @@ async function getLegacyNewsPosts() {
     });
 }
 
-export async function getAllNewsPosts() {
-  const [uploadedNews, legacyNews] = await Promise.all([getPublicCmsItems("news"), getLegacyNewsPosts()]);
+export async function getAllNewsPosts({cards = false, slug = null} = {}) {
+  const [uploadedNews, legacyNews] = await Promise.all([cards || slug ? getPublicCmsCards("news", slug) : getPublicCmsItems("news"), getLegacyNewsPosts()]);
   const merged = [
     ...uploadedNews.map((post) => {
       const directCoverImage = directLegacyImageUrl(post.coverImage || "");
@@ -385,17 +385,17 @@ export async function getAllNewsPosts() {
   return [...bySlug.values()].sort((a, b) => new Date(b.publishedAt || b.createdAt) - new Date(a.publishedAt || a.createdAt));
 }
 
-export async function getNewsPosts() {
-  return (await getAllNewsPosts()).filter(isNewsVisibleInListings);
+export async function getNewsPosts({cards = false} = {}) {
+  return (await getAllNewsPosts({cards})).filter(isNewsVisibleInListings);
 }
 
 export async function getNewsPost(slug) {
-  const posts = await getAllNewsPosts();
+  const posts = await getAllNewsPosts({slug});
   return posts.find((post) => post.slug === slug);
 }
 
 export async function getNewsCategories() {
-  const [uploadedNews, legacyNews] = await Promise.all([getPublicCmsItems("news"), getLegacyNewsPosts()]);
+  const [uploadedNews, legacyNews] = await Promise.all([getPublicCmsCards("news"), getLegacyNewsPosts()]);
   const map = new Map(newsCategories.map((category) => [category.slug, category]));
 
   [...uploadedNews, ...legacyNews].forEach((post) => {

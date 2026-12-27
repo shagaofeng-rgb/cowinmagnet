@@ -12,6 +12,20 @@ import { selectionCopy } from "@/lib/selectionCopy";
 import { inquiryLabels, validPhone, validDrawingLink } from "@/lib/contactRules";
 import { catalogLabels } from "@/lib/interiorLocale";
 
+function submissionId() {
+  if (typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+  const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 15) | 64;
+  bytes[8] = (bytes[8] & 63) | 128;
+  return Array.from(bytes, (v, i) => ([4, 6, 8, 10].includes(i) ? "-" : "") + v.toString(16).padStart(2, "0")).join("");
+}
+
+function trackForm(type: string) {
+  try {
+    (window as Window & { __cowinTrackEvent?: (type: string) => void }).__cowinTrackEvent?.(type);
+  } catch { /* Optional analytics must never affect a quote. */ }
+}
+
 export type ProductInquiryContext = {
   name: string;
   slug?: string;
@@ -85,7 +99,7 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
       }
       const fields = JSON.stringify(payload);
       if (previousAttempt.current?.fields !== fields) {
-        previousAttempt.current = { fields, key: window.crypto.randomUUID() };
+        previousAttempt.current = { fields, key: submissionId() };
       }
       payload.submissionKey = previousAttempt.current.key;
       payload.phone = payload.phone || payload.whatsapp || "";
@@ -107,7 +121,7 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
       const trackingIdentity = getClientTrackingIdentity();
       payload.visitorId = trackingIdentity.visitorId;
       payload.sessionId = trackingIdentity.sessionId;
-      const metaEventId = "lead-" + window.crypto.randomUUID();
+      const metaEventId = "lead-" + payload.submissionKey;
       payload.metaEventId = metaEventId;
       try {
         const ids = window.__cowinMetaBrowserIds?.();
@@ -115,6 +129,7 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
         payload.metaFbc = ids?.fbc || "";
       } catch { /* Tracking is optional. */ }
 
+      trackForm("submit_form_attempt");
       const response = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -137,7 +152,7 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
       previousAttempt.current = null;
       setStatus(response.ok ? (result?.deliveryStatus === "sent" ? "success" : "recorded") : "error");
     } catch {
-      (window as typeof window & { __cowinTrackEvent?: (type: string) => void }).__cowinTrackEvent?.("submit_form_error");
+      trackForm("submit_form_error");
       setStatus("error");
     } finally {
       inFlight.current = false;
@@ -145,7 +160,10 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
   }
 
   return (
-    <form method="post" onSubmit={submit} onInput={event => {
+    <form method="post" onSubmit={submit} onInvalidCapture={event => {
+      const field = (event.target as HTMLInputElement).name;
+      trackForm("form_invalid_" + (["email","phone","consent","name","message","attachmentNote"].includes(field) ? field : "other"));
+    }} onInput={event => {
       const input = event.target;
       if (input instanceof HTMLInputElement) input.setCustomValidity("");
       const email = event.currentTarget.elements.namedItem("email");
@@ -313,7 +331,7 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
         <p className="form-success" role="status" aria-live="polite">{ui.recorded}</p>
       )}
       {status === "error" && (
-        <p className="form-error" role="alert">{ui.error}</p>
+        <p className="form-error" role="alert">{ui.error} <a href="mailto:info@cowinmagnet.com">info@cowinmagnet.com</a></p>
       )}
     </form>
   );

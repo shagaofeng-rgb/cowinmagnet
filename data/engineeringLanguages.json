@@ -1,0 +1,707 @@
+{
+  "es": {
+    "ui": [
+      "Guía de selección de equipos magnéticos",
+      "Compare equipos, prepare una prueba con su material y descargue las fichas de medición.",
+      "Inicio",
+      "Comparar dos equipos",
+      "Equipo",
+      "Función",
+      "Qué comparar",
+      "Prever",
+      "Condiciones de aplicación",
+      "Glosario de ensayos",
+      "Preparar la visita técnica",
+      "Datos de planta",
+      "Registro de ensayo",
+      "Los ejemplos sirven para planificar la prueba. Confirme las especificaciones con un plano revisado y ensayos de su material.",
+      "Solicitar presupuesto"
+    ],
+    "headers": [
+      "Imanes para cintas",
+      "Detección industrial de metales",
+      "Reciclaje y recuperación de aluminio",
+      "Minería y tratamiento de minerales",
+      "Planos y presupuesto"
+    ],
+    "links": [
+      "Separador permanente RCYD",
+      "Detector de túnel DLS",
+      "Separador por corrientes de Foucault",
+      "Tambores por vía húmeda",
+      "Polea magnética"
+    ],
+    "terms": [
+      "Capa de material",
+      "Material transportado por la cinta. Mida su espesor en el punto previsto de separación.",
+      "Distancia de trabajo",
+      "Distancia entre dos referencias definidas del separador y la carga.",
+      "Recuperación",
+      "Fracción del material objetivo de entrada que llega a la salida elegida.",
+      "Ley",
+      "Proporción del componente deseado en un producto.",
+      "Abertura",
+      "Sección libre para la cinta y la carga.",
+      "Hierro intruso",
+      "Hierro o acero no deseado en el material."
+    ],
+    "options": [
+      [
+        "Imán permanente suspendido",
+        "Captar hierro",
+        "Distancia y pieza enterrada",
+        "Acceso para la limpieza"
+      ],
+      [
+        "Electroimán suspendido",
+        "Captar hierro mediante excitación",
+        "Distancia, servicio y alimentación",
+        "Refrigeración y descarga"
+      ],
+      [
+        "Detector de túnel",
+        "Señalar el paso de metal",
+        "Abertura cargada y probetas",
+        "Parada o rechazo independiente"
+      ],
+      [
+        "Separador por corrientes de Foucault",
+        "Recuperar metales no ferrosos conductores",
+        "Tamaños y residuos",
+        "Extracción previa del hierro"
+      ],
+      [
+        "Tambor húmedo",
+        "Recuperar minerales magnéticos de la pulpa",
+        "Sólidos, ley y colas",
+        "Balance de agua y cuba"
+      ]
+    ],
+    "topics": [
+      [
+        "¿Permanente o electromagnético?",
+        "Compare la captación a igual distancia. El electroimán requiere alimentación y refrigeración adecuadas. Considere el motor de limpieza en ambos casos.",
+        "¿Qué piezas hay que captar?",
+        "Registre forma, orientación, frecuencia y profundidad. Ensaye por separado una chapa superficial y un perno junto a la cinta.",
+        "¿Cómo medir la altura?",
+        "Acote la distancia de la cara activa a la cinta y la holgura sobre la carga máxima.",
+        "¿Transversal o longitudinal?",
+        "El montaje transversal exige descarga lateral. En línea, trace la trayectoria a la salida de la polea.",
+        "¿Limpieza manual o automática?",
+        "Para hierro ocasional valore paradas programadas. Si es frecuente, reserve espacio para la banda de descarga."
+      ],
+      [
+        "¿Qué detector sirve?",
+        "Indique sección cargada, tipo de cinta y metales a detectar.",
+        "¿Dónde probar plásticos?",
+        "Ensaye escamas representativas en condiciones normales de humedad y carga.",
+        "¿Qué abertura hace falta?",
+        "Dibuje el perfil máximo con margen para oscilaciones de la cinta.",
+        "¿El detector retira metal?",
+        "Emite una señal. Defina por separado la parada o el rechazo.",
+        "¿Cómo validar la detección?",
+        "Registre metal, tamaño, posición y profundidad de cada probeta y la velocidad de línea."
+      ],
+      [
+        "¿Cómo preparar el ensayo?",
+        "Retire el hierro y distribuya una muestra representativa en una capa uniforme.",
+        "¿Cómo medir la recuperación?",
+        "Pese el aluminio en ambas salidas. Un recipiente más pesado puede contener más impurezas.",
+        "¿Y el acero en plástico?",
+        "Tras la trituración, distinga acero libre del que sigue unido al plástico.",
+        "¿Qué cambia al lavar PEBD?",
+        "Separe las etapas húmedas y secas y mida los mayores aglomerados de película.",
+        "¿Por qué separar por tamaño?",
+        "El papel de aluminio y las piezas compactas siguen trayectorias distintas. Registre cada fracción."
+      ],
+      [
+        "¿Qué tambor probar?",
+        "Compare flujo concurrente, contracorriente y semicontracorriente con la misma muestra.",
+        "¿Cómo describir la mena?",
+        "Identifique minerales magnéticos y liberación por tamaños. Distinga protección de equipos y concentración.",
+        "¿Cómo comparar pulpas?",
+        "Indique sólidos en masa, caudal y granulometría. El agua cambia el volumen tratado.",
+        "¿Vía seca o húmeda?",
+        "En seco registre humedad, polvo y grumos. En húmedo, agua disponible y sedimentación.",
+        "¿Dónde instalarlo?",
+        "Trace trituración, cribado, molienda y retornos. Marque concentrado y rechazo."
+      ],
+      [
+        "¿Basta el ancho de cinta?",
+        "Añada sección cargada, velocidad, artesa y altura máxima habitual.",
+        "¿Por qué importa el espesor?",
+        "El acero del fondo está más lejos del imán. Incluya esa posición en la prueba.",
+        "¿Qué debe mostrar el plano?",
+        "En planta y alzado indique soportes, acero cercano, alimentación, descarga y acceso.",
+        "¿Cómo redactar requisitos?",
+        "Indique unidad, intervalo de operación y método de aceptación para cada requisito.",
+        "¿Qué enviar para cotizar?",
+        "Material, objetivo, caudal, metal, espacio disponible y un croquis."
+      ]
+    ]
+  },
+  "fr": {
+    "ui": [
+      "Guide de sélection des équipements magnétiques",
+      "Comparez les appareils, préparez un essai sur votre matière et téléchargez les fiches de relevé.",
+      "Accueil",
+      "Comparer deux équipements",
+      "Appareil",
+      "Fonction",
+      "Critères",
+      "À prévoir",
+      "Conditions d’utilisation",
+      "Termes du rapport d’essai",
+      "Préparer une visite technique",
+      "Relevé sur site",
+      "Compte rendu d’essai",
+      "Ces exemples servent à préparer les essais. Confirmez les caractéristiques sur plan validé et avec votre matière.",
+      "Demander un devis"
+    ],
+    "headers": [
+      "Aimants pour convoyeurs",
+      "Détection industrielle des métaux",
+      "Recyclage et récupération de l’aluminium",
+      "Mines et traitement des minerais",
+      "Plans et devis"
+    ],
+    "links": [
+      "Séparateur permanent RCYD",
+      "Détecteur à tunnel DLS",
+      "Séparateur à courants de Foucault",
+      "Tambours par voie humide",
+      "Poulie magnétique"
+    ],
+    "terms": [
+      "Lit de matière",
+      "Matière transportée par la bande. Mesurez son épaisseur au point de séparation prévu.",
+      "Distance de travail",
+      "Distance entre deux repères définis sur le séparateur et le flux.",
+      "Récupération",
+      "Part de la matière ciblée en entrée retrouvée à la sortie choisie.",
+      "Teneur",
+      "Proportion du constituant recherché dans un produit.",
+      "Ouverture",
+      "Passage libre pour la bande et sa charge.",
+      "Ferrailles parasites",
+      "Fer ou acier indésirable dans le flux."
+    ],
+    "options": [
+      [
+        "Aimant permanent suspendu",
+        "Capter le fer",
+        "Distance et témoin enfoui",
+        "Accès pour le nettoyage"
+      ],
+      [
+        "Électroaimant suspendu",
+        "Capter le fer par excitation",
+        "Distance, service et alimentation",
+        "Refroidissement et évacuation"
+      ],
+      [
+        "Détecteur à tunnel",
+        "Signaler le passage de métal",
+        "Ouverture en charge et témoins",
+        "Arrêt ou éjection séparée"
+      ],
+      [
+        "Séparateur à courants de Foucault",
+        "Récupérer les métaux non ferreux conducteurs",
+        "Granulométrie et résidus",
+        "Extraction préalable du fer"
+      ],
+      [
+        "Tambour humide",
+        "Récupérer les minéraux magnétiques de la pulpe",
+        "Débit solide, teneur et rejets",
+        "Bilan d’eau et cuve"
+      ]
+    ],
+    "topics": [
+      [
+        "Aimant ou électroaimant ?",
+        "Comparez la captation à distance égale. Vérifiez alimentation et refroidissement de l’électroaimant ainsi que la motorisation du nettoyage des deux modèles.",
+        "Quels objets retirer ?",
+        "Relevez forme, orientation, fréquence et profondeur. Une tôle en surface et un boulon au fond nécessitent des essais distincts.",
+        "Comment mesurer la hauteur ?",
+        "Cotez la distance face active-bande et le dégagement au-dessus de la charge maximale.",
+        "En travers ou en ligne ?",
+        "En travers, prévoyez une goulotte latérale. En ligne, tracez la trajectoire au-delà de la poulie de tête.",
+        "Quel nettoyage ?",
+        "Un nettoyage manuel convient à des arrêts planifiés. Pour des prises fréquentes, prévoyez la place de la bande d’évacuation."
+      ],
+      [
+        "Quel détecteur choisir ?",
+        "Précisez le profil chargé, le type de bande et les métaux recherchés.",
+        "Comment tester des plastiques ?",
+        "Utilisez des paillettes représentatives à l’humidité et au débit habituels.",
+        "Quelle ouverture ?",
+        "Tracez le profil maximal avec une marge pour les mouvements de la bande.",
+        "Le métal est-il retiré ?",
+        "Le détecteur émet un signal. Définissez séparément l’arrêt ou l’éjection.",
+        "Comment valider ?",
+        "Notez matière, dimensions, position et profondeur des témoins ainsi que la vitesse."
+      ],
+      [
+        "Comment préparer l’essai ?",
+        "Retirez le fer puis étalez régulièrement un échantillon représentatif.",
+        "Comment mesurer la récupération ?",
+        "Pesez l’aluminium des deux sorties. Un bac plus lourd peut contenir davantage d’impuretés.",
+        "Et l’acier dans le plastique ?",
+        "Après broyage, distinguez l’acier libre des fragments encore liés au plastique.",
+        "Quel effet du lavage du PEBD ?",
+        "Distinguez étapes humides et sèches. Mesurez les plus gros paquets de film.",
+        "Pourquoi classer par taille ?",
+        "Les feuilles et les morceaux compacts suivent des trajectoires différentes. Consignez chaque fraction."
+      ],
+      [
+        "Quel tambour tester ?",
+        "Comparez co-courant, contre-courant et semi-contre-courant sur le même lot.",
+        "Comment décrire le minerai ?",
+        "Précisez les minéraux magnétiques et leur libération par taille. Distinguez protection et enrichissement.",
+        "Comment comparer les pulpes ?",
+        "Donnez la fraction massique solide, le débit et la granulométrie. L’eau modifie le volume traité.",
+        "Voie sèche ou humide ?",
+        "À sec, relevez humidité, poussières et mottes. En voie humide, précisez l’eau disponible et la décantation.",
+        "Où placer le séparateur ?",
+        "Situez concassage, criblage, broyage et recyclages. Identifiez concentré et rejet."
+      ],
+      [
+        "La largeur suffit-elle ?",
+        "Ajoutez profil chargé, vitesse, auge et hauteur de pointe habituelle.",
+        "Pourquoi l’épaisseur compte-t-elle ?",
+        "L’acier au fond est plus éloigné de l’aimant. Testez aussi cette position.",
+        "Que montrer sur le plan ?",
+        "En plan et en coupe, indiquez supports, acier voisin, alimentation, évacuation et accès.",
+        "Comment définir un critère ?",
+        "Donnez unité, plage de service et méthode de réception.",
+        "Que fournir pour un devis ?",
+        "Matière, objectif, débit, métal, place disponible et croquis."
+      ]
+    ]
+  },
+  "pt": {
+    "ui": [
+      "Guia de seleção de equipamentos magnéticos",
+      "Compare equipamentos, prepare um ensaio com seu material e baixe as fichas de medição.",
+      "Início",
+      "Comparar dois equipamentos",
+      "Equipamento",
+      "Finalidade",
+      "Comparar",
+      "Prever",
+      "Condições de uso",
+      "Termos do relatório de ensaio",
+      "Preparar a visita técnica",
+      "Levantamento em campo",
+      "Registro de ensaio",
+      "Os exemplos orientam o planejamento. Confirme as especificações com um desenho aprovado e ensaios do seu material.",
+      "Solicitar cotação"
+    ],
+    "headers": [
+      "Ímãs para transportadores",
+      "Detecção industrial de metais",
+      "Reciclagem e recuperação de alumínio",
+      "Mineração e tratamento de minérios",
+      "Desenhos e cotação"
+    ],
+    "links": [
+      "Separador permanente RCYD",
+      "Detector de túnel DLS",
+      "Separador por correntes de Foucault",
+      "Tambores a úmido",
+      "Polia magnética"
+    ],
+    "terms": [
+      "Camada de material",
+      "Material transportado pela correia. Meça a espessura no ponto previsto para a separação.",
+      "Distância de trabalho",
+      "Distância entre referências definidas no separador e na carga.",
+      "Recuperação",
+      "Fração do material de interesse que chega à saída escolhida.",
+      "Teor",
+      "Proporção do componente desejado em um produto.",
+      "Abertura",
+      "Passagem livre da correia com carga.",
+      "Ferro intruso",
+      "Ferro ou aço indesejado no fluxo."
+    ],
+    "options": [
+      [
+        "Ímã permanente suspenso",
+        "Captar ferro",
+        "Distância e corpo de prova enterrado",
+        "Acesso para limpeza"
+      ],
+      [
+        "Eletroímã suspenso",
+        "Captar ferro por excitação",
+        "Distância, regime e alimentação",
+        "Resfriamento e descarga"
+      ],
+      [
+        "Detector de túnel",
+        "Sinalizar a passagem de metal",
+        "Abertura com carga e corpos de prova",
+        "Parada ou rejeição separada"
+      ],
+      [
+        "Separador por correntes de Foucault",
+        "Recuperar metais não ferrosos condutores",
+        "Granulometria e resíduos",
+        "Remoção prévia do ferro"
+      ],
+      [
+        "Tambor a úmido",
+        "Recuperar minerais magnéticos da polpa",
+        "Vazão de sólidos, teor e rejeitos",
+        "Balanço de água e tanque"
+      ]
+    ],
+    "topics": [
+      [
+        "Permanente ou eletromagnético?",
+        "Compare a captação à mesma distância. Verifique alimentação e resfriamento do eletroímã e o acionamento da limpeza nos dois casos.",
+        "Quais peças retirar?",
+        "Registre forma, orientação, frequência e profundidade. Ensaie uma chapa na superfície e um parafuso no fundo separadamente.",
+        "Onde medir a altura?",
+        "Indique a distância da face ativa à correia e a folga acima da carga máxima.",
+        "Transversal ou em linha?",
+        "A montagem transversal requer calha lateral. Em linha, trace a trajetória após a polia de cabeça.",
+        "Que limpeza escolher?",
+        "Para ferro ocasional, avalie paradas planejadas. Para remoção frequente, reserve espaço para a correia de descarga."
+      ],
+      [
+        "Qual detector atende?",
+        "Informe seção carregada, construção da correia e metais de interesse.",
+        "Como testar plásticos?",
+        "Use flocos representativos com a umidade e a carga habituais.",
+        "Qual abertura?",
+        "Desenhe o perfil máximo com margem para oscilações da correia.",
+        "O detector remove metal?",
+        "Ele sinaliza a passagem. Especifique a parada ou rejeição separadamente.",
+        "Como validar?",
+        "Anote metal, tamanho, posição e profundidade dos corpos de prova e a velocidade."
+      ],
+      [
+        "Como preparar o ensaio?",
+        "Remova o ferro e espalhe uma amostra representativa por igual.",
+        "Como medir a recuperação?",
+        "Pese o alumínio nas duas saídas. Mais peso pode indicar mais impurezas.",
+        "E o aço no plástico?",
+        "Após triturar, separe aço livre do que permanece preso ao plástico.",
+        "E na lavagem de PEBD?",
+        "Distinga etapas secas e úmidas e meça os maiores aglomerados de filme.",
+        "Por que separar por tamanho?",
+        "Folhas e peças compactas seguem trajetórias diferentes. Registre cada fração."
+      ],
+      [
+        "Qual tambor testar?",
+        "Compare fluxo concorrente, contracorrente e semicontracorrente com a mesma amostra.",
+        "Como descrever o minério?",
+        "Identifique minerais magnéticos e sua liberação por faixa de tamanho. Diferencie proteção e concentração.",
+        "Como comparar polpas?",
+        "Indique sólidos em massa, vazão e granulometria. A água altera o volume tratado.",
+        "Via seca ou úmida?",
+        "A seco, registre umidade, poeira e torrões. A úmido, água disponível e sedimentação.",
+        "Onde instalar?",
+        "Indique britagem, peneiramento, moagem e recirculação. Marque concentrado e rejeito."
+      ],
+      [
+        "A largura basta?",
+        "Acrescente seção carregada, velocidade, perfil em calha e pico habitual da carga.",
+        "Por que medir a camada?",
+        "O aço no fundo fica mais longe do ímã. Teste essa posição.",
+        "O que mostrar no desenho?",
+        "Em planta e corte indique suportes, aço próximo, alimentação, descarga e acesso.",
+        "Como especificar?",
+        "Defina unidade, faixa de operação e método de aceitação.",
+        "O que enviar para cotação?",
+        "Material, objetivo, vazão, metal, espaço e croqui."
+      ]
+    ]
+  },
+  "ru": {
+    "ui": [
+      "Руководство по выбору магнитного оборудования",
+      "Сравните варианты, подготовьте испытание на своём сырье и скачайте формы для замеров.",
+      "Главная",
+      "Сравнение двух типов оборудования",
+      "Оборудование",
+      "Задача",
+      "Что сравнить",
+      "Что учесть",
+      "Условия применения",
+      "Термины протокола испытаний",
+      "Подготовка к обследованию",
+      "Замеры на объекте",
+      "Протокол испытания",
+      "Примеры помогут спланировать испытание. Подтвердите характеристики по согласованному чертежу и результатам испытаний вашего материала.",
+      "Запросить предложение"
+    ],
+    "headers": [
+      "Магниты для конвейеров",
+      "Промышленные металлодетекторы",
+      "Переработка и извлечение алюминия",
+      "Добыча и обогащение руд",
+      "Чертежи и запрос цены"
+    ],
+    "links": [
+      "Постоянный сепаратор RCYD",
+      "Туннельный детектор DLS",
+      "Вихретоковый сепаратор",
+      "Барабаны мокрой сепарации",
+      "Магнитный шкив"
+    ],
+    "terms": [
+      "Слой материала",
+      "Материал на ленте конвейера. Измерьте толщину слоя в предполагаемой точке сепарации.",
+      "Рабочий зазор",
+      "Расстояние между заданными точками сепаратора и слоя материала.",
+      "Извлечение",
+      "Доля целевого компонента питания, перешедшая в заданный продукт.",
+      "Содержание",
+      "Доля нужного компонента в продукте.",
+      "Проём",
+      "Свободное сечение для ленты и груза.",
+      "Случайный металл",
+      "Нежелательные включения железа и стали."
+    ],
+    "options": [
+      [
+        "Подвесной постоянный магнит",
+        "Извлечение железа",
+        "Зазор и образец в слое",
+        "Доступ для очистки"
+      ],
+      [
+        "Подвесной электромагнит",
+        "Извлечение железа при подаче тока",
+        "Зазор, режим и питание",
+        "Охлаждение и разгрузка"
+      ],
+      [
+        "Туннельный детектор",
+        "Сигнал о проходе металла",
+        "Проём под нагрузкой и образцы",
+        "Отдельная остановка или отбраковка"
+      ],
+      [
+        "Вихретоковый сепаратор",
+        "Извлечение проводящих цветных металлов",
+        "Крупность и остатки",
+        "Предварительное удаление железа"
+      ],
+      [
+        "Мокрый барабан",
+        "Извлечение магнитной фракции из пульпы",
+        "Расход твёрдого, содержание и хвосты",
+        "Водный баланс и ванна"
+      ]
+    ],
+    "topics": [
+      [
+        "Постоянный магнит или электромагнит?",
+        "Сравните извлечение при равном зазоре. Для электромагнита уточните питание и охлаждение. В обоих случаях учтите привод очистки.",
+        "Что требуется извлечь?",
+        "Укажите форму, ориентацию, частоту и глубину включений. Отдельно испытайте лист сверху и болт у ленты.",
+        "Где измерять высоту?",
+        "На одном разрезе укажите расстояние от рабочей поверхности до ленты и зазор над максимальной загрузкой.",
+        "Вдоль или поперёк?",
+        "Поперечной установке нужен боковой лоток. При продольной покажите траекторию за приводным барабаном.",
+        "Как очищать?",
+        "Редкие включения можно удалять во время плановых остановок. При частом попадании стали предусмотрите место для разгрузочной ленты."
+      ],
+      [
+        "Как выбрать детектор?",
+        "Укажите профиль груза, конструкцию ленты и виды металла.",
+        "Как проверять пластик?",
+        "Используйте типичные хлопья при рабочей влажности и нагрузке.",
+        "Какой нужен проём?",
+        "Покажите максимальный профиль с запасом на движение ленты.",
+        "Детектор удаляет металл?",
+        "Он подаёт сигнал. Остановку или отбраковку согласуют отдельно.",
+        "Как провести проверку?",
+        "Фиксируйте металл, размер, положение и глубину образцов, скорость ленты."
+      ],
+      [
+        "Как подготовить испытание?",
+        "Удалите железо и равномерно распределите представительную пробу.",
+        "Как измерить извлечение?",
+        "Взвесьте алюминий в обоих потоках. Рост общей массы может быть связан с примесями.",
+        "Что делать со сталью в пластике?",
+        "После дробления отделите свободную сталь от связанной с пластиком.",
+        "Как влияет мойка ПЭНП?",
+        "Разделите сухие и мокрые этапы, измерьте самые крупные комки плёнки.",
+        "Зачем делить по размеру?",
+        "Фольга и компактные частицы движутся по разным траекториям. Ведите учёт отдельно."
+      ],
+      [
+        "Какой барабан испытать?",
+        "Сравните прямоточную, противоточную и полупротивоточную схемы на одной пробе.",
+        "Как описать руду?",
+        "Укажите магнитные минералы и раскрытие по классам крупности. Различайте защиту оборудования и обогащение.",
+        "Как сравнивать пульпы?",
+        "Укажите массовую долю твёрдого, расход и крупность. Вода меняет объём питания.",
+        "Сухой или мокрый процесс?",
+        "Для сухого укажите влажность, пыль и комкование. Для мокрого — доступность воды и осаждение.",
+        "Где установить?",
+        "Покажите дробление, грохочение, измельчение и возврат. Обозначьте концентрат и хвосты."
+      ],
+      [
+        "Достаточно ширины ленты?",
+        "Добавьте сечение груза, скорость, профиль желоба и типичную пиковую высоту.",
+        "Почему важен слой?",
+        "Сталь у ленты дальше от магнита. Проверьте эту позицию.",
+        "Что показать на плане?",
+        "На плане и разрезе отметьте опоры, стальные конструкции, питание, разгрузку и доступ.",
+        "Как задать требования?",
+        "Укажите единицы, диапазон и метод приёмки.",
+        "Что приложить к запросу?",
+        "Сырьё, цель, расход, металл, свободное место и эскиз."
+      ]
+    ]
+  },
+  "ar": {
+    "ui": [
+      "دليل اختيار المعدات المغناطيسية",
+      "قارن بين المعدات وجهّز اختبارًا بموادك ونزّل استمارات القياس.",
+      "الرئيسية",
+      "مقارنة نوعين من المعدات",
+      "المعدة",
+      "الغرض",
+      "عناصر المقارنة",
+      "متطلبات التركيب",
+      "ظروف التطبيق",
+      "مصطلحات تقرير الاختبار",
+      "التحضير لمعاينة الموقع",
+      "معاينة الموقع",
+      "سجل الاختبار",
+      "تساعد الأمثلة في التخطيط. أكّد المواصفات بمخطط معتمد ونتائج اختبار موادك.",
+      "طلب عرض سعر"
+    ],
+    "headers": [
+      "مغناطيسات السيور الناقلة",
+      "كشف المعادن الصناعي",
+      "إعادة التدوير واسترداد الألومنيوم",
+      "التعدين ومعالجة الخامات",
+      "الرسومات وطلب السعر"
+    ],
+    "links": [
+      "فاصل دائم RCYD",
+      "كاشف نفقي DLS",
+      "فاصل بالتيارات الدوامية",
+      "أسطوانات الفصل الرطب",
+      "بكرة مغناطيسية"
+    ],
+    "terms": [
+      "طبقة المواد",
+      "المواد التي يحملها السير. قِس سمك الطبقة عند موضع الفصل المقترح.",
+      "فجوة العمل",
+      "المسافة بين نقطتين محددتين على الفاصل والحمولة.",
+      "الاسترداد",
+      "نسبة المادة المستهدفة في التغذية التي تصل إلى المخرج المحدد.",
+      "العيار",
+      "نسبة المكوّن المطلوب في المنتج.",
+      "الفتحة",
+      "المقطع الحر لمرور السير والحمولة.",
+      "الحديد الدخيل",
+      "الحديد أو الفولاذ غير المرغوب فيه في المواد."
+    ],
+    "options": [
+      [
+        "مغناطيس دائم معلّق",
+        "التقاط الحديد",
+        "الفجوة وقطعة الاختبار المدفونة",
+        "مساحة التنظيف"
+      ],
+      [
+        "مغناطيس كهربائي معلّق",
+        "التقاط الحديد عند التغذية الكهربائية",
+        "الفجوة ودورة التشغيل والطاقة",
+        "التبريد والتفريغ"
+      ],
+      [
+        "كاشف نفقي",
+        "التنبيه لمرور المعدن",
+        "الفتحة تحت الحمل وقطع الاختبار",
+        "آلية مستقلة للإيقاف أو الاستبعاد"
+      ],
+      [
+        "فاصل بالتيارات الدوامية",
+        "استرداد المعادن غير الحديدية الموصلة",
+        "توزيع الأحجام والمتبقي",
+        "إزالة الحديد مسبقًا"
+      ],
+      [
+        "أسطوانة رطبة",
+        "استخلاص الجزء المغناطيسي من اللب",
+        "معدل المواد الصلبة والعيار والمخلفات",
+        "التوازن المائي والحوض"
+      ]
+    ],
+    "topics": [
+      [
+        "دائم أم كهربائي؟",
+        "قارن الالتقاط عند الفجوة نفسها. تحقّق من طاقة المغناطيس الكهربائي وتبريده ومحرّك التنظيف في كلا الخيارين.",
+        "ما القطع المطلوب التقاطها؟",
+        "سجّل الشكل والاتجاه والتكرار والعمق. اختبر صفيحة على السطح ومسمارًا قرب السير بصورة منفصلة.",
+        "كيف يُقاس ارتفاع التعليق؟",
+        "بيّن المسافة من الوجه العامل إلى السير والخلوص فوق أعلى حمولة في مقطع واحد.",
+        "عرضي أم طولي؟",
+        "يحتاج التركيب العرضي إلى مزلق جانبي. ارسم مسار المواد بعد بكرة الرأس عند التركيب الطولي.",
+        "ما طريقة التنظيف؟",
+        "يمكن تنظيف الحديد العرضي أثناء توقف مخطط. عند تكرار الالتقاط خصص مساحة لسير التفريغ."
+      ],
+      [
+        "أي كاشف يناسب الخط؟",
+        "حدّد مقطع الحمولة وبنية السير والمعادن المطلوبة.",
+        "كيف نختبر البلاستيك؟",
+        "استخدم رقائق تمثل الإنتاج بالرطوبة والحمل المعتادين.",
+        "ما حجم الفتحة؟",
+        "ارسم أكبر مقطع للحمولة مع هامش لحركة السير.",
+        "هل يزيل الكاشف المعدن؟",
+        "يرسل إشارة. حدّد نظام الإيقاف أو الاستبعاد بصورة منفصلة.",
+        "كيف نتحقق من الأداء؟",
+        "سجّل معدن كل قطعة اختبار وحجمها وموضعها وعمقها وسرعة الخط."
+      ],
+      [
+        "كيف تُجهّز العينة؟",
+        "أزل الحديد ووزّع عينة ممثلة بالتساوي.",
+        "كيف نقيس الاسترداد؟",
+        "زِن الألومنيوم في المخرجين. قد تعني زيادة الوزن ارتفاع نسبة الشوائب.",
+        "ماذا عن الفولاذ في البلاستيك؟",
+        "بعد الفرم ميّز الفولاذ الحر من الفولاذ الملتصق بالبلاستيك.",
+        "ما أثر غسل البولي إيثيلين منخفض الكثافة؟",
+        "افصل المراحل الرطبة والجافة وقِس أكبر تكتلات الأغشية.",
+        "لماذا نفرز حسب الحجم؟",
+        "تختلف مسارات الرقائق والقطع المصمتة. سجّل نتائج كل فئة على حدة."
+      ],
+      [
+        "أي أسطوانة نختبر؟",
+        "قارن الجريان الموازي والمعاكس وشبه المعاكس بالعينة نفسها.",
+        "كيف نصف الخام؟",
+        "حدّد المعادن المغناطيسية ودرجة تحررها حسب الحجم. ميّز بين حماية المعدات وتركيز الخام.",
+        "كيف نقارن اللب؟",
+        "سجّل نسبة المواد الصلبة بالكتلة والتدفق وأحجام الجسيمات. يغيّر الماء الحجم المعالَج.",
+        "جاف أم رطب؟",
+        "في الجاف سجّل الرطوبة والغبار والتكتل. في الرطب سجّل توفر الماء والترسيب.",
+        "أين يُركّب الفاصل؟",
+        "بيّن التكسير والغربلة والطحن ومسارات الإرجاع. حدّد المركز والمخلفات."
+      ],
+      [
+        "هل يكفي عرض السير؟",
+        "أضف مقطع الحمولة والسرعة وشكل التقعر وأقصى ارتفاع معتاد.",
+        "ما أهمية سمك الطبقة؟",
+        "الفولاذ في القاع أبعد عن المغناطيس. اختبر هذا الموضع.",
+        "ما المطلوب في المخطط؟",
+        "بيّن الدعامات والفولاذ المجاور والطاقة والتفريغ ومساحة الصيانة في المسقط والمقطع.",
+        "كيف نحدد المتطلبات؟",
+        "حدّد وحدة القياس ونطاق التشغيل وطريقة القبول.",
+        "ما المطلوب لعرض السعر؟",
+        "المادة والهدف ومعدل التغذية والمعدن والمساحة المتاحة ورسم مبدئي."
+      ]
+    ]
+  }
+}

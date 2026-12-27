@@ -49,7 +49,7 @@ export const applications: Application[] = [
     industrySlug: "recycling",
     name: "Recycling Industry",
     pageTitle: "Recycling Industry Magnetic Separation Solution",
-    seoTitle: "Magnetic Separation Solutions for Recycling Industry",
+    seoTitle: "Magnetic Separators for Recycling Lines | Ferrous & Non-Ferrous",
     seoDescription:
       "Magnetic separation equipment for municipal waste, construction waste, RDF fuel, plastic recycling, scrap metal recycling, and e-waste processing lines.",
     image: "/images/industries/recycling-industry-magnetic-separation-cover-clean-20261001-cowin-brand-20261001.webp",
@@ -357,7 +357,7 @@ export const applications: Application[] = [
     industrySlug: "food",
     name: "Food & Grain Processing",
     pageTitle: "Food Industry Magnetic Separation Solution",
-    seoTitle: "Magnetic Separation Solutions for Food Processing Industry",
+    seoTitle: "Magnetic Separators for the Food Industry | Grain & Powders",
     seoDescription:
       "Food-grade magnetic separation equipment for rice, grain, flour, sugar, milk powder, nuts, beans, spices, coffee, tea, starch, and feed processing lines.",
     image: "/images/industries/food-industry-magnetic-separation-cover-cowin-brand-20261001.webp",

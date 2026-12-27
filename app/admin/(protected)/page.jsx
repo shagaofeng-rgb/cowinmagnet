@@ -1,12 +1,9 @@
+import { requireAdminSession } from "@/lib/adminAuth";
 import AdminDateRangeFilter from "@/components/admin/AdminDateRangeFilter";
 import { AdminOverviewRealtime } from "@/components/admin/AdminRealtimePanels";
 import { applications } from "@/data/applications";
-import { blogPosts } from "@/data/blogs";
-import { getNewsPosts } from "@/data/contentHub";
-import { getProductsWithCms } from "@/lib/productCms";
 import { getAdminDateRange } from "@/lib/adminDateRange";
 import { getAnalyticsSnapshot } from "@/lib/analyticsStore";
-import { adminReadOptions, cmsStorageMode, getCmsItems } from "@/lib/cmsStore";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -14,26 +11,12 @@ export const metadata = {
 };
 
 export default async function AdminOverviewPage({ searchParams }) {
+  await requireAdminSession();
   const range = getAdminDateRange(await searchParams);
   const rangeKey = `${range.preset}:${range.startInput}:${range.endInput}`;
-  const [analyticsResult, productsResult, newsResult, cmsProductsResult, cmsNewsResult] = await Promise.allSettled([
-    getAnalyticsSnapshot(range),
-    getProductsWithCms(),
-    getNewsPosts(),
-    getCmsItems("product", adminReadOptions()),
-    getCmsItems("news", adminReadOptions())
-  ]);
-  const data = analyticsResult.status === "fulfilled"
-    ? analyticsResult.value
-    : { storageMode: "unavailable", generatedAt: null };
-  const contentAvailable = cmsProductsResult.status === "fulfilled" && cmsNewsResult.status === "fulfilled";
-  if (analyticsResult.status === "rejected" || !contentAvailable) {
-    console.error("Admin overview data dependency failed", {
-      analytics: analyticsResult.status,
-      cmsProducts: cmsProductsResult.status,
-      cmsNews: cmsNewsResult.status
-    });
-  }
+  const data = await getAnalyticsSnapshot(range).catch(() => ({
+    storageMode: "unavailable", generatedAt: null
+  }));
 
   return (
     <div className="admin-page admin-overview">
@@ -49,15 +32,7 @@ export default async function AdminOverviewPage({ searchParams }) {
       <AdminOverviewRealtime
         key={rangeKey}
         initialData={data}
-        contentStats={{
-          products: contentAvailable && productsResult.status === "fulfilled" ? productsResult.value.length : null,
-          blogPosts: blogPosts.length,
-          newsPosts: contentAvailable && newsResult.status === "fulfilled" ? newsResult.value.length : null,
-          applications: applications.length,
-          cmsProducts: cmsProductsResult.status === "fulfilled" ? cmsProductsResult.value.length : null,
-          cmsNews: cmsNewsResult.status === "fulfilled" ? cmsNewsResult.value.length : null,
-          cmsStorageMode: cmsStorageMode()
-        }}
+        contentStats={{ applications: applications.length }}
       />
     </div>
   );

@@ -1,3 +1,4 @@
+import { reading } from "@/components/ReaderEdition";
 import { catalogMetadata } from "@/lib/catalogMetadata";
 import { connection } from "next/server";
 import type { Metadata } from "next";
@@ -36,7 +37,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const { locale } = await params;
   const current = (isLocale(locale) ? locale : "en") as Locale;
   const ui = getPublicUi(current);
-  return catalogMetadata(current, "/news", ui.news[1], ui.news[3], await searchParams, (await getNewsPosts()).length, NEWS_PER_PAGE);
+  return catalogMetadata(current, "/news", ui.news[1], ui.news[3], await searchParams, (await getNewsPosts({cards:true})).length, NEWS_PER_PAGE);
 }
 
 export default async function LocalizedNewsPage({ params, searchParams }: PageProps) {
@@ -45,7 +46,7 @@ export default async function LocalizedNewsPage({ params, searchParams }: PagePr
   const query = await searchParams;
   const current = (isLocale(locale) ? locale : "en") as Locale;
   const ui = getPublicUi(current);
-  const [categories, posts] = await Promise.all([getNewsCategories(), getNewsPosts()]);
+  const [categories, posts] = await Promise.all([getNewsCategories(), getNewsPosts({cards:true})]);
   const categoryMap = new Map(categories.map((category) => [category.slug, category.title]));
   const selectedCategory = categories.some((category) => category.slug === query?.category) ? query?.category : undefined;
   const filteredPosts = selectedCategory ? posts.filter((post) => post.category === selectedCategory) : posts;
@@ -57,12 +58,15 @@ export default async function LocalizedNewsPage({ params, searchParams }: PagePr
   const endItem = Math.min(filteredPosts.length, currentPage * NEWS_PER_PAGE);
 
   const featured = currentPage === 1 ? pagePosts[0] : undefined;
-  const renderCard = (post: (typeof pagePosts)[number], lead = false) => <InnerArticleCard
-    key={post.slug} href={localizeHref(`/news/${post.slug}`, current)} title={post.title}
-    category={categoryMap.get(post.category) || post.categoryTitle || post.category}
-    excerpt={post.excerpt} image={post.coverImage} alt={post.coverAlt} date={post.publishedAt}
+  const renderCard = (post: (typeof pagePosts)[number], lead = false) => {
+    const local=reading(current,post);
+    return <InnerArticleCard lang={local?.locale}
+    key={post.slug} href={localizeHref(`/news/${post.slug}`, current)} title={local?.title || post.title}
+    category={local?.category || categoryMap.get(post.category) || post.categoryTitle || post.category}
+    excerpt={local?.excerpt || post.excerpt} image={post.coverImage} alt={post.coverAlt} date={post.publishedAt}
     action={ui.news[7]} featured={lead} priority={lead}
   />;
+  };
   return <InnerPage locale={current} title={ui.news[0]} variant="news">
     <PageHero compact eyebrow={ui.news[2]} title={current === "en" ? "News & Industry Updates" : ui.news[0]} description={ui.news[3]} primaryHref="" />
     <div className="inner-container inner-stack">

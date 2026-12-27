@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/adminAuth";
 import Link from "next/link";
 import { newsCategories } from "@/data/contentHub";
 import { adminReadOptions, cmsStorageMode, getCmsItems } from "@/lib/cmsStore";
@@ -113,6 +114,7 @@ function formatDate(value) {
 }
 
 export default async function AdminNewsPage({ searchParams }) {
+  await requireAdminSession();
   const params = await searchParams;
   const range = getAdminDateRange(params, { allowAll: true, defaultPreset: "all" });
   const uploadedNews = await getCmsItems("news", adminReadOptions());

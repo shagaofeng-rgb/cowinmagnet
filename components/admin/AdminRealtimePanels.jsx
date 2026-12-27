@@ -138,7 +138,7 @@ function useLiveContentStats(initialStats) {
     }
 
     refresh();
-    const timer = window.setInterval(refresh, refreshMs);
+    const timer = window.setInterval(() => { if (!document.hidden) refresh(); }, refreshMs);
     return () => {
       active = false;
       window.clearInterval(timer);
@@ -165,7 +165,7 @@ function contentMetric(value) {
 }
 
 function analyticsMetric(value, available, suffix = "") {
-  return available ? `${Number(value || 0).toLocaleString()}${suffix}` : "—";
+  return available && value != null ? `${Number(value || 0).toLocaleString()}${suffix}` : "—";
 }
 
 function DataAvailability({ storageMode }) {
@@ -309,7 +309,7 @@ export function AdminOverviewRealtime({ initialData, contentStats }) {
         <MetricCard label="页面浏览量" value={analyticsMetric(overview.pageViews, analyticsAvailable)} note="PV" />
         <MetricCard label="独立访客" value={analyticsMetric(overview.uniqueVisitors, analyticsAvailable)} note="UV" />
         <MetricCard label="访问会话" value={analyticsMetric(overview.sessions, analyticsAvailable)} note="有效访问" />
-        <MetricCard label="询盘提交" value={analyticsMetric(overview.inquiries, analyticsAvailable)} note="表单提交事件" />
+        <MetricCard label="询盘提交" value={analyticsMetric(overview.inquiries, analyticsAvailable)} note="已保存询盘" />
       </section>
 
       <section className="admin-grid two admin-overview-core">
@@ -352,9 +352,9 @@ export function AdminOverviewRealtime({ initialData, contentStats }) {
         <summary>更多运营数据</summary>
         <section className="admin-grid four">
           <MetricCard label="前台产品" value={contentMetric(liveContentStats.products)} note="已发布内容" />
-          <MetricCard label="Blog 文章" value={Number(liveContentStats.blogPosts || 0).toLocaleString()} note="静态专业文章" />
+          <MetricCard label="Blog 文章" value={contentMetric(liveContentStats.blogPosts)} note="已发布内容" />
           <MetricCard label="新闻文章" value={contentMetric(liveContentStats.newsPosts)} note="已发布内容" />
-          <MetricCard label="应用场景" value={Number(liveContentStats.applications || 0).toLocaleString()} note="静态应用库" />
+          <MetricCard label="应用场景" value={contentMetric(liveContentStats.applications)} note="行业应用" />
         </section>
       <section className="admin-grid two">
         <article className="admin-panel">
@@ -375,7 +375,7 @@ export function AdminOverviewRealtime({ initialData, contentStats }) {
                   <tr key={page.page}>
                     <td>{page.title}</td>
                     <td>{page.views}</td>
-                    <td>{page.avgDuration}s</td>
+                    <td>{page.avgDuration == null ? "—" : page.avgDuration + "s"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -731,7 +731,7 @@ export function AdminPagesRealtime({ initialData }) {
                 <thead><tr><th>页面</th><th>URL</th><th>浏览</th><th>访客</th><th>平均停留</th><th>询盘率</th></tr></thead>
                 <tbody>
                   {pagePager.pageRows.map((page) => (
-                    <tr key={page.page}><td>{page.title}</td><td>{page.page}</td><td>{page.views}</td><td>{page.visitors}</td><td>{page.avgDuration}s</td><td>{page.conversionRate}%</td></tr>
+                    <tr key={page.page}><td>{page.title}</td><td>{page.page}</td><td>{page.views}</td><td>{page.visitors}</td><td>{page.avgDuration == null ? "—" : page.avgDuration + "s"}</td><td>{page.conversionRate}%</td></tr>
                   ))}
                 </tbody>
               </table>

@@ -1,3 +1,4 @@
+import { ReaderEdition, reading } from "@/components/ReaderEdition";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
@@ -26,7 +27,7 @@ function NewsDisplayImage({ src, alt, priority = false }: { src: string; alt: st
   const imageSrc = brandedImageUrl(src);
   const controlled = imageSrc.startsWith("/") || imageSrc.startsWith("/api/") || (() => { try { return /(^|\.)cowinmagnet\.com$/i.test(new URL(imageSrc).hostname); } catch { return false; } })();
   if (!controlled) return null;
-  if (/^https?:\/\//i.test(imageSrc) || imageSrc.startsWith("/api/")) return <img src={imageSrc} width={980} height={620} alt={alt} loading={priority ? "eager" : "lazy"} referrerPolicy="no-referrer" style={{ objectFit: "contain" }} />;
+  if (/^https?:\/\//i.test(imageSrc) || imageSrc.startsWith("/api/")) return <Image unoptimized src={imageSrc} width={980} height={620} alt={alt} loading={priority ? "eager" : "lazy"} referrerPolicy="no-referrer" style={{ objectFit: "contain" }} />;
   return <Image src={imageSrc} width={980} height={620} alt={alt} priority={priority} style={{ objectFit: "contain" }} />;
 }
 
@@ -43,6 +44,8 @@ export function NewsDetailView({ post, posts, categories, locale, visualVariant 
   const currentLocale = isLocale(locale) ? locale : "en";
   const ui = getPublicUi(currentLocale);
   const labels = getArticleLabels(currentLocale);
+  const local = reading(currentLocale,post);
+  if (local) return <ReaderEdition entry={local} section="news" parent={ui.news[0]} image={post.coverImage} date={post.publishedAt} />;
   const document: any = getArticleDocument(post);
   const articleType = articleSchemaType(document);
   const categoryMap = new Map(categories.map((category) => [category.slug, category.title]));

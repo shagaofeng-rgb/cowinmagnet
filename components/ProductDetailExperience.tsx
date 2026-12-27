@@ -1,6 +1,7 @@
 
 import { technicalRecords } from "@/lib/technicalRecords";
 import Image from "next/image";
+import { SelectionEvidence } from "@/components/SelectionEvidence";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MessageCircle, Settings2, Workflow, ClipboardList } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
@@ -343,6 +344,7 @@ export function ProductDetailExperience({ product, locale, notes = [], initialSe
             <h2>{landing?.labels.specs || "Technical specifications and confirmation basis"}</h2>
             <p>{landing?.labels.specsNote || "Published model references are shown where available. Final technical details are confirmed from current product records, material and site conditions."}</p>
           </div>
+          <SelectionEvidence slug={product.slug} category={product.category} />
           {rows.length > 0 && <dl className="product-quick-facts">
             {rows.map(({ label, value }) => <div key={label+value}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>}

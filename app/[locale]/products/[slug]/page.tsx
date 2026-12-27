@@ -1,5 +1,6 @@
 import editions from "@/data/fieldEditions.json";
-import { getPublicCmsItems } from "@/lib/cmsStore";
+import december from "@/data/decemberEditions.json";
+import { getPublicCmsCards } from "@/lib/cmsStore";
 import { isIndexableBlog } from "@/lib/blogContentPolicy";
 import { PRODUCTS_PER_PAGE } from "@/components/PaginatedProductCatalog";
 import { catalogMetadata } from "@/lib/catalogMetadata";
@@ -72,8 +73,8 @@ export default async function Page({ params, searchParams }: PageProps) {
     return <ProductCategoryPage locale={locale as Locale} category={category} products={catalogue.filter((item) => item.category === category.category)} requestedPage={query?.page} requestedFamily={query?.family} />;
   }
   if (!product) notFound();
-  const candidates = locale === "en" ? Object.entries(editions).filter(([,entry])=>entry.product === slug) : [];
-  const active = candidates.length ? await getPublicCmsItems("blog").catch(()=>[]) : [];
+  const candidates = locale === "en" ? Object.entries({...editions,...december}).filter(([,entry])=>entry.product === slug) : [];
+  const active = candidates.length ? await getPublicCmsCards("blog").catch(()=>[]) : [];
   const notes = candidates.flatMap(([key,entry]) => active.some((post:{slug:string;title:string})=>post.slug===key && post.title===entry.original && isIndexableBlog(post)) ? [{slug:key,title:entry.title}] : []).slice(0,2);
   return <ProductDetailExperience notes={notes} locale={locale as Locale} product={product} initialSection={getProductSection(query?.section)} />;
 }

@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/adminAuth";
 import { getAdminSession } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
@@ -6,6 +7,7 @@ export const metadata = {
 };
 
 export default async function SettingsPage() {
+  await requireAdminSession();
   const session = await getAdminSession();
 
   return (

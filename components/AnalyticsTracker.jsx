@@ -77,8 +77,7 @@ function sendAnalyticsEvent(payload) {
   const body = JSON.stringify(payload);
   if (navigator.sendBeacon) {
     const blob = new Blob([body], { type: "application/json" });
-    navigator.sendBeacon("/api/analytics/track", blob);
-    return;
+    if (navigator.sendBeacon("/api/analytics/track", blob)) return;
   }
 
   fetch("/api/analytics/track", {
@@ -144,7 +143,6 @@ export default function AnalyticsTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const previousPageRef = useRef("");
-  const startedAtRef = useRef(0);
   const scrollDepthRef = useRef(new Set());
 
   useEffect(() => {
@@ -164,6 +162,7 @@ export default function AnalyticsTracker() {
       visitorId: getVisitorId(),
       sessionId: getSessionId(),
       page,
+      eventId: window.crypto?.randomUUID?.() || "view-" + Date.now() + "-" + Math.random().toString(36).slice(2),
       previousPage: previousPageRef.current,
       pageTitle: document.title,
       referrer: attribution.referrer,
@@ -172,23 +171,36 @@ export default function AnalyticsTracker() {
       timestamp: new Date().toISOString()
     };
 
-    startedAtRef.current = Date.now();
+    let since = document.hidden ? null : performance.now();
+    let visibleMs = 0;
+    let last = 0;
     scrollDepthRef.current = new Set();
     sendAnalyticsEvent({ ...eventBase, type: "page_view" });
     if (document.querySelector(".product-detail-workspace") && previousPageRef.current.split("?")[0] !== pathname) publicTrackEvent("view_product");
     previousPageRef.current = page;
 
     const reportDuration = () => {
-      sendAnalyticsEvent({
-        ...eventBase,
-        type: "session_end",
-        duration: Math.round((Date.now() - startedAtRef.current) / 1000),
-        timestamp: new Date().toISOString()
-      });
+      if (since === null) return;
+      visibleMs += performance.now() - since;
+      since = null;
+      const duration = Math.round(visibleMs / 1000);
+      if (duration <= last) return;
+      last = duration;
+      sendAnalyticsEvent({ ...eventBase, type: "session_end", duration, timestamp: new Date().toISOString() });
     };
-
+    const visibility = () => {
+      if (document.hidden) reportDuration();
+      else since ??= performance.now();
+    };
+    window.addEventListener("pageshow", visibility);
     window.addEventListener("pagehide", reportDuration);
-    return () => window.removeEventListener("pagehide", reportDuration);
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      reportDuration();
+      window.removeEventListener("pagehide", reportDuration);
+      window.removeEventListener("pageshow", visibility);
+      document.removeEventListener("visibilitychange", visibility);
+    };
   }, [pathname, searchParams]);
 
   useEffect(() => {

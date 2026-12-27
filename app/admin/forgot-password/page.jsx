@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getConfiguredAdminEmail } from "@/lib/adminAccountStore";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -33,7 +32,7 @@ export default async function ForgotPasswordPage({ searchParams }) {
         <form className="admin-login-form" action="/api/admin/forgot-password" method="post">
           <label>
             管理员邮箱
-            <input name="email" type="email" defaultValue={getConfiguredAdminEmail()} required />
+            <input name="email" type="email" autoComplete="username" required />
           </label>
           <button type="submit">发送重置邮件</button>
         </form>

@@ -187,6 +187,7 @@ function attributionLines(attribution = {}) {
 }
 
 async function recordInquiryAttribution(payload) {
+  if (payload.email?.toLowerCase() === "monthly-form-test@cowinmagnet.com") return;
   const conversionId = `inquiry-${Date.now()}-${Math.random().toString(16).slice(2)}`;
   await appendConversionAttribution({
     id: conversionId,

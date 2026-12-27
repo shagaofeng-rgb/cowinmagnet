@@ -15,7 +15,24 @@ const nextConfig = {
     ]
   },
   async redirects() {
+    const locale = "/:locale(en|es|ru|ar|fr|pt)";
+    const canonical = [
+      ["/applications/food-processing","/industries/food"],
+      ["/cases","/projects"],
+      ["/applications/coal-power-plant","/industries/mining#coal"],
+      ["/products/permanent-magnetic-plate-separator","/products/rcyb-type-permanent-magnet-manual-iron-remover"],
+      ["/products/magnetic-grid-magnetic-grate","/products/magnetic-grid"],
+      ["/products/automatic-cleaning-magnetic-separators-for-iron-scrap-waste","/products/rcyd-type-permanent-magnet-self-dumping-iron-remover"],
+      ["/blog/magnetic-separator-for-waste-recycling-lines","/blog/magnetic-separator-for-recycling-selection-and-application-guidelines"]
+    ].map(([from,to]) => ({
+      source: locale + from, has: [{type:"host",value:"cowinmagnet\\.com"}],
+      destination:"https://www.cowinmagnet.com/:locale" + to, permanent:true
+    }));
     return [
+      ...canonical,
+      { source: "/:locale(en|es|ru|ar|fr|pt)/cases", destination: "/:locale/projects", permanent: true },
+      { source: "/:locale(en|es|ru|ar|fr|pt)/products/permanent-magnetic-plate-separator", destination: "/:locale/products/rcyb-type-permanent-magnet-manual-iron-remover", permanent: true },
+      { source: "/:locale(en|es|ru|ar|fr|pt)/applications/coal-power-plant", destination: "/:locale/industries/mining#coal", permanent: true },
       {
         source: "/inquiry",
         destination: "/en/request-quote",

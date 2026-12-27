@@ -30,7 +30,7 @@ function newsPageHref(page: number, category?: string) {
 function NewsCardImage({ src, alt }: { src: string; alt: string }) {
   const imageSrc = brandedImageUrl(src);
   if (/^https?:\/\//i.test(imageSrc) || imageSrc.startsWith("/api/")) {
-    return <img src={imageSrc} width={760} height={460} alt={alt} loading="lazy" referrerPolicy="no-referrer" />;
+    return <Image unoptimized src={imageSrc} width={760} height={460} alt={alt} loading="lazy" referrerPolicy="no-referrer" />;
   }
   return <Image src={imageSrc} width={760} height={460} alt={alt} />;
 }

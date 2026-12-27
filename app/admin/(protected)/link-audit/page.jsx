@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/adminAuth";
 import Link from "next/link";
 import { getLinkAuditReport } from "@/lib/linkStrategy";
 
@@ -50,6 +51,7 @@ function Pagination({ params, pageKey, page, total }) {
 }
 
 export default async function LinkAuditPage({ searchParams }) {
+  await requireAdminSession();
   const params = await searchParams;
   const report = await getLinkAuditReport();
   const internalPage = Math.min(pageNumber(params?.internalPage), Math.max(1, Math.ceil(report.internalRows.length / PAGE_SIZE)));

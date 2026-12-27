@@ -82,12 +82,13 @@ test("builds a sitemap index that references every chunk", () => {
 
 test("prevents concurrent local generation jobs", async () => {
   delete process.env.DATABASE_URL;
-  let release;
-  const first = withSitemapGenerationLock(() => new Promise((resolve) => (release = resolve)));
-  await new Promise((resolve) => setTimeout(resolve, 50));
+  const entered = Promise.withResolvers();
+  const pending = Promise.withResolvers();
+  const first = withSitemapGenerationLock(() => { entered.resolve(); return pending.promise; });
+  await Promise.race([entered.promise, first.then(() => assert.fail("Expected the first lock"))]);
   const second = await withSitemapGenerationLock(async () => "second");
   assert.equal(second.locked, false);
-  release("first");
+  pending.resolve("first");
   assert.equal((await first).locked, true);
 });
 

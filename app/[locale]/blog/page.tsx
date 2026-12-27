@@ -19,7 +19,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const { locale } = await params;
   const current = isLocale(locale) ? locale : "en";
   const t = getDictionary(current);
-  const posts = await getPublicBlogPostsWithCms();
+  const posts = await getPublicBlogPostsWithCms({cards:true});
   return catalogMetadata(current, "/blog", t.blog.seoTitle, t.blog.metaDescription, await searchParams, posts.length, POSTS_PER_PAGE);
 }
 
@@ -27,7 +27,7 @@ export default async function Page({ params, searchParams }: PageProps) {
   await connection();
   const { locale } = await params;
   const query = await searchParams;
-  const posts = await getPublicBlogPostsWithCms();
+  const posts = await getPublicBlogPostsWithCms({cards:true});
   const current = (isLocale(locale) ? locale : "en") as Locale;
   const categories = [...new Set(posts.map((post) => post.category))];
   const selected = categories.find((category) => category === query?.category);

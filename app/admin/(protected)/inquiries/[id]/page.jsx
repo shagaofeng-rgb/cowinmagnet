@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/adminAuth";
 import { inquiryApplicationDetails } from "@/lib/inquiryApplicationDetails";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -136,6 +137,7 @@ function VisitorHistory({ visitorHistory, events }) {
 }
 
 export default async function AdminInquiryDetailPage({ params, searchParams }) {
+  await requireAdminSession();
   const { id } = await params;
   const query = await searchParams;
   const detail = await getInquirySubmissionDetail(id);

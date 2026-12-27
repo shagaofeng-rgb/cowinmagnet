@@ -1,3 +1,4 @@
+import { requireAdminSession } from "@/lib/adminAuth";
 import Link from "next/link";
 import { productCategories } from "@/data/productCatalog";
 import { adminReadOptions, cmsStorageMode, getCmsItems } from "@/lib/cmsStore";
@@ -64,6 +65,7 @@ function Pagination({ params, page, totalPages, total, pageSize }) {
 }
 
 export default async function AdminProductsPage({ searchParams }) {
+  await requireAdminSession();
   const params = await searchParams;
   const range = getAdminDateRange(params, { allowAll: true, defaultPreset: "all" });
   const uploadedProducts = await getCmsItems("product", adminReadOptions());

@@ -22,6 +22,6 @@ test("marked visual audits and known operator browsers are excluded from custome
   const visualAudit = await readFile(new URL("../scripts/visual-qa-capture.mjs", import.meta.url), "utf8");
   assert.match(store, /ANALYTICS_EXCLUDED_VISITOR_IDS/);
   assert.match(store, /excludedVisitorIds\(\)\.has\(String\(event\.visitorId\)\)/);
-  assert.match(store, /ANALYTICS_QUALITY_VERSION = "customer-events-v5"/);
+  assert.match(store, /ANALYTICS_QUALITY_VERSION = "customer-events-v6"/);
   assert.match(visualAudit, /auditUrl\.searchParams\.set\("utm_source", "automation"\)/);
 });
