@@ -30,7 +30,18 @@
       "Registre la frecuencia y el tamaño máximo de las piezas. Para limpiar un imán suspendido manualmente se necesita acceso seguro durante una parada programada.",
       "Compruebe que se pueda retirar el hierro sin devolverlo al producto. Si la línea no puede parar, reserve espacio para una banda de descarga, el motor y un recipiente independiente."
     ],
-    ["Cómo revisar un separador suspendido expuesto al polvo y la lluvia","Tras un turno húmedo, compruebe si los finos acumulados en el retorno de la banda dificultan la descarga de acero.","Marque en el plano las salpicaduras, las zonas de polvo y el punto de lavado más cercano. Indique cómo se limpia la instalación y el intervalo de temperaturas ambiente.","Reserve espacio de mantenimiento para el motor y el retorno. Compare la protección del accionamiento con la exposición real antes de elegir la envolvente."]
+    [
+      "Cómo revisar un separador suspendido expuesto al polvo y la lluvia",
+      "Tras un turno húmedo, compruebe si los finos acumulados en el retorno de la banda dificultan la descarga de acero.",
+      "Marque en el plano las salpicaduras, las zonas de polvo y el punto de lavado más cercano. Indique cómo se limpia la instalación y el intervalo de temperaturas ambiente.",
+      "Reserve espacio de mantenimiento para el motor y el retorno. Compare la protección del accionamiento con la exposición real antes de elegir la envolvente."
+    ],
+    [
+      "¿Cambió el ajuste del separador o el material de entrada?",
+      "Antes de comparar dos ajustes del separador por corrientes de Foucault, guarde una muestra de cada ruta de recogida.",
+      "Si una prueba usa residuos domésticos y la siguiente residuos comerciales, un mayor peso de aluminio recuperado puede deberse a que entró más aluminio. Compruebe los albaranes de pesaje e identifique cada muestra por ruta y fracción granulométrica.",
+      "Divida cada lote representativo en dos porciones comparables. Pruebe una posición del divisor con cada porción y mida el aluminio de entrada y el que queda en el rechazo. Si el cambio solo mejora la recuperación de la fracción comercial, anote el ajuste para esas rutas."
+    ]
   ],
   "fr": [
     [
@@ -63,7 +74,18 @@
       "Notez la fréquence et la taille maximale des pièces. Le nettoyage manuel d’un aimant suspendu exige un accès sûr pendant un arrêt planifié.",
       "Vérifiez que le fer peut être évacué sans retomber sur le produit. Sans arrêt possible, prévoyez le tapis d’évacuation, son moteur et un bac séparé."
     ],
-    ["Aimant suspendu exposé aux poussières, à la pluie et à l’usure","Après un poste humide, vérifiez si les fines accumulées au retour de la bande gênent l’évacuation de l’acier.","Indiquez les projections, les dépôts de poussière et le poste de lavage le plus proche. Décrivez le nettoyage et les températures ambiantes.","Prévoyez l’accès à la motorisation et au retour de bande. Vérifiez la protection de l’entraînement dans ces conditions avant de choisir l’enveloppe."]
+    [
+      "Aimant suspendu exposé aux poussières, à la pluie et à l’usure",
+      "Après un poste humide, vérifiez si les fines accumulées au retour de la bande gênent l’évacuation de l’acier.",
+      "Indiquez les projections, les dépôts de poussière et le poste de lavage le plus proche. Décrivez le nettoyage et les températures ambiantes.",
+      "Prévoyez l’accès à la motorisation et au retour de bande. Vérifiez la protection de l’entraînement dans ces conditions avant de choisir l’enveloppe."
+    ],
+    [
+      "Le réglage du séparateur a-t-il changé, ou la composition des déchets ?",
+      "Avant de comparer deux réglages du séparateur à courants de Foucault, conservez un échantillon de chaque tournée de collecte.",
+      "Si le premier essai porte sur des déchets ménagers et le second sur des déchets commerciaux, une hausse de la masse d’aluminium récupérée peut simplement refléter un apport plus important. Vérifiez les tickets de pesée et indiquez la tournée et la classe granulométrique sur chaque échantillon.",
+      "Divisez chaque lot représentatif en deux portions comparables et testez une position du volet séparateur sur chacune. Mesurez la quantité d’aluminium à l’entrée et dans les refus. Si le gain se limite aux déchets commerciaux, consignez ce réglage pour les tournées concernées."
+    ]
   ],
   "pt": [
     [
@@ -96,7 +118,18 @@
       "Registre a frequência e o tamanho máximo das peças. A limpeza manual exige acesso seguro durante uma parada planejada.",
       "Verifique se é possível retirar o ferro sem devolvê-lo ao produto. Se a linha não puder parar, reserve espaço para correia de descarga, motor e recipiente separado."
     ],
-    ["Como avaliar um separador suspenso exposto à poeira e à chuva","Após um turno úmido, verifique se os finos acumulados no retorno da correia dificultam a descarga do aço.","Marque respingos, acúmulos de poeira e o ponto de lavagem mais próximo. Descreva o procedimento de limpeza e as temperaturas ambientes.","Reserve acesso ao acionamento e ao retorno da correia. Compare a proteção do motor com a exposição observada antes de escolher o invólucro."]
+    [
+      "Como avaliar um separador suspenso exposto à poeira e à chuva",
+      "Após um turno úmido, verifique se os finos acumulados no retorno da correia dificultam a descarga do aço.",
+      "Marque respingos, acúmulos de poeira e o ponto de lavagem mais próximo. Descreva o procedimento de limpeza e as temperaturas ambientes.",
+      "Reserve acesso ao acionamento e ao retorno da correia. Compare a proteção do motor com a exposição observada antes de escolher o invólucro."
+    ],
+    [
+      "Mudou o ajuste do separador ou o material de alimentação?",
+      "Antes de comparar dois ajustes do separador por correntes de Foucault, guarde uma amostra de cada rota de coleta.",
+      "Se o primeiro ensaio usar resíduos domiciliares e o segundo usar resíduos comerciais, o aumento do alumínio recuperado pode refletir apenas uma quantidade maior na entrada. Confira os comprovantes de pesagem e identifique as amostras por rota e faixa granulométrica.",
+      "Divida cada lote representativo em duas porções comparáveis e teste uma posição do divisor em cada porção. Meça a quantidade de alumínio na alimentação e no rejeito. Se a mudança melhorar a recuperação apenas nos resíduos comerciais, registre o ajuste para essas rotas."
+    ]
   ],
   "ru": [
     [
@@ -129,7 +162,18 @@
       "Запишите частоту и максимальный размер включений. Для ручной очистки нужен безопасный доступ во время плановой остановки.",
       "Проверьте, не упадёт ли сталь обратно при очистке. При непрерывной работе предусмотрите разгрузочную ленту, привод и отдельный сборник."
     ],
-    ["Как учесть пыль, осадки и износ подвесного сепаратора","После влажной смены проверьте, не мешают ли мелкие частицы на возвратной ветви разгрузке стали.","Отметьте на плане брызги, скопления пыли и ближайшую точку мойки. Опишите способ очистки и диапазон температур воздуха.","Оставьте доступ к приводу и возвратной ветви. Сопоставьте защиту привода с фактическими условиями перед выбором корпуса."]
+    [
+      "Как учесть пыль, осадки и износ подвесного сепаратора",
+      "После влажной смены проверьте, не мешают ли мелкие частицы на возвратной ветви разгрузке стали.",
+      "Отметьте на плане брызги, скопления пыли и ближайшую точку мойки. Опишите способ очистки и диапазон температур воздуха.",
+      "Оставьте доступ к приводу и возвратной ветви. Сопоставьте защиту привода с фактическими условиями перед выбором корпуса."
+    ],
+    [
+      "Изменилась настройка сепаратора или состав сырья?",
+      "Перед сравнением двух настроек вихретокового сепаратора сохраните образцы с каждого маршрута сбора отходов.",
+      "Если в первом опыте сортировали бытовые отходы, а во втором — отходы торговых предприятий, в приёмном бункере могло оказаться больше алюминия просто потому, что его было больше в исходном сырье. Сверьте талоны взвешивания и укажите на каждом образце маршрут и класс крупности.",
+      "Разделите каждую представительную партию на две сопоставимые части. Испытайте на них два положения разделительной заслонки. Измерьте массу алюминия в исходном сырье и в хвостах каждого опыта. Если извлечение выросло только для отходов торговых предприятий, запишите эту настройку для соответствующих маршрутов."
+    ]
   ],
   "ar": [
     [
@@ -162,6 +206,17 @@
       "سجّل تكرار القطع وأكبر أبعادها. يتطلب التنظيف اليدوي وصولًا آمنًا أثناء توقف مخطط.",
       "تأكد من إمكانية إزالة الحديد من دون إعادته إلى المنتج. عند تعذر إيقاف الخط خصص مساحة لسير التفريغ والمحرك وحاوية منفصلة."
     ],
-    ["فحص الفاصل المعلّق في ظروف الغبار والمطر والتآكل","بعد وردية رطبة تحقّق مما إذا كانت الدقائق المتراكمة عند رجوع السير تعيق تفريغ الفولاذ.","حدّد على الرسم مناطق الرذاذ وتراكم الغبار وأقرب نقطة غسل. اشرح طريقة التنظيف ونطاق درجة حرارة الجو.","اترك مساحة لصيانة المحرك ومسار رجوع السير. قارن حماية وحدة التشغيل بالظروف الفعلية قبل اختيار الغلاف."]
+    [
+      "فحص الفاصل المعلّق في ظروف الغبار والمطر والتآكل",
+      "بعد وردية رطبة تحقّق مما إذا كانت الدقائق المتراكمة عند رجوع السير تعيق تفريغ الفولاذ.",
+      "حدّد على الرسم مناطق الرذاذ وتراكم الغبار وأقرب نقطة غسل. اشرح طريقة التنظيف ونطاق درجة حرارة الجو.",
+      "اترك مساحة لصيانة المحرك ومسار رجوع السير. قارن حماية وحدة التشغيل بالظروف الفعلية قبل اختيار الغلاف."
+    ],
+    [
+      "هل تغيّر ضبط الفاصل أم تغيّرت تركيبة المواد الداخلة؟",
+      "احتفظ بعينة من كل مسار لجمع النفايات قبل مقارنة إعدادين لفاصل التيارات الدوامية.",
+      "إذا استخدمت نفايات منزلية في التجربة الأولى ونفايات تجارية في الثانية، فقد تكون زيادة كمية الألومنيوم المسترجع ناتجة عن ارتفاع كميته في التغذية. راجع إيصالات الوزن وسجّل مسار الجمع وفئة حجم الحبيبات على كل عينة.",
+      "قسّم كل دفعة ممثّلة إلى جزأين متقاربين واختبر وضعًا مختلفًا للوح التقسيم مع كل جزء. قِس كمية الألومنيوم في التغذية والكمية المتبقية في المرفوضات لكل تجربة. إذا تحسّن الاسترجاع في النفايات التجارية وحدها، فدوّن الإعداد المناسب لمسارات جمعها."
+    ]
   ]
 }

@@ -9,7 +9,8 @@ const entries = [
   ["wet-magnetic-filter-coolant-sampling-time","cyg-wet-pipeline-magnetic-filter","engineering","When should a shop sample coolant for a magnetic filter trial?"],
   ["optimizing-material-purity-with-self-cleaning-magnetic-separators-in-processing-plants","rcyd-type-permanent-magnet-self-dumping-iron-remover","overband","Self-cleaning magnets and the return of captured steel"],
   ["selection-criteria-for-advanced-permanent-magnetic-separators-in-industrial-applications","rcyb-type-permanent-magnet-manual-iron-remover","overband","Choosing a permanent magnet for intermittent tramp iron"],
-  ["selection-criteria-for-durable-overband-magnetic-separators-in-harsh-environments","permanent-overband-magnetic-separator","overband","Checking an overband installation for dust, rain and wear"]
+  ["selection-criteria-for-durable-overband-magnetic-separators-in-harsh-environments","permanent-overband-magnetic-separator","overband","Checking an overband installation for dust, rain and wear"],
+  ["eddy-current-trial-collection-route-samples","eccentric-eddy-current-separator","recycling","Did the separator setting change, or did the feed change?"]
 ];
 
 export function reading(locale:Locale,post:{slug:string;title:string}) {

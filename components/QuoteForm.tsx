@@ -12,6 +12,30 @@ import { selectionCopy } from "@/lib/selectionCopy";
 import { inquiryLabels, validPhone, validDrawingLink } from "@/lib/contactRules";
 import { catalogLabels } from "@/lib/interiorLocale";
 
+// A first-time visitor may still have the privacy choice open. Keep it usable
+// and reveal the whole receipt without moving a response that is already visible.
+function revealQuoteResponse(node: HTMLParagraphElement | null) {
+  if (!node) return;
+  requestAnimationFrame(() => {
+    if (!node.isConnected) return;
+    const box = node.getBoundingClientRect();
+    const height = window.innerHeight;
+    const covered = Array.from(document.querySelectorAll(
+      ".marketing-preferences, .product-mobile-actions, .whatsapp-float, .site-header"
+    )).some(element => {
+      const r = element.getBoundingClientRect();
+      return r.height > 0 && r.left < box.right && r.right > box.left &&
+        r.top < box.bottom + 8 && r.bottom > box.top && getComputedStyle(element).visibility !== "hidden";
+    });
+    if (!covered && box.top >= 0 && box.bottom <= height - 8) return;
+    // Never interrupt a visitor who navigated away while the request was pending.
+    const submit = node.closest("form")?.querySelector('button[type="submit"]')?.getBoundingClientRect();
+    if (!submit || submit.bottom < 0 || submit.top > height) return;
+    const target = Math.max(86, Math.min(height * 0.25, height / 2 - box.height - 46));
+    window.scrollBy({ top: box.top - target, behavior: "instant" });
+  });
+}
+
 function submissionId() {
   if (typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
   const bytes = window.crypto.getRandomValues(new Uint8Array(16));
@@ -325,13 +349,13 @@ export function QuoteForm({ compact = false, defaultProduct = "", productContext
         {status === "submitting" ? ui.sending : ui.submit}
       </button>
       {status === "success" && (
-        <p className="form-success" role="status" aria-live="polite">{ui.success}</p>
+        <p ref={revealQuoteResponse} className="form-success" role="status" aria-live="polite">{ui.success}</p>
       )}
       {status === "recorded" && (
-        <p className="form-success" role="status" aria-live="polite">{ui.recorded}</p>
+        <p ref={revealQuoteResponse} className="form-success" role="status" aria-live="polite">{ui.recorded}</p>
       )}
       {status === "error" && (
-        <p className="form-error" role="alert">{ui.error} <a href="mailto:info@cowinmagnet.com">info@cowinmagnet.com</a></p>
+        <p ref={revealQuoteResponse} className="form-error" role="alert">{ui.error} <a href="mailto:info@cowinmagnet.com">info@cowinmagnet.com</a></p>
       )}
     </form>
   );
