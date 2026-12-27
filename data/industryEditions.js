@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "eddy-current-trial-collection-route-samples",
+    "title": "Did the separator setting change, or did the feed change?",
+    "excerpt": "Keep a sample from each collection route before comparing two eddy current separator settings over a holiday weekend.",
+    "seoTitle": "Did the separator setting change, or did the feed change?",
+    "seoDescription": "Keep a sample from each collection route before comparing two eddy current separator settings over a holiday weekend.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-27T09:30:32+08:00",
+    "updatedAt": "2026-12-27T09:30:32+08:00",
+    "id": "editorial-eddy-current-trial-collection-route-samples",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "Keep a sample from each collection route before comparing two eddy current separator settings over a holiday weekend.",
+    "createdAt": "2026-12-27T09:30:32+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/eddy-current-trial-collection-route-samples",
+    "sourceUrl": "https://wwrarecycles.org/christmas-schedule/",
+    "sourcePublisher": "Western Washtenaw Recycling Authority",
+    "sourceTitle": "Christmas Schedule – Western Washtenaw Recycling Authority",
+    "sourcePublishedAt": "2026-12-24",
+    "sourceFetchedAt": "2026-12-27T09:30:32+08:00",
+    "image": "/editorial/eddy-current-trial-collection-route-samples.webp",
+    "coverImageAlt": "Separate recycling samples in blue totes beside a sorting conveyor",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "Did the separator setting change, or did the feed change?",
+      "summary": "Keep a sample from each collection route before comparing two eddy current separator settings over a holiday weekend.",
+      "primaryTopic": "Eddy current separator trials by collection route",
+      "sections": [
+        {
+          "heading": "A change to the commercial collection route",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The Western Washtenaw Recycling Authority left residential collection on December 24 unchanged. Its holiday notice moved the December 25 commercial pickup to Sunday, December 27."
+            }
+          ]
+        },
+        {
+          "heading": "What arrived on Sunday?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The notice describes a collection calendar. It gives no breakdown of the material. At a sorting plant with a similar change, we would check the scale tickets before using Sunday’s shift as the second half of a trial."
+            }
+          ]
+        },
+        {
+          "heading": "Two runs with different inputs",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Imagine the first trial uses a residential batch and the second uses a commercial batch. More aluminum in the second product bin could simply mean that more aluminum came in. Weighing the two bins alone cannot settle the question."
+            }
+          ]
+        },
+        {
+          "heading": "Repeat the comparison within each batch",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "For a trial on our Eccentric Eddy Current Separator, keep the route and size fraction on the sample label. Split each representative batch into comparable portions and try both splitter positions on material from that batch."
+            },
+            {
+              "type": "paragraph",
+              "text": "Record the aluminum entering each run and what remains in the rejects. If a setting helps only with the commercial fraction, the supervisor can flag those routes for a different setup."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "Western Washtenaw Recycling Authority",
+          "title": "Christmas Schedule – Western Washtenaw Recycling Authority",
+          "url": "https://wwrarecycles.org/christmas-schedule/",
+          "publishedAt": "2026-12-24",
+          "accessedAt": "2026-12-27",
+          "relevanceNote": "December residential and commercial pickup dates",
+          "editorialSummary": "The Western Washtenaw Recycling Authority left residential collection on December 24 unchanged. Its holiday notice moved the December 25 commercial pickup to Sunday, December 27."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the Eccentric Eddy Current Separator",
+        "href": "/en/products/eccentric-eddy-current-separator",
+        "text": "Keep both portions of the test batch linked to the route ticket.",
+        "heading": "Plan an aluminum recovery trial"
+      },
+      "seo": {
+        "metaTitle": "Did the separator setting change, or did the feed change?",
+        "metaDescription": "Keep a sample from each collection route before comparing two eddy current separator settings over a holiday weekend.",
+        "canonicalPath": "/en/news/eddy-current-trial-collection-route-samples"
+      },
+      "publishedAt": "2026-12-27T09:30:32+08:00",
+      "modifiedAt": "2026-12-27T09:30:32+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Recycling plant supervisors",
+      "heroImage": {
+        "assetId": "/editorial/eddy-current-trial-collection-route-samples.webp",
+        "alt": "Separate recycling samples in blue totes beside a sorting conveyor",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/eddy-current-trial-collection-route-samples.webp",
+    "coverAlt": "Separate recycling samples in blue totes beside a sorting conveyor",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/eddy-current-trial-collection-route-samples",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>The Western Washtenaw Recycling Authority left residential collection on December 24 unchanged. Its holiday notice moved the December 25 commercial pickup to Sunday, December 27.</p><h2>What arrived on Sunday?</h2><p>The notice describes a collection calendar. It gives no breakdown of the material. At a sorting plant with a similar change, we would check the scale tickets before using Sunday’s shift as the second half of a trial.</p><p>Imagine the first trial uses a residential batch and the second uses a commercial batch. More aluminum in the second product bin could simply mean that more aluminum came in. Weighing the two bins alone cannot settle the question.</p><h2>Repeat the comparison within each batch</h2><p>For a trial on our <a href=\"/en/products/eccentric-eddy-current-separator\"><strong>Eccentric Eddy Current Separator</strong></a>, keep the route and size fraction on the sample label. Split each representative batch into comparable portions and try both splitter positions on material from that batch.</p><p>Record the aluminum entering each run and what remains in the rejects. If a setting helps only with the commercial fraction, the supervisor can flag those routes for a different setup.</p>"
+  },
+  {
     "slug": "eddy-current-separator-foil-can-recovery",
     "title": "Where did the foil go in an aluminium sorting trial?",
     "excerpt": "When cans make up most of the aluminium by weight, a good overall recovery figure can conceal substantial foil losses.",
