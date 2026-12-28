@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "magnetic-head-pulley-scrap-discharge",
+    "title": "Can a magnetic head pulley fit your scrap conveyor discharge?",
+    "excerpt": "Look under the end of the belt. If everything drops into one steel skip, a new magnetic pulley could separate the metal and put it right back together again.",
+    "seoTitle": "Can a magnetic head pulley fit your scrap conveyor discharge?",
+    "seoDescription": "Look under the end of the belt. If everything drops into one steel skip, a new magnetic pulley could separate the metal and put it right back together again.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-28T09:22:59+08:00",
+    "updatedAt": "2026-12-28T09:22:59+08:00",
+    "id": "editorial-magnetic-head-pulley-scrap-discharge",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "Look under the end of the belt. If everything drops into one steel skip, a new magnetic pulley could separate the metal and put it right back together again.",
+    "createdAt": "2026-12-28T09:22:59+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/magnetic-head-pulley-scrap-discharge",
+    "sourceUrl": "https://www.thepaper.cn/newsDetail_forward_34790709",
+    "sourcePublisher": "Changjiang local report via The Paper",
+    "sourceTitle": "昌江报废机动车拆解项目投产赋能循环经济",
+    "sourcePublishedAt": "2026-12-25",
+    "sourceFetchedAt": "2026-12-28T09:22:59+08:00",
+    "image": "/editorial/magnetic-head-pulley-scrap-discharge.webp",
+    "coverImageAlt": "Mixed metal scrap on a guarded conveyor above two separate collection bins",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "Can a magnetic head pulley fit your scrap conveyor discharge?",
+      "summary": "Look under the end of the belt. If everything drops into one steel skip, a new magnetic pulley could separate the metal and put it right back together again.",
+      "primaryTopic": "Can a magnetic head pulley fit your scrap conveyor discharge?",
+      "sections": [
+        {
+          "heading": "Two dismantling lines in Hainan",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A December 25 report from Changjiang, Hainan, described a vehicle dismantling plant with separate lines for conventional and new energy vehicles and a material sorting area. Once parts from different lines reach a sorting area, loose steel needs a discharge path of its own."
+            }
+          ]
+        },
+        {
+          "heading": "Follow one steel clip",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Picture a prepared stream containing loose steel clips and aluminum offcuts. A COWIN MAGNET Magnetic Head Pulley replaces the roller at the discharge end. The magnetic field carries responsive pieces around the turn while other pieces leave the belt earlier."
+            }
+          ]
+        },
+        {
+          "heading": "Where the two paths meet",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "To keep those paths separate, the chute needs a divider and two places for material to land. A clip still attached to an aluminum part can take the whole piece with it. Check how much of the steel is loose before estimating a clean metal yield."
+            }
+          ]
+        },
+        {
+          "heading": "The view that’s missing from the plan",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A top view shows the belt width. A side view shows the return belt, the divider and the drop to each bin. Include both when you ask about a retrofit."
+            },
+            {
+              "type": "paragraph",
+              "text": "Send us the pulley dimensions, belt speed and a photo of a typical batch after dismantling. If the two streams would meet in the existing chute, include the chute change in the project budget."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "Changjiang local report via The Paper",
+          "title": "昌江报废机动车拆解项目投产赋能循环经济",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34790709",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-28",
+          "relevanceNote": "Dismantling lines for electric and conventional vehicles",
+          "editorialSummary": "A December 25 report from Changjiang, Hainan, described a vehicle dismantling plant with separate lines for conventional and new energy vehicles and a material sorting area. Once parts from different lines reach a sorting area, loose steel needs a discharge path of its own."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the Magnetic Head Pulley",
+        "href": "/en/products/magnetic-head-pulley",
+        "text": "Show where each fraction lands on the discharge drawing.",
+        "heading": "The conveyor discharge"
+      },
+      "seo": {
+        "metaTitle": "Can a magnetic head pulley fit your scrap conveyor discharge?",
+        "metaDescription": "Look under the end of the belt. If everything drops into one steel skip, a new magnetic pulley could separate the metal and put it right back together again.",
+        "canonicalPath": "/en/news/magnetic-head-pulley-scrap-discharge"
+      },
+      "publishedAt": "2026-12-28T09:22:59+08:00",
+      "modifiedAt": "2026-12-28T09:22:59+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Recycling plant supervisors",
+      "heroImage": {
+        "assetId": "/editorial/magnetic-head-pulley-scrap-discharge.webp",
+        "alt": "Mixed metal scrap on a guarded conveyor above two separate collection bins",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/magnetic-head-pulley-scrap-discharge.webp",
+    "coverAlt": "Mixed metal scrap on a guarded conveyor above two separate collection bins",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/magnetic-head-pulley-scrap-discharge",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>A December 25 report from Changjiang, Hainan, described a vehicle dismantling plant with separate lines for conventional and new energy vehicles and a material sorting area. Once parts from different lines reach a sorting area, loose steel needs a discharge path of its own.</p><h2>Follow one steel clip</h2><p>Picture a prepared stream containing loose steel clips and aluminum offcuts. A COWIN MAGNET <a href=\"/en/products/magnetic-head-pulley\"><strong>Magnetic Head Pulley</strong></a> replaces the roller at the discharge end. The magnetic field carries responsive pieces around the turn while other pieces leave the belt earlier.</p><p>To keep those paths separate, the chute needs a divider and two places for material to land. A clip still attached to an aluminum part can take the whole piece with it. Check how much of the steel is loose before estimating a clean metal yield.</p><h2>The view that’s missing from the plan</h2><p>A top view shows the belt width. A side view shows the return belt, the divider and the drop to each bin. Include both when you ask about a retrofit.</p><p>Send us the pulley dimensions, belt speed and a photo of a typical batch after dismantling. If the two streams would meet in the existing chute, include the chute change in the project budget.</p><p><a href=\"/en/request-quote?product=magnetic-head-pulley&amp;family=suspended\"><strong>Review a head pulley layout</strong></a></p>"
+  },
+  {
     "slug": "eddy-current-trial-collection-route-samples",
     "title": "Did the separator setting change, or did the feed change?",
     "excerpt": "A heavier bin of recovered aluminum looks like a win. Before you leave the splitter in its new position, check which trucks tipped that morning.",

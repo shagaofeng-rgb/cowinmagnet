@@ -103,7 +103,7 @@ export function NewsDetailView({ post, posts, categories, locale, visualVariant 
         <nav lang="en">{document.sections.slice(0, 7).map((section: any, index: number) => <a href={`#${navigationId(section.heading, index)}`} key={section.heading}>{section.heading}</a>)}</nav>
         <a className="product-first-rail-link" href={document.cta.href} lang="en">{document.cta.label}</a>
       </aside> : null}
-      <article className="blog-article news-article" lang="en">{redesigned ? cover : null}<ArticleDocument document={document} />{post.slug === "eddy-current-trial-collection-route-samples" && <p><a className="btn btn-primary" href={"/en/request-quote?product=eccentric-eddy-current-separator&family=recycling-sorting"}>{"Discuss an eddy current separation trial"}</a></p>}</article>
+      <article className="blog-article news-article" lang="en">{redesigned ? cover : null}<ArticleDocument document={document} />{post.slug === "magnetic-head-pulley-scrap-discharge" && <p><a className="btn btn-primary" href={"/en/request-quote?product=magnetic-head-pulley&family=suspended"}>{"Review a head pulley layout"}</a></p>}{post.slug === "eddy-current-trial-collection-route-samples" && <p><a className="btn btn-primary" href={"/en/request-quote?product=eccentric-eddy-current-separator&family=recycling-sorting"}>{"Discuss an eddy current separation trial"}</a></p>}</article>
     </section>
     <section className="section article-nav-section">
       <div className="article-prev-next">
