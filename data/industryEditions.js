@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "round-lifting-magnet-scrap-yard-load-shape",
+    "title": "Which scrap pile should you use to size a lifting magnet?",
+    "excerpt": "A truck delivers long offcuts. At the other end of the yard a bin fills with short shredded pieces. The weighbridge calls both loads steel scrap.",
+    "seoTitle": "Which scrap pile should you use to size a lifting magnet?",
+    "seoDescription": "A truck delivers long offcuts. At the other end of the yard a bin fills with short shredded pieces. The weighbridge calls both loads steel scrap.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-29T10:47:12+08:00",
+    "updatedAt": "2026-12-29T10:47:12+08:00",
+    "id": "editorial-round-lifting-magnet-scrap-yard-load-shape",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "A truck delivers long offcuts. At the other end of the yard a bin fills with short shredded pieces. The weighbridge calls both loads steel scrap.",
+    "createdAt": "2026-12-29T10:47:12+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/round-lifting-magnet-scrap-yard-load-shape",
+    "sourceUrl": "https://zrzyj.shenyang.gov.cn/zxbs/gsgg/jsxmfapqphgs/202612/t20261216_5134177.html",
+    "sourcePublisher": "Shenyang Municipal Bureau of Natural Resources",
+    "sourceTitle": "沈阳市宝兴水泥制造有限公司年破碎废钢16万吨生产线项目建设工程规划许可批前公示",
+    "sourcePublishedAt": "2026-12-16",
+    "sourceFetchedAt": "2026-12-29T10:47:12+08:00",
+    "image": "/editorial/round-lifting-magnet-scrap-yard-load-shape.webp",
+    "coverImageAlt": "Circular lifting magnet suspended above an empty bay between two grades of steel scrap",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "Which scrap pile should you use to size a lifting magnet?",
+      "summary": "A truck delivers long offcuts. At the other end of the yard a bin fills with short shredded pieces. The weighbridge calls both loads steel scrap.",
+      "primaryTopic": "Which scrap pile should you use to size a lifting magnet?",
+      "sections": [
+        {
+          "heading": "A proposal for a shredding line",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On December 16, Shenyang’s Liaozhong planning office published a proposal for a scrap shredding line rated at 160,000 tonnes a year. The proposal was open for public comment. That annual figure describes the proposed line and says little about a single crane lift."
+            }
+          ]
+        },
+        {
+          "heading": "Start at the pickup bay",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We’d review a Round Electromagnetic Lifting Magnet for loose ferromagnetic scrap at a defined pickup point. A round face meets a very different surface on a pile of tangled offcuts than it does on a compact bed of short pieces."
+            }
+          ]
+        },
+        {
+          "heading": "Long stock needs its own review",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A long piece can extend well beyond the face. If the crane must also handle long stock, give it a separate line on the enquiry. A lifting figure for solid plate won’t tell you what to expect from either pile."
+            }
+          ]
+        },
+        {
+          "heading": "What arrives during the busiest hour?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Identify the busiest handling period, the crane duty and the material at that particular bay. A photograph with a scale reference helps explain the shape and spread of the pieces."
+            },
+            {
+              "type": "paragraph",
+              "text": "Ask COWIN MAGNET to review the magnet for that load and the crane interface. Leave the working load for the proposed arrangement subject to the lifting engineer’s confirmation."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "Shenyang Municipal Bureau of Natural Resources",
+          "title": "沈阳市宝兴水泥制造有限公司年破碎废钢16万吨生产线项目建设工程规划许可批前公示",
+          "url": "https://zrzyj.shenyang.gov.cn/zxbs/gsgg/jsxmfapqphgs/202612/t20261216_5134177.html",
+          "publishedAt": "2026-12-16",
+          "accessedAt": "2026-12-29",
+          "relevanceNote": "Planning consultation on proposed scrap shredding capacity",
+          "editorialSummary": "On December 16, Shenyang’s Liaozhong planning office published a proposal for a scrap shredding line rated at 160,000 tonnes a year. The proposal was open for public comment. That annual figure describes the proposed line and says little about a single crane lift."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the Round Electromagnetic Lifting Magnet",
+        "href": "/en/products/round-electromagnetic-lifting-magnet",
+        "text": "Include a photo of the material at the pickup bay.",
+        "heading": "The pickup bay"
+      },
+      "seo": {
+        "metaTitle": "Which scrap pile should you use to size a lifting magnet?",
+        "metaDescription": "A truck delivers long offcuts. At the other end of the yard a bin fills with short shredded pieces. The weighbridge calls both loads steel scrap.",
+        "canonicalPath": "/en/news/round-lifting-magnet-scrap-yard-load-shape"
+      },
+      "publishedAt": "2026-12-29T10:47:12+08:00",
+      "modifiedAt": "2026-12-29T10:47:12+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Recycling plant supervisors",
+      "heroImage": {
+        "assetId": "/editorial/round-lifting-magnet-scrap-yard-load-shape.webp",
+        "alt": "Circular lifting magnet suspended above an empty bay between two grades of steel scrap",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/round-lifting-magnet-scrap-yard-load-shape.webp",
+    "coverAlt": "Circular lifting magnet suspended above an empty bay between two grades of steel scrap",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/round-lifting-magnet-scrap-yard-load-shape",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>On December 16, Shenyang’s Liaozhong planning office published a proposal for a scrap shredding line rated at 160,000 tonnes a year. The proposal was open for public comment. That annual figure describes the proposed line and says little about a single crane lift.</p><h2>Start at the pickup bay</h2><p>We’d review a <a href=\"/en/products/round-electromagnetic-lifting-magnet\"><strong>Round Electromagnetic Lifting Magnet</strong></a> for loose ferromagnetic scrap at a defined pickup point. A round face meets a very different surface on a pile of tangled offcuts than it does on a compact bed of short pieces.</p><p>A long piece can extend well beyond the face. If the crane must also handle long stock, give it a separate line on the enquiry. A lifting figure for solid plate won’t tell you what to expect from either pile.</p><h2>What arrives during the busiest hour?</h2><p>Identify the busiest handling period, the crane duty and the material at that particular bay. A photograph with a scale reference helps explain the shape and spread of the pieces.</p><p>Ask COWIN MAGNET to review the magnet for that load and the crane interface. Leave the working load for the proposed arrangement subject to the lifting engineer’s confirmation.</p><p><a href=\"/en/request-quote?product=round-electromagnetic-lifting-magnet&amp;family=lifting\"><strong>Review the scrap handling duty</strong></a></p>"
+  },
+  {
     "slug": "magnetic-head-pulley-scrap-discharge",
     "title": "Can a magnetic head pulley fit your scrap conveyor discharge?",
     "excerpt": "Look under the end of the belt. If everything drops into one steel skip, a new magnetic pulley could separate the metal and put it right back together again.",
