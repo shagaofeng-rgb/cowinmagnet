@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "magnetic-trap-sauce-batch-transfer",
+    "title": "Will the fruit pieces pass through a sauce line’s magnetic trap?",
+    "excerpt": "If the recipe calls for pieces of fruit in every jar, finding them on the magnetic insert after a run is a problem even when the magnet has picked up iron.",
+    "seoTitle": "Will the fruit pieces pass through a sauce line’s magnetic trap?",
+    "seoDescription": "If the recipe calls for pieces of fruit in every jar, finding them on the magnetic insert after a run is a problem even when the magnet has picked up iron.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-30T10:34:23+08:00",
+    "updatedAt": "2026-12-30T10:34:23+08:00",
+    "id": "editorial-magnetic-trap-sauce-batch-transfer",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "If the recipe calls for pieces of fruit in every jar, finding them on the magnetic insert after a run is a problem even when the magnet has picked up iron.",
+    "createdAt": "2026-12-30T10:34:23+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/magnetic-trap-sauce-batch-transfer",
+    "sourceUrl": "https://in-food.co.uk/dalziel-expands-ingredients-manufacturing-with-beacon-acquisition/",
+    "sourcePublisher": "IN Food",
+    "sourceTitle": "Dalziel expands ingredients manufacturing with Beacon acquisition",
+    "sourcePublishedAt": "2026-12-01",
+    "sourceFetchedAt": "2026-12-30T10:34:23+08:00",
+    "image": "/editorial/magnetic-trap-sauce-batch-transfer.webp",
+    "coverImageAlt": "A sanitary stainless steel pipeline with a removable magnetic insert beside a small bowl of chunky sauce",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "Will the fruit pieces pass through a sauce line’s magnetic trap?",
+      "summary": "If the recipe calls for pieces of fruit in every jar, finding them on the magnetic insert after a run is a problem even when the magnet has picked up iron.",
+      "primaryTopic": "Will the fruit pieces pass through a sauce line’s magnetic trap?",
+      "sections": [
+        {
+          "heading": "New ingredients in a Welsh portfolio",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On 1 December, IN Food reported Dalziel’s acquisition of Beacon Foods in Brecon, Wales. Its account of the prepared ingredients business included sauces and a 300-litre cooking pan used for batches of 50 to 150 kg."
+            }
+          ]
+        },
+        {
+          "heading": "A batch weight only gets you so far",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "For a processor bringing a new sauce onto an existing line, we’d ask how quickly the pan empties. That short transfer sets the flow through the trap. Dividing the day’s production by the length of the shift can hide the busiest few minutes."
+            }
+          ]
+        },
+        {
+          "heading": "The gap inside the pipe",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A COWIN magnetic trap can be reviewed for ferromagnetic particles in a liquid or slurry. For a chunky recipe, ask what space is left for the largest pieces to get past the magnetic elements."
+            }
+          ]
+        },
+        {
+          "heading": "Keep the recipe in the test",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Run a representative sample at its normal transfer temperature. Compare what reaches the filler with what was in the pan. A test with water can miss a build-up of pulp or a change in the size of the pieces."
+            },
+            {
+              "type": "paragraph",
+              "text": "Give us the pipe connection, largest ingredient size, transfer time and cleaning method. If the pieces won’t pass intact, we’d review another point in the process before pricing a trap for that pipe."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "IN Food",
+          "title": "Dalziel expands ingredients manufacturing with Beacon acquisition",
+          "url": "https://in-food.co.uk/dalziel-expands-ingredients-manufacturing-with-beacon-acquisition/",
+          "publishedAt": "2026-12-01",
+          "accessedAt": "2026-12-30",
+          "relevanceNote": "Beacon Foods acquisition, product range and pan batch sizes",
+          "editorialSummary": "On 1 December, IN Food reported Dalziel’s acquisition of Beacon Foods in Brecon, Wales. Its account of the prepared ingredients business included sauces and a 300-litre cooking pan used for batches of 50 to 150 kg."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the COWIN magnetic trap",
+        "href": "/en/products/magnetic-trap",
+        "text": "A photo with a scale helps us judge the size of the ingredients.",
+        "heading": "Allow for the largest ingredient"
+      },
+      "seo": {
+        "metaTitle": "Will the fruit pieces pass through a sauce line’s magnetic trap?",
+        "metaDescription": "If the recipe calls for pieces of fruit in every jar, finding them on the magnetic insert after a run is a problem even when the magnet has picked up iron.",
+        "canonicalPath": "/en/news/magnetic-trap-sauce-batch-transfer"
+      },
+      "publishedAt": "2026-12-30T10:34:23+08:00",
+      "modifiedAt": "2026-12-30T10:34:23+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Ingredients processors",
+      "heroImage": {
+        "assetId": "/editorial/magnetic-trap-sauce-batch-transfer.webp",
+        "alt": "A sanitary stainless steel pipeline with a removable magnetic insert beside a small bowl of chunky sauce",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/magnetic-trap-sauce-batch-transfer.webp",
+    "coverAlt": "A sanitary stainless steel pipeline with a removable magnetic insert beside a small bowl of chunky sauce",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/magnetic-trap-sauce-batch-transfer",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>On 1 December, IN Food reported Dalziel’s acquisition of Beacon Foods in Brecon, Wales. Its account of the prepared ingredients business included sauces and a 300-litre cooking pan used for batches of 50 to 150 kg.</p><h2>A batch weight only gets you so far</h2><p>For a processor bringing a new sauce onto an existing line, we’d ask how quickly the pan empties. That short transfer sets the flow through the trap. Dividing the day’s production by the length of the shift can hide the busiest few minutes.</p><p>A <a href=\"/en/products/magnetic-trap\"><strong>COWIN magnetic trap</strong></a> can be reviewed for ferromagnetic particles in a liquid or slurry. For a chunky recipe, ask what space is left for the largest pieces to get past the magnetic elements.</p><h2>Keep the recipe in the test</h2><p>Run a representative sample at its normal transfer temperature. Compare what reaches the filler with what was in the pan. A test with water can miss a build-up of pulp or a change in the size of the pieces.</p><p>Give us the pipe connection, largest ingredient size, transfer time and cleaning method. If the pieces won’t pass intact, we’d review another point in the process before pricing a trap for that pipe.</p><p><a href=\"/en/request-quote?product=magnetic-trap&amp;family=filtering\"><strong>Check a trap for your recipe</strong></a></p>"
+  },
+  {
     "slug": "round-lifting-magnet-scrap-yard-load-shape",
     "title": "Which scrap pile should you use to size a lifting magnet?",
     "excerpt": "A truck delivers long offcuts. At the other end of the yard a bin fills with short shredded pieces. The weighbridge calls both loads steel scrap.",
