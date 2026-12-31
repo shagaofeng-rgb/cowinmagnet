@@ -76,6 +76,30 @@ const countryNameZh = {
   OM: "阿曼"
 };
 
+// Skip background work. On return, catch up once only if an update was due.
+function pollWhileVisible(run, intervalMs) {
+  let timer;
+  let due = Date.now() + intervalMs;
+  function syncVisibility() {
+    if (timer !== undefined) window.clearTimeout(timer);
+    timer = undefined;
+    if (document.visibilityState !== "visible") return;
+    const now = Date.now();
+    if (now >= due) {
+      due = now + intervalMs;
+      run();
+    }
+    timer = window.setTimeout(syncVisibility, due - now);
+  }
+
+  document.addEventListener("visibilitychange", syncVisibility);
+  syncVisibility();
+  return () => {
+    if (timer !== undefined) window.clearTimeout(timer);
+    document.removeEventListener("visibilitychange", syncVisibility);
+  };
+}
+
 function useLiveAnalytics(initialData) {
   const searchParams = useSearchParams();
   const search = searchParams.toString();
@@ -110,10 +134,10 @@ function useLiveAnalytics(initialData) {
       }
     }
 
-    const timer = window.setInterval(refresh, refreshMs);
+    const stop = pollWhileVisible(refresh, refreshMs);
     return () => {
       active = false;
-      window.clearInterval(timer);
+      stop();
     };
   }, [search]);
 
@@ -137,11 +161,11 @@ function useLiveContentStats(initialStats) {
       }
     }
 
-    refresh();
-    const timer = window.setInterval(() => { if (!document.hidden) refresh(); }, refreshMs);
+    if (document.visibilityState === "visible") refresh();
+    const stop = pollWhileVisible(refresh, refreshMs);
     return () => {
       active = false;
-      window.clearInterval(timer);
+      stop();
     };
   }, []);
 
