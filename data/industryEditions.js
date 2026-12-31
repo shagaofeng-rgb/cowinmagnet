@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "rcyd-fridge-recycling-steel-carryover",
+    "title": "Where did the plastic in your recovered steel come from?",
+    "excerpt": "Is plastic still screwed to a recovered steel bracket, or is loose insulation caught on it? Those two finds point to different parts of the line.",
+    "seoTitle": "Where did the plastic in your recovered steel come from?",
+    "seoDescription": "Is plastic still screwed to a recovered steel bracket, or is loose insulation caught on it? Those two finds point to different parts of the line.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2026-12-31T09:19:38+08:00",
+    "updatedAt": "2026-12-31T09:19:38+08:00",
+    "id": "editorial-rcyd-fridge-recycling-steel-carryover",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "Is plastic still screwed to a recovered steel bracket, or is loose insulation caught on it? Those two finds point to different parts of the line.",
+    "createdAt": "2026-12-31T09:19:38+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/rcyd-fridge-recycling-steel-carryover",
+    "sourceUrl": "https://www.cs.com.cn/xwzx/01/2026/12/25/detail_2026122510062041.html",
+    "sourcePublisher": "Xinhua via China Securities Journal",
+    "sourceTitle": "新华网财经观察丨“城市矿山”如何点废成金",
+    "sourcePublishedAt": "2026-12-25",
+    "sourceFetchedAt": "2026-12-31T09:19:38+08:00",
+    "image": "/editorial/rcyd-fridge-recycling-steel-carryover.webp",
+    "coverImageAlt": "Suspended cross-belt separator above mixed appliance fragments beside a steel collection bin",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "Where did the plastic in your recovered steel come from?",
+      "summary": "Is plastic still screwed to a recovered steel bracket, or is loose insulation caught on it? Those two finds point to different parts of the line.",
+      "primaryTopic": "Where did the plastic in your recovered steel come from?",
+      "sections": [
+        {
+          "heading": "Inside a fridge recycling plant",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Xinhua’s 25 December 2026 report from Laixi, China, describes a factory where workers remove drawers and circuit boards before appliances reach the shredder. Magnetic, eddy current and air separation follow. Each stage changes what the next one has to handle."
+            }
+          ]
+        },
+        {
+          "heading": "Read the steel bin",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "An RCYD self-cleaning permanent overband separator lifts stray iron and steel from a conveyor. Its own belt carries the metal across to a discharge point. If a steel bracket still holds a piece of plastic, a stronger pull may just put the same combination into the bin more reliably."
+            }
+          ]
+        },
+        {
+          "heading": "Loose or still attached?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Separate the loose pieces from those still fixed to metal in a sample of rejects. A pile of attached pieces is a reason to review dismantling and shredding. For loose flakes, look at where the material lands."
+            }
+          ]
+        },
+        {
+          "heading": "Watch the drop from the cross belt",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Suppose the steel drops cleanly into an empty bin during a trial but lands among loose plastic when the next conveyor runs. Check where the two discharge paths overlap before changing the magnet."
+            },
+            {
+              "type": "paragraph",
+              "text": "Send a side view of the belts, their widths and speeds, the loaded depth and a description of what ends up in the steel bin. We can review the RCYD position and the space for a separate discharge."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "Xinhua via China Securities Journal",
+          "title": "新华网财经观察丨“城市矿山”如何点废成金",
+          "url": "https://www.cs.com.cn/xwzx/01/2026/12/25/detail_2026122510062041.html",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-31",
+          "relevanceNote": "Dismantling and separation stages on the Laixi line",
+          "editorialSummary": "Xinhua’s 25 December 2026 report from Laixi, China, describes a factory where workers remove drawers and circuit boards before appliances reach the shredder. Magnetic, eddy current and air separation follow. Each stage changes what the next one has to handle."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the RCYD self-cleaning permanent overband separator",
+        "href": "/en/products/rcyd-type-permanent-magnet-self-dumping-iron-remover",
+        "text": "Show where each discharge stream lands.",
+        "heading": "Trace the steel discharge path"
+      },
+      "seo": {
+        "metaTitle": "Where did the plastic in your recovered steel come from?",
+        "metaDescription": "Is plastic still screwed to a recovered steel bracket, or is loose insulation caught on it? Those two finds point to different parts of the line.",
+        "canonicalPath": "/en/news/rcyd-fridge-recycling-steel-carryover"
+      },
+      "publishedAt": "2026-12-31T09:19:38+08:00",
+      "modifiedAt": "2026-12-31T09:19:38+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Appliance recyclers",
+      "heroImage": {
+        "assetId": "/editorial/rcyd-fridge-recycling-steel-carryover.webp",
+        "alt": "Suspended cross-belt separator above mixed appliance fragments beside a steel collection bin",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/rcyd-fridge-recycling-steel-carryover.webp",
+    "coverAlt": "Suspended cross-belt separator above mixed appliance fragments beside a steel collection bin",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/rcyd-fridge-recycling-steel-carryover",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>Xinhua’s 25 December 2026 report from Laixi, China, describes a factory where workers remove drawers and circuit boards before appliances reach the shredder. Magnetic, eddy current and air separation follow. Each stage changes what the next one has to handle.</p><h2>Read the steel bin</h2><p>An <a href=\"/en/products/rcyd-type-permanent-magnet-self-dumping-iron-remover\"><strong>RCYD self-cleaning permanent overband separator</strong></a> lifts stray iron and steel from a conveyor. Its own belt carries the metal across to a discharge point. If a steel bracket still holds a piece of plastic, a stronger pull may just put the same combination into the bin more reliably.</p><p>Separate the loose pieces from those still fixed to metal in a sample of rejects. A pile of attached pieces is a reason to review dismantling and shredding. For loose flakes, look at where the material lands.</p><h2>Watch the drop from the cross belt</h2><p>Suppose the steel drops cleanly into an empty bin during a trial but lands among loose plastic when the next conveyor runs. Check where the two discharge paths overlap before changing the magnet.</p><p>Send a side view of the belts, their widths and speeds, the loaded depth and a description of what ends up in the steel bin. We can review the RCYD position and the space for a separate discharge.</p><p><a href=\"/en/request-quote?product=rcyd-type-permanent-magnet-self-dumping-iron-remover&amp;family=suspended\"><strong>Check an RCYD installation</strong></a></p>"
+  },
+  {
     "slug": "magnetic-trap-sauce-batch-transfer",
     "title": "Will the fruit pieces pass through a sauce line’s magnetic trap?",
     "excerpt": "If the recipe calls for pieces of fruit in every jar, finding them on the magnetic insert after a run is a problem even when the magnet has picked up iron.",
