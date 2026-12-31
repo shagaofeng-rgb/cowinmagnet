@@ -38,9 +38,21 @@ export function proxy(request: NextRequest) {
 
   const firstSegment = pathname.split("/").filter(Boolean)[0];
   if (isLocale(firstSegment)) {
-    return localesForIndexablePath(stripLocale(pathname)).includes(firstSegment)
-      ? NextResponse.next()
-      : NextResponse.next({ headers: { "X-Robots-Tag": "noindex, follow" } });
+    const path = stripLocale(pathname);
+    if (path === "/catalog-results" || path.startsWith("/catalog-results/")) {
+      return new NextResponse(null, { status: 404 });
+    }
+    const headers = localesForIndexablePath(path).includes(firstSegment)
+      ? undefined : { "X-Robots-Tag": "noindex, follow" };
+    if ((request.method === "GET" || request.method === "HEAD") &&
+        /^\/products(?:\/[^/]+)?$/.test(path) &&
+        ["page", "category", "family", "q", "application", "installation", "section"]
+          .some((key) => request.nextUrl.searchParams.has(key))) {
+      const target = request.nextUrl.clone();
+      target.pathname = pathname.replace("/products", "/catalog-results");
+      return NextResponse.rewrite(target, { headers });
+    }
+    return NextResponse.next({ headers });
   }
 
   const url = request.nextUrl.clone();
