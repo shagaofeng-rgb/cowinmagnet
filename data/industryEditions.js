@@ -1,5 +1,127 @@
 export const industryEditions = [
   {
+    "slug": "bottom-ash-eddy-current-feed-rate",
+    "title": "What feed rate reaches an eddy current separator on a bottom ash line?",
+    "excerpt": "Which share of a plant’s 300,000 tonnes a year actually reaches each belt? Size the non-ferrous stage from the fraction it actually receives.",
+    "seoTitle": "What feed rate reaches an eddy current separator on a bottom ash line?",
+    "seoDescription": "Which share of a plant’s 300,000 tonnes a year actually reaches each belt? Size the non-ferrous stage from the fraction it actually receives.",
+    "authorName": "COWIN MAGNET",
+    "publishedAt": "2027-01-02T10:02:40+08:00",
+    "updatedAt": "2027-01-02T10:02:40+08:00",
+    "id": "editorial-bottom-ash-eddy-current-feed-rate",
+    "status": "published",
+    "type": "news",
+    "category": "technology-updates",
+    "summary": "Which share of a plant’s 300,000 tonnes a year actually reaches each belt? Size the non-ferrous stage from the fraction it actually receives.",
+    "createdAt": "2027-01-02T10:02:40+08:00",
+    "canonicalUrl": "https://www.cowinmagnet.com/en/news/bottom-ash-eddy-current-feed-rate",
+    "sourceUrl": "https://www.letsrecycle.com/news/bottom-ash-plant-expands-to-handle-300000-tonnes-a-year/",
+    "sourcePublisher": "letsrecycle.com",
+    "sourceTitle": "Bottom ash plant expands to handle 300,000 tonnes a year - letsrecycle.com",
+    "sourcePublishedAt": "2026-12-11",
+    "sourceFetchedAt": "2027-01-02T10:02:40+08:00",
+    "image": "/editorial/bottom-ash-eddy-current-feed-rate.webp",
+    "coverImageAlt": "Graded bottom ash samples and recovered metal in trays beside a recycling line",
+    "articleDocument": {
+      "locale": "en",
+      "contentType": "news",
+      "status": "published",
+      "title": "What feed rate reaches an eddy current separator on a bottom ash line?",
+      "summary": "Which share of a plant’s 300,000 tonnes a year actually reaches each belt? Size the non-ferrous stage from the fraction it actually receives.",
+      "primaryTopic": "What feed rate reaches an eddy current separator on a bottom ash line?",
+      "sections": [
+        {
+          "heading": "More ash at Wellingborough",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On 11 December 2026, letsrecycle.com reported that Encyclis had increased annual bottom ash capacity at Wellingborough, England, from 200,000 to 300,000 tonnes. The expansion included more storage. Ash from the planned Walsall source was still to come."
+            }
+          ]
+        },
+        {
+          "heading": "Start with the weigh belt",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Imagine the line processes 60 tonnes an hour and one screened fraction accounts for a quarter of that weight. That gives 15 tonnes an hour before any further removal. It’s an example, and the peak after a bunker discharge could be higher."
+            }
+          ]
+        },
+        {
+          "heading": "After ferrous removal",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Our Eccentric Eddy Current Separator takes a prepared size fraction after ferrous removal. A mixed scoop from the incoming ash pile won’t show how well it can separate loose non-ferrous pieces from that narrower cut."
+            }
+          ]
+        },
+        {
+          "heading": "Will the new source change the mix?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Keep samples from each source separate until you know how much falls into the target size band. Two deliveries of equal weight can put quite different loads on one belt."
+            },
+            {
+              "type": "paragraph",
+              "text": "For a sample review, tell us the screen cuts, peak rate after iron removal and which metal you want to recover. Include the belt width and photos of the material spread at normal feed."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "sources": [
+        {
+          "publisher": "letsrecycle.com",
+          "title": "Bottom ash plant expands to handle 300,000 tonnes a year - letsrecycle.com",
+          "url": "https://www.letsrecycle.com/news/bottom-ash-plant-expands-to-handle-300000-tonnes-a-year/",
+          "publishedAt": "2026-12-11",
+          "accessedAt": "2027-01-02",
+          "relevanceNote": "Capacity expansion at Wellingborough",
+          "editorialSummary": "On 11 December 2026, letsrecycle.com reported that Encyclis had increased annual bottom ash capacity at Wellingborough, England, from 200,000 to 300,000 tonnes. The expansion included more storage. Ash from the planned Walsall source was still to come."
+        }
+      ],
+      "author": {
+        "name": "COWIN MAGNET Editorial Team"
+      },
+      "cta": {
+        "label": "View the Eccentric Eddy Current Separator",
+        "href": "/en/products/eccentric-eddy-current-separator",
+        "text": "Describe the screened feed to the non-ferrous stage.",
+        "heading": "Check the test fraction"
+      },
+      "seo": {
+        "metaTitle": "What feed rate reaches an eddy current separator on a bottom ash line?",
+        "metaDescription": "Which share of a plant’s 300,000 tonnes a year actually reaches each belt? Size the non-ferrous stage from the fraction it actually receives.",
+        "canonicalPath": "/en/news/bottom-ash-eddy-current-feed-rate"
+      },
+      "publishedAt": "2027-01-02T10:02:40+08:00",
+      "modifiedAt": "2027-01-02T10:02:40+08:00",
+      "schemaVersion": 1,
+      "targetAudience": "Bottom ash processing plant managers",
+      "heroImage": {
+        "assetId": "/editorial/bottom-ash-eddy-current-feed-rate.webp",
+        "alt": "Graded bottom ash samples and recovered metal in trays beside a recycling line",
+        "caption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+      },
+      "relatedContent": []
+    },
+    "contentOrigin": "manual",
+    "coverImage": "/editorial/bottom-ash-eddy-current-feed-rate.webp",
+    "coverAlt": "Graded bottom ash samples and recovered metal in trays beside a recycling line",
+    "imageCaption": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "href": "/news/bottom-ash-eddy-current-feed-rate",
+    "views": 0,
+    "categoryTitle": "Technology Updates",
+    "content": "<p>On 11 December 2026, letsrecycle.com reported that Encyclis had increased annual bottom ash capacity at Wellingborough, England, from 200,000 to 300,000 tonnes. The expansion included more storage. Ash from the planned Walsall source was still to come.</p><h2>Start with the weigh belt</h2><p>Imagine the line processes 60 tonnes an hour and one screened fraction accounts for a quarter of that weight. That gives 15 tonnes an hour before any further removal. It’s an example, and the peak after a bunker discharge could be higher.</p><p>Our <a href=\"/en/products/eccentric-eddy-current-separator\"><strong>Eccentric Eddy Current Separator</strong></a> takes a prepared size fraction after ferrous removal. A mixed scoop from the incoming ash pile won’t show how well it can separate loose non-ferrous pieces from that narrower cut.</p><h2>Will the new source change the mix?</h2><p>Keep samples from each source separate until you know how much falls into the target size band. Two deliveries of equal weight can put quite different loads on one belt.</p><p>For a sample review, tell us the screen cuts, peak rate after iron removal and which metal you want to recover. Include the belt width and photos of the material spread at normal feed.</p><p><a href=\"/en/request-quote?product=eccentric-eddy-current-separator&amp;family=recycling-sorting\"><strong>Review a bottom ash sample</strong></a></p>"
+  },
+  {
     "slug": "rcyd-fridge-recycling-steel-carryover",
     "title": "Where did the plastic in your recovered steel come from?",
     "excerpt": "Is plastic still screwed to a recovered steel bracket, or is loose insulation caught on it? Those two finds point to different parts of the line.",
